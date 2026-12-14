@@ -29,9 +29,12 @@ const save = () => {
 };
 
 // A postcard link carries the sender\'s route: ?route=research,accessibility
+// (or #route-research--accessibility, for hosts that only pass a hash)
 const params = new URLSearchParams(location.search);
-const sharedRoute = (params.get('route') || '').split(',').filter((id) => byId(interests, id));
-const sharedExhibit = byId(caseStudies, params.get('exhibit'));
+const hash = location.hash.slice(1);
+const hashRoute = hash.startsWith('route-') ? hash.slice(6).split('--') : [];
+const sharedRoute = (params.get('route') ? params.get('route').split(',') : hashRoute).filter((id) => byId(interests, id));
+const sharedExhibit = byId(caseStudies, params.get('exhibit') || (hash.startsWith('exhibit-') ? hash.slice(8) : ''));
 if (sharedRoute.length && !state.interests.length) {
   state.interests = sharedRoute.slice(0, 3);
 }
@@ -590,8 +593,7 @@ function postOffice(p) {
 function postcardLink() {
   const u = new URL(location.href);
   u.search = '';
-  u.hash = '';
-  if (state.interests.length) u.searchParams.set('route', state.interests.join(','));
+  u.hash = state.interests.length ? `route-${state.interests.join('--')}` : '';
   return u.toString();
 }
 

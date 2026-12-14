@@ -26,7 +26,7 @@ style is still the old oil-pastel one; only the structure and game loop are new.
 | Talks & workshops | brick smelter | talks, sessions, lectures, workshops |
 | Post office | letter-roofed terminal + postbox | developed photos, postcard, contact |
 
-Deep links: `?route=research,accessibility` (a postcard), `?exhibit=nordic` (one case study).
+Deep links: `?route=research,accessibility` or `#route-research--accessibility` (a postcard), `?exhibit=nordic` or `#exhibit-nordic` (one case study).
 
 It's plain HTML, CSS and JavaScript, with no build step and no dependencies.
 
