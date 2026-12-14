@@ -1,41 +1,40 @@
 # Veronika Hniličková: an island portfolio
 
-A portfolio you can walk around in. Visitors play a little bird in a pink beanie hopping
-between the art islands of the Seto Inland Sea, drawn in an oil-pastel and gouache style.
-Each island holds one part of the portfolio. Visitors walk on land and row a boat on the water.
+A portfolio you can visit like a small art festival on a few hand-drawn islands.
 
-| Island | Building | Section |
+**Prototype of the "Festival passport" concept** (branch `claude/project-thread-nbbkxk`). The visual
+style is still the old oil-pastel one; only the structure and game loop are new.
+
+## The loop
+
+1. **Arrive by ferry.** A short welcome with two ways in: walk around, or go straight to the exhibits.
+2. **Festival info stand.** Build an avatar (bird, tanuki or deer; something on its head; something on its
+   feet; a colour), then pick up to three things you came to see (UX research, design systems, AI, fintech…).
+3. **Circled map.** The camera pulls back and the stand circles the matching places in red marker.
+4. **Museum.** Four exhibits (case studies). Each needs a ticket: tear off the stub to go in. The parts of the
+   case study that match your interests are highlighted. Visiting an exhibit stamps your passport.
+5. **Disposable camera.** Poke curiosities around the map to snap them (27 shots). You can't see the photos yet.
+6. **Post office.** The film is developed (badly: thumbs, flash, blur, a date imprint), and you write a postcard:
+   photos on the front, what you came for and where you found it on the back. "Send it to a colleague" copies
+   a link that opens the islands with the same places circled.
+
+| Place | Building | Content |
 | --- | --- | --- |
-| Takamatsu Port | wooden sign | Hello (intro and island guide; where you start) |
-| Naoshima | concrete museum in a hill | Latest projects |
-| Teshima | white water-drop dome | CV |
-| Inujima | old brick smelter | Talks & workshops (lectures, workshops, talks) |
-| Shodoshima | olive-park windmill | Leading teams |
-| Megijima | the ogre cave | Weird & wonderful (quirky facts) |
-| Ogijima | ferry terminal with a letter-covered roof | Say hello (contact) |
+| Festival info | stand on the pier | avatar, interests, passport and camera |
+| Museum | concrete museum in a hill | 4 case studies |
+| CV | white water-drop dome | experience, education, toolbox |
+| Talks & workshops | brick smelter | talks, sessions, lectures, workshops |
+| Post office | letter-roofed terminal + postbox | developed photos, postcard, contact |
 
-### Curiosities and the stamp book
-
-Little things are hidden around the islands. Walk up to one and press <kbd>E</kbd> (or tap it):
-it says something, does a little burst of hearts or sparkles, and adds a stamp to the
-**stamp book** (the pink *Stamps* button). They include the yellow and red pumpkins, the
-heartbeat hut, a friendly oni on Megijima, cats on Ogijima and at the port, a vending machine,
-the red lighthouse, a seaside torii and an old olive tree on Shodoshima.
-
-The **bike rental** kiosk on Naoshima rents you a bike: ride about 1.75× faster on land,
-take it with you in the boat, and return it at the kiosk. Seagulls fly overhead and a ferry
-runs the Takamatsu ↔ Naoshima route.
+Deep links: `?route=research,accessibility` (a postcard), `?exhibit=nordic` (one case study).
 
 It's plain HTML, CSS and JavaScript, with no build step and no dependencies.
 
 ## Editing the content
 
-Almost everything lives in **`js/content.js`**: your name, tagline, and each place's
-title, text and project cards. The `body` of each place is plain HTML. The `curiosities`
-list at the bottom holds the little things and what they say, so you can add, move or reword them.
-
-To add a project image, put the file in `assets/` and uncomment the `image` and `imageAlt`
-lines on a project card.
+Everything people read lives in **`js/content.js`**: places, case studies (with which interests each part
+proves), the interest list and where the proof is, avatar options, and curiosities with their photo captions.
+Lines marked `TODO` or `[…]` still need real content.
 
 ## Mobile-first
 
@@ -74,7 +73,9 @@ default branch. You only need to set this up once: in the repository's **Setting
 index.html        page shell: HUD, Map menu, panel dialog
 css/style.css     paper and crayon UI styling
 js/content.js     ✏️ your content
-js/main.js        game loop, controls, the bird, panels, saved progress
+js/main.js        game loop, controls, camera, panels
+js/festival.js    stand, passport and stamps, tickets, camera, post office
+js/avatar.js      the avatar (creatures, hats, shoes)
 js/world.js       islands, buildings and scenery
 js/sketch.js      crayon rendering: pastel grain, wobbly lines, loop scribbles, hatching
 assets/           favicon and your images

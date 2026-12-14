@@ -8,9 +8,9 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Islands" />
     <title>Veronika Hniličková · Senior Product Designer & Experience Team Lead</title>
-    <meta name="description" content="Portfolio of Veronika Hniličková, senior product designer and experience team lead: a hand-drawn trip around the art islands of the Seto Inland Sea." />
+    <meta name="description" content="Portfolio of Veronika Hniličková, senior product designer and experience lead: a small art festival on hand-drawn islands." />
     <meta property="og:title" content="Veronika Hniličková · Portfolio" />
-    <meta property="og:description" content="A portfolio you can explore: a hand-drawn trip around the art islands of the Seto Inland Sea." />
+    <meta property="og:description" content="A portfolio you can visit like an art festival on a few small islands." />
     <meta name="theme-color" content="#5ea6e2" />
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="assets/icon-180.png" />
@@ -27,6 +27,13 @@
         <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="4" result="noise" />
         <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5" />
       </filter>
+      <filter id="stamp-rough">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="9" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="2.5" result="d" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="2" seed="3" result="blot" />
+        <feColorMatrix in="blot" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.55" result="holes" />
+        <feComposite in="d" in2="holes" operator="in" />
+      </filter>
     </svg>
 
     <header class="hud">
@@ -36,12 +43,9 @@
         <small id="brand-tagline"></small>
       </a>
       <div class="hud-right">
-        <span class="paper chip progress" id="progress" aria-live="polite"></span>
-        <button type="button" class="paper chip stamps-btn" id="stamps" aria-label="Stamp book">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#fbf8f3" stroke="#ef5a98" stroke-width="2.4" stroke-dasharray="3 2.4"/><path d="M8 13.5l2.6 2.5L16 9" fill="none" stroke="#1d1b1e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span class="label">Stamps</span>
-          <span class="count" id="stamps-count" aria-live="polite"></span>
-        </button>
+        <button type="button" class="paper chip quick" data-go="museum">Exhibits</button>
+        <button type="button" class="paper chip quick wide-only" data-go="cv">CV</button>
+        <button type="button" class="paper chip quick wide-only" data-go="post">Contact</button>
         <details class="menu" id="menu">
           <summary class="paper chip">Map</summary>
           <ul class="paper" id="menu-list"></ul>
@@ -55,7 +59,19 @@
         <span class="for-touch">Tap or hold anywhere to walk · tap things to poke them</span>
         <span class="for-keys">Arrow keys or WASD to walk · E to go in or poke things · or click anywhere</span>
       </p>
-      <p class="paper chip toast" id="toast" role="status" hidden>You found every island. Thanks for sailing by!</p>
+      <p class="paper chip toast" id="toast" role="status" hidden></p>
+      <div class="kit" id="kit" hidden>
+        <button type="button" class="paper chip kit-btn" id="passport" aria-label="Festival passport">
+          <svg class="ico" viewBox="0 0 24 28" aria-hidden="true"><rect x="2" y="2" width="20" height="24" rx="2.5" fill="#2453c8" stroke="#1d1b1e" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="#f7d046" stroke-width="1.8"/><path d="M7 12h10M12 7c-2 3-2 7 0 10M12 7c2 3 2 7 0 10" stroke="#f7d046" stroke-width="1.2" fill="none"/><path d="M7 21h10" stroke="#f7d046" stroke-width="1.8"/></svg>
+          <span class="label">Passport</span><span class="count" id="stamp-count"></span>
+        </button>
+        <button type="button" class="paper chip kit-btn" id="camera" aria-label="Disposable camera">
+          <svg class="ico cam" viewBox="0 0 40 28" aria-hidden="true"><rect x="2" y="5" width="36" height="21" rx="3" fill="#f5a623" stroke="#1d1b1e" stroke-width="2.2"/><rect x="2" y="5" width="12" height="21" rx="2" fill="#2fa36b" stroke="#1d1b1e" stroke-width="2.2"/><circle cx="24" cy="15.5" r="6.5" fill="#fbf8f3" stroke="#1d1b1e" stroke-width="2.2"/><circle cx="24" cy="15.5" r="3" fill="#1d1b1e"/></svg>
+          <span class="count" id="shots"></span>
+        </button>
+      </div>
+      <div class="flash" id="flash" popover="manual" aria-hidden="true"></div>
+      <div class="thunk" id="thunk" popover="manual" aria-hidden="true"></div>
       <noscript>
         <p class="paper noscript">This portfolio is a little explorable world and needs JavaScript to run.</p>
       </noscript>

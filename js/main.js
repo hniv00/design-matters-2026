@@ -1,6 +1,8 @@
-import { site, places, curiosities } from './content.js';
+import { site, places, curiosities, caseStudies } from './content.js';
+import { drawAvatar } from './avatar.js';
+import * as fest from './festival.js';
 import { WORLD, buildWorld } from './world.js';
-import { C, INK, PAPER, crayon, drawBike, heartPath } from './sketch.js';
+import { C, INK, heartPath } from './sketch.js';
 
 const $ = (s) => document.querySelector(s);
 const canvas = $('#world');
@@ -10,9 +12,6 @@ const panelKicker = $('#panel-kicker');
 const panelTitle = $('#panel-title');
 const panelBody = $('#panel-body');
 const hint = $('#hint');
-const progressEl = $('#progress');
-const stampsBtn = $('#stamps');
-const stampsCount = $('#stamps-count');
 const menu = $('#menu');
 const menuList = $('#menu-list');
 const toast = $('#toast');
@@ -29,7 +28,7 @@ const things = [...places, ...curiosities];
 const isPlace = (t) => places.includes(t);
 
 // ── Saved progress (per browser; the site works fine without it) ──
-const STORE = 'setouchi-world:visited';
+const STORE = 'islands-world:visited';
 const visited = (() => {
   try {
     return new Set(JSON.parse(localStorage.getItem(STORE)) || []);
@@ -48,6 +47,8 @@ let world;
 let player;
 let dpr = 1;
 let zoom = 1;
+let baseZoom = 1;
+let overviewUntil = 0; // while set, the camera pulls back to show the whole map
 let vw = 0;
 let vh = 0;
 let clock = 0;
@@ -78,26 +79,41 @@ const countOf = (list) => list.filter((t) => visited.has(t.id)).length;
 
 function renderMenu() {
   menuList.innerHTML = '';
-  for (const p of places) {
+  const item = (label, sub, go) => {
     const li = document.createElement('li');
     const b = document.createElement('button');
     b.type = 'button';
-    b.innerHTML = `<span>${esc(p.title)}</span><small>${esc(p.island)}${visited.has(p.id) ? ' ✓' : ''}</small>`;
+    b.innerHTML = `<span>${esc(label)}</span><small>${esc(sub)}</small>`;
     b.addEventListener('click', () => {
       menu.open = false;
-      player.x = p.door.x;
-      player.y = p.door.y;
-      snapCamera();
-      openPlace(p);
+      go();
     });
     li.append(b);
     menuList.append(li);
+  };
+  for (const p of places) item(p.title, p.area + (visited.has(p.id) ? ' ✓' : ''), () => goTo(p.id));
+  for (const cs of caseStudies) {
+    item(cs.short || cs.title, `Exhibit · ${cs.year}${fest.state.stamps[cs.id] ? ' ✓' : ''}`, () => {
+      teleport(places.find((p) => p.id === 'museum'));
+      fest.openExhibit(cs.id);
+    });
   }
-  progressEl.textContent = `${countOf(places)}/${places.length} found`;
-  const got = countOf(curiosities);
-  stampsCount.textContent = `${got}/${curiosities.length}`;
-  stampsBtn.setAttribute('aria-label', `Stamp book: ${got} of ${curiosities.length} stamps collected`);
 }
+
+function teleport(p) {
+  player.x = p.door.x;
+  player.y = p.door.y;
+  snapCamera();
+}
+
+function goTo(id) {
+  const p = places.find((x) => x.id === id);
+  if (!p) return;
+  teleport(p);
+  openPlace(p);
+}
+
+for (const b of document.querySelectorAll('[data-go]')) b.addEventListener('click', () => goTo(b.dataset.go));
 
 document.addEventListener('pointerdown', (e) => {
   if (menu.open && !menu.contains(e.target)) menu.open = false;
@@ -157,46 +173,17 @@ function collect(id) {
 }
 
 function openPlace(p) {
-  showPanel(p.island, p.title, renderBody(p), p.color);
-  if (collect(p.id) && countOf(places) === places.length) {
-    pendingToast = 'You found every island. Thanks for sailing by!';
-  }
+  fest.openPlace(p);
+  collect(p.id);
 }
-
-function stampImage(q) {
-  if (!q.stampSrc) q.stampSrc = q.sprite.img.toDataURL();
-  return q.stampSrc;
-}
-
-function openStamps() {
-  const got = countOf(curiosities);
-  const items = curiosities
-    .map((q, i) => {
-      const has = visited.has(q.id);
-      return `
-        <li class="stamp${has ? '' : ' missing'}" style="--tilt:${((i * 37) % 11) - 5}deg">
-          <div class="stamp-ring"><img src="${stampImage(q)}" alt=""></div>
-          <p>${has ? esc(q.name) : '???'}<small>${esc(q.island)}</small></p>
-        </li>`;
-    })
-    .join('');
-  showPanel(
-    'Collected on your travels',
-    'Stamp book',
-    `<p>Little things are hidden all over the islands.
-       <span class="for-touch">Tap anything curious</span><span class="for-keys">Walk up to anything curious and press <kbd>E</kbd></span>
-       to collect its stamp. <strong>${got} of ${curiosities.length}</strong> so far.</p>
-     <ul class="stamps">${items}</ul>`,
-    C.pink,
-  );
-}
-stampsBtn.addEventListener('click', openStamps);
 
 dialog.addEventListener('click', (e) => {
   if (e.target === dialog) dialog.close();
 });
 dialog.addEventListener('close', () => {
   canvas.focus({ preventScroll: true });
+  fest.closed();
+  renderMenu();
   if (pendingToast) {
     showToast(pendingToast);
     pendingToast = null;
@@ -233,15 +220,7 @@ function poke(q) {
   }
   speech = { thing: q, text, until: clock + 3 + text.length * 0.045 };
   burst(q.x, q.topY + 20, q.burst || 'sparkles');
-  if (collect(q.id)) {
-    try {
-      navigator.vibrate?.(18);
-    } catch {}
-    stampsBtn.classList.remove('bump');
-    void stampsBtn.offsetWidth;
-    stampsBtn.classList.add('bump');
-    if (countOf(curiosities) === curiosities.length) showToast('Stamp book complete! You are now an honorary islander.');
-  }
+  fest.snap(q);
 }
 
 const interact = (t) => (isPlace(t) ? openPlace(t) : poke(t));
@@ -492,9 +471,15 @@ function camGoal() {
 function snapCamera() {
   Object.assign(cam, camGoal());
 }
+function overview(seconds) {
+  overviewUntil = clock + seconds;
+}
 function updateCamera(dt) {
-  const g = camGoal();
-  const k = reduced ? 1 : 1 - Math.exp(-dt * 7);
+  const wide = clock < overviewUntil && !dialog.open;
+  const zGoal = wide ? Math.min(vw / WORLD.w, vh / WORLD.h) * 1.02 : baseZoom;
+  zoom += (zGoal - zoom) * (reduced ? 1 : 1 - Math.exp(-dt * 2.5));
+  const g = wide ? { x: (WORLD.w - vw / zoom) / 2, y: (WORLD.h - vh / zoom) / 2 } : camGoal();
+  const k = reduced ? 1 : 1 - Math.exp(-dt * (wide ? 3 : 7));
   cam.x += (g.x - cam.x) * k;
   cam.y += (g.y - cam.y) * k;
 }
@@ -507,7 +492,8 @@ function resize() {
   canvas.height = Math.round(vh * dpr);
   canvas.style.width = `${vw}px`;
   canvas.style.height = `${vh}px`;
-  zoom = Math.max(0.72, Math.min(1.25, Math.min(vw / 900, vh / 760)));
+  baseZoom = Math.max(0.72, Math.min(1.25, Math.min(vw / 900, vh / 760)));
+  zoom = baseZoom;
   ui = vw >= 720 ? 1.15 : 1;
 }
 addEventListener('resize', () => {
@@ -516,178 +502,9 @@ addEventListener('resize', () => {
 });
 
 // ── Drawing ──
-function paint(c, color) {
-  c.fillStyle = color;
-  c.globalAlpha = 0.6;
-  c.fill();
-  c.globalAlpha = 1;
-  c.fillStyle = crayon(c, color, 0.2);
-  c.fill();
-}
-
 function ell(c, x, y, rx, ry) {
   c.beginPath();
   c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
-}
-
-// A little round bird in a pink beanie. Faces right; flipped when moving left.
-function drawBird(c, p, t) {
-  const moving = p.moving && !reduced;
-  const riding = p.bike && !p.onWater;
-  const hop = moving && !p.onWater && !riding ? Math.abs(Math.sin(t * 11)) * 4 : 0;
-  c.save();
-  c.translate(p.x, p.y);
-  c.lineJoin = 'round';
-  c.lineCap = 'round';
-
-  if (p.onWater) {
-    c.strokeStyle = 'rgba(251,248,243,0.85)';
-    c.lineWidth = 2.5;
-    const r = reduced ? 0 : (t * 0.8) % 1;
-    ell(c, 0, 0, 30 + r * 14, 7 + r * 3);
-    c.globalAlpha = 1 - r;
-    c.stroke();
-    c.globalAlpha = 1;
-    c.rotate(reduced ? 0 : Math.sin(t * 2.4) * 0.05);
-  } else {
-    c.fillStyle = 'rgba(29,27,30,0.15)';
-    ell(c, 0, 0, riding ? 28 : 15, 5);
-    c.fill();
-  }
-  if (p.flip) c.scale(-1, 1);
-
-  c.strokeStyle = INK;
-  c.lineWidth = 2.4;
-  if (p.onWater) {
-    // Boat (with the rented bike tucked in the back)
-    if (p.bike) {
-      c.save();
-      c.translate(-14, -19);
-      c.scale(0.6, 0.6);
-      drawBike(c, C.cobalt, 0);
-      c.restore();
-    }
-    c.beginPath();
-    c.moveTo(-32, -16);
-    c.lineTo(32, -16);
-    c.lineTo(22, 2);
-    c.lineTo(-24, 2);
-    c.closePath();
-    paint(c, C.orange);
-    c.strokeStyle = INK;
-    c.lineWidth = 2.4;
-    c.stroke();
-    c.strokeStyle = C.white;
-    c.lineWidth = 3;
-    c.beginPath();
-    c.moveTo(-26, -8);
-    c.lineTo(26, -8);
-    c.stroke();
-    c.strokeStyle = INK;
-    c.lineWidth = 2.4;
-    c.translate(0, -12);
-  } else if (riding) {
-    drawBike(c, C.cobalt, p.dist / 10);
-    // Pedalling legs
-    const a = reduced ? 0 : p.dist / 10;
-    c.strokeStyle = C.orange;
-    c.beginPath();
-    c.moveTo(-3, -30);
-    c.lineTo(Math.cos(a) * 5, -10 + Math.sin(a) * 5);
-    c.moveTo(1, -30);
-    c.lineTo(-Math.cos(a) * 5, -10 - Math.sin(a) * 5);
-    c.stroke();
-    c.strokeStyle = INK;
-    c.translate(-4, -26);
-  } else {
-    const step = moving ? Math.sin(t * 22) * 3 : 0;
-    c.strokeStyle = C.orange;
-    c.beginPath();
-    c.moveTo(-4, -10);
-    c.lineTo(-5 + step, 0);
-    c.moveTo(5, -10);
-    c.lineTo(5 - step, 0);
-    c.stroke();
-    c.strokeStyle = INK;
-    c.translate(0, -6 - hop);
-  }
-
-  // Tail
-  c.beginPath();
-  c.moveTo(-14, -14);
-  c.lineTo(-28, -8);
-  c.lineTo(-24, -18);
-  c.closePath();
-  paint(c, C.grey);
-  c.stroke();
-  // Body
-  ell(c, 0, -16, 18, 15);
-  c.fillStyle = PAPER;
-  c.fill();
-  paint(c, C.grey);
-  c.stroke();
-  // Wing with loops
-  ell(c, -3, -15, 11, 8);
-  c.fillStyle = C.white;
-  c.fill();
-  c.stroke();
-  c.lineWidth = 1.4;
-  c.beginPath();
-  for (let i = 0; i < 3; i++) c.arc(-9 + i * 5, -15, 2.4, Math.PI, 0);
-  c.stroke();
-  // Neck bands
-  c.lineWidth = 4;
-  c.strokeStyle = crayon(c, C.turquoise, 0.2);
-  c.beginPath();
-  c.arc(9, -26, 9, 0.6, 2.2);
-  c.stroke();
-  c.strokeStyle = crayon(c, C.pink, 0.2);
-  c.beginPath();
-  c.arc(9, -24, 11, 0.9, 2.4);
-  c.stroke();
-  c.strokeStyle = INK;
-  c.lineWidth = 2.4;
-  // Head
-  ell(c, 11, -31, 9.5, 9.5);
-  c.fillStyle = PAPER;
-  c.fill();
-  paint(c, C.grey);
-  c.stroke();
-  // Beak
-  c.beginPath();
-  c.moveTo(19, -33);
-  c.lineTo(27, -30);
-  c.lineTo(19, -28);
-  c.closePath();
-  c.fillStyle = C.marigold;
-  c.fill();
-  c.lineWidth = 1.6;
-  c.stroke();
-  // Eye + cheek
-  ell(c, 14, -33, 3, 3);
-  c.fillStyle = C.orange;
-  c.fill();
-  ell(c, 14, -33, 1.4, 1.4);
-  c.fillStyle = INK;
-  c.fill();
-  ell(c, 11, -27, 3, 2);
-  c.fillStyle = C.blush;
-  c.fill();
-  // Beanie
-  c.lineWidth = 2;
-  c.beginPath();
-  c.arc(10, -35, 10.5, Math.PI * 1.02, Math.PI * 1.98);
-  c.closePath();
-  paint(c, C.pink);
-  c.stroke();
-  c.beginPath();
-  c.rect(-1, -37, 22, 5);
-  paint(c, C.pink);
-  c.stroke();
-  ell(c, 9, -48, 4.5, 4.5);
-  paint(c, C.pink);
-  c.stroke();
-  c.restore();
 }
 
 function sparkle(c, x, y, r, color = C.yellow) {
@@ -798,7 +615,7 @@ function pill(c, text, x, y) {
 function promptFor(t) {
   const key = touchy ? 'Tap' : 'E';
   if (isPlace(t)) {
-    const verb = t.kind === 'sign' ? 'read' : 'enter';
+    const verb = t.kind === 'stand' ? 'visit' : 'enter';
     return touchy ? `Tap to ${verb} ${t.title}` : `Press E · ${t.title}`;
   }
   if (t.action === 'bike') return `${key} · ${player.bike ? 'Return the bike' : 'Rent a bike'}`;
@@ -828,7 +645,7 @@ function draw(t) {
   const items = [...world.objects, player].sort((a, b) => a.y - b.y);
   for (const o of items) {
     if (o === player) {
-      drawBird(ctx, player, t);
+      drawAvatar(ctx, player, t, fest.look(), reduced);
       continue;
     }
     const sp = o.sprite;
@@ -843,6 +660,7 @@ function draw(t) {
     }
   }
 
+  fest.drawMarks(ctx, t);
   for (const g of gulls) drawGull(ctx, g, t);
 
   for (const p of particles) {
@@ -920,7 +738,8 @@ async function start() {
   snapCamera();
   renderMenu();
   requestAnimationFrame(loop);
-  if (!visited.has(places[0].id)) openPlace(places[0]);
+  fest.initFestival({ showPanel, close: () => dialog.close(), goTo, toast: showToast, overview });
+  fest.welcome();
 }
 
 start();

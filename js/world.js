@@ -1,4 +1,4 @@
-// The Seto Inland Sea art islands, drawn in oil pastel.
+// A few small art islands, drawn in oil pastel.
 //
 // The sea, islands and island names are painted once onto a big
 // "ground" canvas. Buildings, trees and the ferry are small pre-drawn
@@ -36,6 +36,7 @@ const FOOT = {
   pumpkin: [64, 18], pine: [16, 10], olive: [14, 8], house: [60, 20], torii: [80, 10],
   lighthouse: [26, 14], redPumpkin: [76, 20], bikes: [96, 22], vending: [40, 12], cat: [18, 6],
   heartHut: [86, 22], oni: [30, 12], bigOlive: [22, 10], windmill: [70, 26], cave: [150, 34],
+  stand: [120, 20], post: [96, 30],
 };
 
 // Sprite canvas box: [width, height, anchorX, anchorY] — anchor is the front-centre base.
@@ -46,7 +47,7 @@ const BOX = {
   lighthouse: [60, 150, 30, 136], ferry: [150, 90, 75, 70], redPumpkin: [120, 110, 60, 98],
   bikes: [200, 125, 100, 112], vending: [60, 100, 30, 90], cat: [60, 50, 28, 44], heartHut: [120, 105, 60, 94],
   oni: [80, 95, 38, 86], bigOlive: [150, 145, 75, 132], windmill: [190, 210, 95, 196],
-  cave: [200, 120, 100, 104],
+  cave: [200, 120, 100, 104], stand: [170, 150, 85, 132], post: [300, 150, 150, 128],
 };
 
 const shadow = (ctx, rx, ry) => {
@@ -175,6 +176,55 @@ const PAINT = {
           : ellipse(x, y, 3, 3.5, rng, 0, 8);
       line(ctx, rng, pts, { stroke: cols[i % cols.length], width: 1.8, amp: 0.6, closed: k === 2 });
     }
+    ctx.restore();
+  },
+
+  // Festival info stand on the pier: striped awning, flyers, someone behind the counter.
+  stand(ctx, rng, color) {
+    shadow(ctx, 70, 10);
+    for (const x of [-58, 58]) line(ctx, rng, [[x, 0], [x, -96]], { width: 2.4 });
+    // attendant
+    shape(ctx, rng, ellipse(14, -66, 13, 15, rng, 0.05), { fill: C.cobalt });
+    shape(ctx, rng, ellipse(14, -88, 10, 10, rng, 0.05), { fill: '#f3d2b3' });
+    shape(ctx, rng, ellipse(14, -95, 11, 6, rng, 0.05), { fill: INK, base: INK, passes: 1 });
+    dot(ctx, 18, -88, 1.4, INK);
+    // counter
+    const counter = rect(-56, -52, 112, 52);
+    shape(ctx, rng, counter, { fill: C.white });
+    hatch(ctx, rng, counter, C.sky, { spacing: 10, alpha: 0.3 });
+    shape(ctx, rng, rect(-48, -42, 26, 30), { fill: color || C.marigold, passes: 1 });
+    ctx.save();
+    ctx.font = '700 22px Gaegu, "Comic Sans MS", cursive';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = INK;
+    ctx.fillText('i', -35, -20);
+    ctx.restore();
+    for (let i = 0; i < 4; i++) shape(ctx, rng, rect(-10 + i * 14, -60, 11, 8), { fill: [C.pink, C.yellow, C.sky, C.leaf][i], passes: 1, width: 1.6 });
+    // awning
+    const aw = [[-68, -104], [68, -104], [62, -124], [-62, -124]];
+    shape(ctx, rng, aw, { fill: C.white });
+    for (let x = -62; x < 62; x += 20) shape(ctx, rng, [[x, -104], [x + 10, -104], [x + 10, -124], [x, -124]], { fill: color || C.marigold, stroke: null, passes: 1 });
+    for (let x = -68; x < 68; x += 17) {
+      ctx.beginPath();
+      ctx.arc(x + 8.5, -104, 8.5, 0, Math.PI);
+      ctx.fillStyle = PAPER;
+      ctx.fill();
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+  },
+
+  // Post office: the letter-roofed terminal, with a round red postbox out front.
+  post(ctx, rng) {
+    PAINT.terminal(ctx, rng);
+    ctx.save();
+    ctx.translate(84, 0);
+    shadow(ctx, 14, 4);
+    shape(ctx, rng, rect(-11, -46, 22, 46), { fill: C.red });
+    shape(ctx, rng, ellipse(0, -48, 13, 7, rng, 0.05), { fill: C.red });
+    shape(ctx, rng, rect(-7, -36, 14, 3), { fill: INK, base: INK, passes: 1 });
+    shape(ctx, rng, rect(-6, -24, 12, 9), { fill: C.white, passes: 1, width: 1.6 });
     ctx.restore();
   },
 
@@ -638,22 +688,6 @@ export function buildWorld(places, curiosities = [], res = 1) {
   for (let i = 0; i < 7; i++) {
     line(g, rng, curve([1150, 400 + i * 16], [1300, 440 + i * 16], -0.15, 12), { stroke: i % 2 ? C.yellow : C.deep, width: 4, alpha: 0.7 });
   }
-  g.restore();
-
-  // Island names, written in white pastel on the water
-  g.save();
-  g.font = '700 38px Gaegu, "Comic Sans MS", cursive';
-  g.textAlign = 'center';
-  g.fillStyle = crayon(g, C.white, 0.08);
-  g.strokeStyle = C.cobalt;
-  g.lineWidth = 6;
-  g.lineJoin = 'round';
-  for (const l of lands) {
-    g.strokeText(l.name, l.x, l.y + l.ry + 42);
-    g.fillText(l.name, l.x, l.y + l.ry + 42);
-  }
-  g.fillStyle = crayon(g, C.deep, 0.2);
-  g.fillText('Takamatsu', 260, 1470);
   g.restore();
 
   return { ground, objects, colliders, isLand, ferry, spawn };
