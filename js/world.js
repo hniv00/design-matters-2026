@@ -36,7 +36,7 @@ const FOOT = {
   pumpkin: [64, 18], pine: [16, 10], olive: [14, 8], house: [60, 20], torii: [80, 10],
   lighthouse: [26, 14], redPumpkin: [76, 20], bikes: [96, 22], vending: [40, 12], cat: [18, 6],
   heartHut: [86, 22], oni: [30, 12], bigOlive: [22, 10], windmill: [70, 26], cave: [150, 34],
-  stand: [120, 20], post: [96, 30],
+  stand: [120, 20], post: [96, 30], bench: [110, 14], tea: [70, 16],
 };
 
 // Sprite canvas box: [width, height, anchorX, anchorY] — anchor is the front-centre base.
@@ -48,6 +48,7 @@ const BOX = {
   bikes: [200, 125, 100, 112], vending: [60, 100, 30, 90], cat: [60, 50, 28, 44], heartHut: [120, 105, 60, 94],
   oni: [80, 95, 38, 86], bigOlive: [150, 145, 75, 132], windmill: [190, 210, 95, 196],
   cave: [200, 120, 100, 104], stand: [170, 150, 85, 132], post: [300, 150, 150, 128],
+  bench: [190, 130, 95, 116], tea: [120, 130, 60, 116],
 };
 
 const shadow = (ctx, rx, ry) => {
@@ -213,6 +214,44 @@ const PAINT = {
       ctx.lineWidth = 2;
       ctx.stroke();
     }
+  },
+
+  // A wooden bench under an olive tree: a place to sit and think.
+  bench(ctx, rng) {
+    shadow(ctx, 70, 9);
+    ctx.save();
+    ctx.translate(-50, -4);
+    ctx.scale(1.4, 1.4);
+    PAINT.olive(ctx, rng);
+    ctx.restore();
+    ctx.save();
+    for (const x of [-46, 46]) shape(ctx, rng, rect(x - 4, -26, 8, 26), { fill: C.bark, passes: 1 });
+    shape(ctx, rng, rect(-58, -32, 116, 10), { fill: C.orange });
+    shape(ctx, rng, rect(-58, -58, 116, 9), { fill: C.orange });
+    shape(ctx, rng, rect(-58, -46, 116, 7), { fill: C.orange, passes: 1 });
+    for (const x of [-40, 40]) line(ctx, rng, [[x, -58], [x, -32]], { width: 2.2 });
+    ctx.restore();
+  },
+
+  // A little tea stall with a curtain, a kettle and two cups.
+  tea(ctx, rng) {
+    shadow(ctx, 50, 8);
+    shape(ctx, rng, rect(-40, -48, 80, 48), { fill: C.bark });
+    shape(ctx, rng, rect(-44, -54, 88, 8), { fill: C.white });
+    // curtain (noren)
+    for (let i = 0; i < 3; i++) shape(ctx, rng, rect(-42 + i * 28, -104, 26, 30), { fill: C.cobalt, passes: 1 });
+    ctx.save();
+    ctx.font = '700 15px Gaegu, "Comic Sans MS", cursive';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = C.white;
+    ctx.fillText('TEA', 0, -84);
+    ctx.restore();
+    shape(ctx, rng, rect(-46, -112, 92, 9), { fill: INK, base: INK, passes: 1 });
+    for (const x of [-42, 42]) line(ctx, rng, [[x, -54], [x, -104]], { width: 2.4 });
+    // kettle and cups
+    shape(ctx, rng, ellipse(-14, -62, 11, 8, rng, 0.05), { fill: C.green, passes: 1 });
+    line(ctx, rng, [[-3, -64], [6, -70]], { width: 2.4 });
+    for (const x of [12, 26]) shape(ctx, rng, rect(x - 4, -62, 8, 8), { fill: C.white, passes: 1, width: 1.6 });
   },
 
   // Post office: the letter-roofed terminal, with a round red postbox out front.

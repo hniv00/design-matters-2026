@@ -3,6 +3,7 @@ import { drawAvatar } from './avatar.js';
 import * as fest from './festival.js';
 import { WORLD, buildWorld } from './world.js';
 import { C, INK, heartPath } from './sketch.js';
+import { sky, startSky, drawSky } from './sky.js';
 
 const $ = (s) => document.querySelector(s);
 const canvas = $('#world');
@@ -93,7 +94,7 @@ function renderMenu() {
   };
   for (const p of places) item(p.title, p.area + (visited.has(p.id) ? ' ✓' : ''), () => goTo(p.id));
   for (const cs of caseStudies) {
-    item(cs.short || cs.title, `Exhibit · ${cs.year}${fest.state.stamps[cs.id] ? ' ✓' : ''}`, () => {
+    item(cs.short || cs.title, `Exhibit · ${cs.year}${fest.state.stubs.includes(cs.id) ? ' ✓' : ''}`, () => {
       teleport(places.find((p) => p.id === 'museum'));
       fest.openExhibit(cs.id);
     });
@@ -220,7 +221,7 @@ function poke(q) {
   }
   speech = { thing: q, text, until: clock + 3 + text.length * 0.045 };
   burst(q.x, q.topY + 20, q.burst || 'sparkles');
-  fest.snap(q);
+  fest.station(q);
 }
 
 const interact = (t) => (isPlace(t) ? openPlace(t) : poke(t));
@@ -680,6 +681,13 @@ function draw(t) {
 
   // Overlays are drawn in screen space so text stays the same size at any zoom.
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const glow = [...places, ...curiosities.filter((q) => ['lighthouse', 'vending', 'tea'].includes(q.kind))].map((o) => {
+    const sp = toScreen(o.x, o.y - 30);
+    return { x: sp.x, y: sp.y, r: (isPlace(o) ? 190 : 110) * zoom };
+  });
+  const me = toScreen(player.x, player.y - 20);
+  glow.push({ x: me.x, y: me.y, r: 90 * zoom });
+  drawSky(ctx, vw, vh, frameDt, glow, reduced);
   ctx.font = `700 ${Math.round(19 * ui)}px ${HAND}`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'alphabetic';
@@ -710,8 +718,10 @@ function draw(t) {
 }
 
 let last = performance.now();
+let frameDt = 0;
 function loop(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
+  frameDt = dt;
   last = now;
   clock += dt;
   if (!dialog.open) update(dt);
@@ -740,6 +750,10 @@ async function start() {
   requestAnimationFrame(loop);
   fest.initFestival({ showPanel, close: () => dialog.close(), goTo, toast: showToast, overview });
   fest.welcome();
+  const chip = $('#sky-chip');
+  startSky(() => {
+    chip.textContent = sky.label;
+  });
 }
 
 start();

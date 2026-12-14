@@ -2,38 +2,50 @@
 
 A portfolio you can visit like a small art festival on a few hand-drawn islands.
 
-**Prototype of the "Festival passport" concept** (branch `claude/project-thread-nbbkxk`). The visual
-style is still the old oil-pastel one; only the structure and game loop are new.
+**Prototype v2 of the "Festival passport" concept** (branch `claude/project-thread-nbbkxk`). The visual
+style is still the old oil-pastel one; only the structure and game loop are new. Every interaction is
+something a visitor would really do on an art island.
 
 ## The loop
 
-1. **Arrive by ferry.** A short welcome with two ways in: walk around, or go straight to the exhibits.
+1. **Arrive by ferry.** A short welcome with two ways in: walk around, or go straight to the museum.
 2. **Festival info stand.** Build an avatar (bird, tanuki or deer; something on its head; something on its
-   feet; a colour), then pick up to three things you came to see (UX research, design systems, AI, fintech…).
+   feet; a colour), then take up to three leaflets from the rack (UX research, design systems, AI, fintech…).
 3. **Circled map.** The camera pulls back and the stand circles the matching places in red marker.
-4. **Museum.** Four exhibits (case studies). Each needs a ticket: tear off the stub to go in. The parts of the
-   case study that match your interests are highlighted. Visiting an exhibit stamps your passport.
-5. **Disposable camera.** Poke curiosities around the map to snap them (27 shots). You can't see the photos yet.
-6. **Post office.** The film is developed (badly: thumbs, flash, blur, a date imprint), and you write a postcard:
-   photos on the front, what you came for and where you found it on the back. "Send it to a colleague" copies
-   a link that opens the islands with the same places circled.
+4. **Museum.** Shoes off at the door (your avatar's shoes wait in cubby 6), then four exhibits. Tear the ticket
+   stub to go in. Each exhibit has an audio guide (recordings to come, transcript now), the parts that match
+   your leaflets are highlighted, and the museum shop gives you a postcard of the work. After 7 pm the museum
+   does a night tour by torchlight (with a "lights on" switch). A sign asks for no screenshots.
+5. **Stamp stations.** Curiosities around the islands (pumpkins, cats, the tea stall…) have rubber stamps. You
+   press the stamp into your passport yourself, wherever you like; the first press comes out faint.
+6. **Studio (CV).** Veronika hands you her business card with both hands. The CV is the studio itself: notes on
+   the desk, roles pegged on a line, tools in a jar, the team sketchbook, framed education, the PDF in a drawer.
+7. **The bench.** Sit down for how she thinks about design.
+8. **Post office.** Write Veronika a postcard that really arrives (Web3Forms), send museum-shop postcards to a
+   colleague as links, and pick up a letter if your passport is full.
+
+Weather and time of day follow the visitor's own: the browser's time zone gives a rough city (nobody is
+asked for their location), [Open-Meteo](https://open-meteo.com/) gives its weather, and the visitor's clock
+gives day, dusk or night. To try it: `#sky-rain`, `#sky-snow-dusk`, `#sky-night` and so on.
 
 | Place | Building | Content |
 | --- | --- | --- |
-| Festival info | stand on the pier | avatar, interests, passport and camera |
-| Museum | concrete museum in a hill | 4 case studies |
-| CV | white water-drop dome | experience, education, toolbox |
+| Festival info | stand on the pier | avatar, leaflets, passport |
+| Museum | concrete museum in a hill | 4 case studies, shoe rack, audio guide, shop |
+| Studio | white water-drop dome | the CV, business card |
 | Talks & workshops | brick smelter | talks, sessions, lectures, workshops |
-| Post office | letter-roofed terminal + postbox | developed photos, postcard, contact |
+| The bench | bench under an olive tree | design approach and mindset |
+| Post office | letter-roofed terminal + postbox | message to Veronika, postcards for colleagues |
 
-Deep links: `?route=research,accessibility` or `#route-research--accessibility` (a postcard), `?exhibit=nordic` or `#exhibit-nordic` (one case study).
+Deep links: `?route=research,accessibility` or `#route-research--accessibility` (a route), `?exhibit=nordic` or `#exhibit-nordic` (one case study).
 
 It's plain HTML, CSS and JavaScript, with no build step and no dependencies.
 
 ## Editing the content
 
 Everything people read lives in **`js/content.js`**: places, case studies (with which interests each part
-proves), the interest list and where the proof is, avatar options, and curiosities with their photo captions.
+proves), the studio (CV), the interest list and where the proof is, avatar options, and curiosities with
+their stamp notes. To make the post office deliver messages, put a Web3Forms access key in `site.formKey`.
 Lines marked `TODO` or `[…]` still need real content.
 
 ## Mobile-first
@@ -48,7 +60,7 @@ Phones are the main target. The CSS base styles are for phones, and larger scree
   readable however far the map is zoomed out.
 - Instructions switch between touch and keyboard wording (`.for-touch` / `.for-keys` in `content.js`).
 - The page respects safe areas (notches, home indicator), blocks pull-to-refresh and double-tap zoom on the
-  map, and gives a small vibration when you collect a stamp on Android.
+  map, and gives a small vibration when you press a stamp on Android.
 - It can be added to the home screen as an app (`manifest.webmanifest` plus icons in `assets/`). Update
   the `name` in the manifest when you put in your own name.
 
@@ -74,7 +86,8 @@ index.html        page shell: HUD, Map menu, panel dialog
 css/style.css     paper and crayon UI styling
 js/content.js     ✏️ your content
 js/main.js        game loop, controls, camera, panels
-js/festival.js    stand, passport and stamps, tickets, camera, post office
+js/festival.js    stand, passport and stamp stations, museum, studio, post office
+js/sky.js         weather and time of day
 js/avatar.js      the avatar (creatures, hats, shoes)
 js/world.js       islands, buildings and scenery
 js/sketch.js      crayon rendering: pastel grain, wobbly lines, loop scribbles, hatching

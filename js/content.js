@@ -3,18 +3,20 @@
 //  Everything people read on the site lives here.
 //
 //  The site is an art festival on a few small islands. Visitors arrive by
-//  ferry, pick up a festival passport at the info stand, say what they came
-//  to see (their "interests"), and the stand circles the matching works on
-//  their map. Each exhibit they visit stamps the passport. At the post office
-//  they get their film developed and send a postcard with what they found.
+//  ferry, pick up a festival passport and a few leaflets at the info stand
+//  (their "interests"), and the stand circles the matching works on their map.
+//  In the museum they take their shoes off, tear a ticket and can listen to
+//  the audio guide. Curiosities around the islands have stamp stations for the
+//  passport. At the post office they write Veronika a real message.
 //
 //  Sections below:
 //    site          name, tagline, contact
-//    places        the five buildings on the map
+//    places        the buildings on the map
+//    studio        the CV, as things lying around a working studio
 //    caseStudies   the exhibits in the museum
 //    interests     what a visitor can say they came to see, and where the proof is
 //    looks         the avatar builder options
-//    curiosities   little things to photograph on the disposable camera
+//    curiosities   little things around the islands, each with a stamp station
 // ─────────────────────────────────────────────────────────────
 
 export const site = {
@@ -25,6 +27,14 @@ export const site = {
   linkedin: 'https://www.linkedin.com/', // TODO: real profile
   cv: '#', // TODO: link to the CV PDF
   oldPortfolio: 'https://hniv00.github.io/portfolio/',
+  // Messages from the post office are delivered by Web3Forms (free).
+  // Get an access key for your email at https://web3forms.com and paste it here.
+  // Until then the post office shows your email address instead.
+  formKey: '', // TODO
+  replyTime: 'I usually reply within a couple of days.',
+  // The letter waiting at the post office for visitors with a full passport. ✏️ Make it yours.
+  letter: `Dear stamp collector,<br><br>you found every single stamp. That's the kind of curiosity I like
+    working with. Thank you for wandering around my islands.<br><br>Veronika`,
 };
 
 // ── Places ───────────────────────────────────────────────────
@@ -58,56 +68,8 @@ export const places = [
     x: 1030,
     y: 520,
     color: '#86c9ee',
-    title: 'CV',
-    stamp: true,
-    body: `
-      <p>Like rice terraces: one step at a time, each a little higher than the last.</p>
-      <p>I'm a senior product designer and experience lead. I bring design foundations and
-         evidence-based practice to complex products, from enterprise analytics and national eGov
-         services to banking and accessible consumer apps.</p>
-      <h3>Experience</h3>
-      <ol class="timeline">
-        <li data-interests="leadership mentoring">
-          <span class="when">Jul 2026 – now</span>
-          <strong>Experience Lead CZ/SK</strong>
-          Ciklum · representing the Experience service line in the Czech and Slovak delivery centre,
-          leading and growing a team of designers
-        </li>
-        <li>
-          <span class="when">[years] – now</span>
-          <strong>Senior Product Designer</strong>
-          Ciklum · UX on client programmes, from discovery to design systems
-          <ul>
-            <li><strong>Ad-intelligence analytics platform</strong> (Oct 2025 – now)</li>
-            <li><strong>National eGov justice portal</strong> (Oct 2024 – Sep 2025)</li>
-            <li><strong>Nordic challenger bank</strong> (Jan 2022 – Jul 2024)</li>
-          </ul>
-        </li>
-        <li>
-          <span class="when">[years]</span>
-          <strong>React JS Developer</strong>
-          [Company] · my developer years, which is why I talk to engineers in their language
-        </li>
-        <li>
-          <span class="when">[years]</span>
-          <strong>UX Designer, Monfit</strong>
-          [one line]
-        </li>
-      </ol>
-      <h3>Education</h3>
-      <ol class="timeline">
-        <li>
-          <span class="when">– 2024</span>
-          <strong>[Degree], Tomas Bata University in Zlín</strong>
-          Thesis project: Mingly, an accessible dating platform (it's in the museum)
-        </li>
-      </ol>
-      <h3>Toolbox</h3>
-      <ul class="pills">
-        <li>Product strategy</li><li>UX research</li><li>Design systems</li><li>DesignOps</li>
-        <li>Service design</li><li>Accessibility (WCAG 2.2)</li><li>A/B testing</li><li>Usability testing</li>
-        <li>Facilitation</li><li>Lovable · Claude · ChatGPT · Gemini · Figma AI</li>
-      </ul>`,
+    title: 'Studio',
+    // The studio's contents (the CV) are in `studio` below.
   },
   {
     id: 'talks',
@@ -117,7 +79,6 @@ export const places = [
     y: 275,
     color: '#f2552c',
     title: 'Talks & workshops',
-    stamp: true,
     body: `
       <p>An old copper smelter turned art space, and the place where I share what I've learned.</p>
       <ul class="events">
@@ -129,6 +90,24 @@ export const places = [
       <p>Want me to speak or run a workshop with your team? Send a postcard from the post office.</p>`,
   },
   {
+    id: 'bench',
+    area: 'Olive island',
+    kind: 'bench',
+    x: 1690,
+    y: 770,
+    color: '#2fa36b',
+    title: 'The bench',
+    // ✏️ Your approach to design, mindset and focus. Placeholder text for now.
+    body: `
+      <p class="lede">Sit down for a minute. This is how I think about design.</p>
+      <ul class="thoughts">
+        <li><strong>Evidence over opinions.</strong> [In your words: research and data before decisions]</li>
+        <li><strong>Foundations first.</strong> [In your words: design systems, accessibility, DesignOps]</li>
+        <li><strong>Design with people, not for them.</strong> [In your words: facilitation, workshops, the team]</li>
+        <li><strong>Where I'm heading.</strong> [In your words: AI, agent experience, leading teams]</li>
+      </ul>`,
+  },
+  {
     id: 'post',
     area: 'Postbox island',
     kind: 'post',
@@ -138,6 +117,52 @@ export const places = [
     title: 'Post office',
   },
 ];
+
+// ── Studio (the CV) ──────────────────────────────────────────
+//   A working studio: each part of the CV is something lying around.
+//   data-interests highlights a line for visitors who came for that interest.
+export const studio = {
+  intro: 'Senior product designer and experience lead. I bring design foundations and evidence-based practice to complex products, from enterprise analytics and national eGov services to banking and accessible consumer apps.',
+  desk: {
+    title: 'On the desk',
+    note: 'What I\'m working on right now',
+    items: [
+      { text: 'Growing the Experience team in the Czech and Slovak delivery centre', interests: 'leadership mentoring' },
+      { text: 'Research and a first design system for an ad-intelligence analytics platform', interests: 'research design-system' },
+      { text: 'Notes from my Design Matters Tokyo talk on designing for AI agents', interests: 'ai speaking' },
+    ],
+  },
+  line: {
+    title: 'On the line',
+    note: 'Where I\'ve been, newest first',
+    roles: [
+      { when: 'Jul 2026 – now', role: 'Experience Lead CZ/SK', where: 'Ciklum', line: 'Representing the Experience service line and leading a team of designers', interests: 'leadership mentoring' },
+      { when: '[years] – now', role: 'Senior Product Designer', where: 'Ciklum', line: 'Ad-intelligence platform, national eGov justice portal, Nordic challenger bank' },
+      { when: '[years]', role: 'React JS Developer', where: '[Company]', line: 'My developer years, which is why I talk to engineers in their language' },
+      { when: '[years]', role: 'UX Designer', where: 'Monfit', line: '[one line]' },
+    ],
+  },
+  jar: {
+    title: 'In the jar',
+    note: 'Tools and skills',
+    tools: ['Product strategy', 'UX research', 'Design systems', 'DesignOps', 'Service design', 'Accessibility (WCAG 2.2)', 'A/B testing', 'Usability testing', 'Facilitation', 'Figma', 'Lovable', 'Claude', 'ChatGPT', 'Gemini', 'Figma AI'],
+  },
+  sketchbook: {
+    title: 'The team sketchbook',
+    note: 'Leading and mentoring',
+    items: [
+      { text: 'Leading and growing the Experience team at Ciklum CZ/SK', interests: 'leadership' },
+      { text: 'Mentored a junior designer through the Mingly redesign', interests: 'mentoring' },
+      { text: 'Lectures at VŠE on accessibility and designer–developer collaboration', interests: 'mentoring speaking' },
+      { text: '[More on how you lead and mentor]', interests: 'leadership mentoring' },
+    ],
+  },
+  wall: {
+    title: 'Framed on the wall',
+    note: 'Education',
+    items: [{ when: '– 2024', text: '[Degree], Tomas Bata University in Zlín', line: 'Thesis project: Mingly (it\'s in the museum)' }],
+  },
+};
 
 // ── Case studies (the museum's exhibits) ─────────────────────
 //   sections[].interests  which interests this part proves; it gets
@@ -341,66 +366,71 @@ export const looks = {
 };
 
 // ── Curiosities ──────────────────────────────────────────────
-//   Walk up and press E (or tap) to hear a line and snap a photo on the
-//   disposable camera. Photos stay a surprise until the film is developed
-//   at the post office.
-//     photo.flaw     what went wrong with the shot: blur | flash | tilt | thumb | dark
-//     photo.caption  written on the back of the print. ✏️ Make these yours.
+//   Walk up and press E (or tap) to hear a line. Most have a stamp station:
+//   the visitor presses the stamp into their festival passport themselves.
+//     stamp.motif   the drawing on the rubber stamp: cat | pumpkin | dots | heart
+//                   | ogre | can | lighthouse | gate | olive | cup
+//     stamp.note    printed under the stamp in the passport. ✏️ Make these yours:
+//                   a funny fact about you that doesn't belong in a CV.
 export const curiosities = [
   {
     id: 'bikes', kind: 'bikes', x: 690, y: 960, name: 'Bike rental', action: 'bike',
     rentText: 'Here you go! Ride anywhere, even onto the ferry. Bring it back when you\'re done.',
     returnText: 'Thanks for bringing it back! Come ride again soon.',
-    photo: { flaw: 'blur', caption: 'Took this while riding. Do not recommend.' },
   },
   {
     id: 'yellow-pumpkin', kind: 'pumpkin', x: 575, y: 1040, name: 'Yellow pumpkin',
     lines: ['A giant dotted pumpkin, sunbathing at the end of the pier.', 'You try to count the dots. You lose count at 43.'],
-    photo: { flaw: 'thumb', caption: 'The pumpkin, and my thumb, also famous.' },
+    stamp: { motif: 'dots', note: 'Counted the dots. Lost count at 43.' },
   },
   {
     id: 'red-pumpkin', kind: 'redPumpkin', x: 290, y: 965, name: 'Red pumpkin',
     lines: ['A red pumpkin full of holes. You peek inside and it echoes: hellooo!', 'Still echoing. Hellooo...'],
-    photo: { flaw: 'flash', caption: 'Flash was on. The pumpkin is now white.' },
+    stamp: { motif: 'pumpkin', note: 'Said hello to a pumpkin. It said hello back.' },
   },
   {
     id: 'heart-hut', kind: 'heartHut', x: 1240, y: 570, name: 'Heartbeat hut', burst: 'hearts',
     lines: ['Ba-dum. Ba-dum. Thousands of recorded heartbeats echo inside.', 'You could leave yours here too, someday.'],
-    photo: { flaw: 'dark', caption: 'It was very dark in there. Trust me, it was moving.' },
+    stamp: { motif: 'heart', note: 'Ba-dum. Ba-dum.' },
   },
   {
     id: 'oni', kind: 'oni', x: 900, y: 1098, name: 'Friendly ogre',
     lines: ['This island is said to be the ogre island from an old tale.', 'This ogre just waves. You wave back.'],
-    photo: { flaw: 'tilt', caption: 'He waved, I panicked.' },
+    stamp: { motif: 'ogre', note: 'Waved at an ogre. Survived.' },
   },
   {
     id: 'ogi-cat', kind: 'cat', x: 1300, y: 1080, color: '#f5a623', name: 'Island cat', burst: 'hearts',
     lines: ['Mrrp. The cat allows exactly one pat.', 'The cat is asleep now. Shh.'],
-    photo: { flaw: 'blur', caption: 'The cat moved. Cats always move.' },
+    stamp: { motif: 'cat', note: 'Allowed exactly one pat.' },
   },
   {
     id: 'port-cat', kind: 'cat', x: 770, y: 1430, color: '#8b8f99', name: 'Port cat', burst: 'hearts',
     lines: ['A grey cat waiting for the fishing boats. Mrow.', 'It blinks at you slowly. That means you\'re friends now.'],
-    photo: { flaw: 'flash', caption: 'Mid-blink. Friendship confirmed.' },
+    stamp: { motif: 'cat', note: 'Slow blink. Friends now.' },
   },
   {
     id: 'vending', kind: 'vending', x: 880, y: 1395, name: 'Vending machine',
     lines: ['Ka-chunk! A cold can of peach soda.', 'Ka-chunk! Hot milk tea, in a can, somehow.', 'Ka-chunk! Barley tea. Very refreshing.'],
-    photo: { flaw: 'tilt', caption: 'A vending machine. I had a whole roll of film.' },
+    stamp: { motif: 'can', note: 'Ka-chunk!' },
   },
   {
     id: 'lighthouse', kind: 'lighthouse', x: 1130, y: 1352, name: 'Red lighthouse',
     lines: ['The little red lighthouse. Its glass glows like a lantern at dusk.'],
-    photo: { flaw: 'tilt', caption: 'The lighthouse was straight. I was not.' },
+    stamp: { motif: 'lighthouse', note: 'Glows at dusk. Come back tonight.' },
   },
   {
     id: 'torii', kind: 'torii', x: 1530, y: 990, name: 'Seaside gate',
     lines: ['You bow at the gate. A breeze rustles the olive groves.'],
-    photo: { flaw: 'thumb', caption: 'A very respectful thumb.' },
+    stamp: { motif: 'gate', note: 'Bowed. The breeze bowed back.' },
   },
   {
     id: 'old-olive', kind: 'bigOlive', x: 1810, y: 880, name: 'Old olive tree',
     lines: ['This olive tree must be ancient.', 'You find a heart-shaped leaf. Lucky!'],
-    photo: { flaw: 'dark', caption: 'Shot at sunset. Mostly sunset.' },
+    stamp: { motif: 'olive', note: 'Found a heart-shaped leaf.' },
+  },
+  {
+    id: 'tea', kind: 'tea', x: 1590, y: 880, name: 'Tea stall',
+    lines: ['“Tea? Veronika says tea beats coffee. Every single time.”', 'A second cup. Still warm, still better than coffee.'],
+    stamp: { motif: 'cup', note: 'Veronika would pick tea over coffee. Every time.' },
   },
 ];
