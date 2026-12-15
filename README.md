@@ -24,9 +24,8 @@ something a visitor would really do on an art island.
 8. **Post office.** Write Veronika a postcard that really arrives (Web3Forms), send museum-shop postcards to a
    colleague as links, and pick up a letter if your passport is full.
 
-Weather and time of day follow the visitor's own: the browser's time zone gives a rough city (nobody is
-asked for their location), [Open-Meteo](https://open-meteo.com/) gives its weather, and the visitor's clock
-gives day, dusk or night. To try it: `#sky-rain`, `#sky-snow-dusk`, `#sky-night` and so on.
+The weather is the real weather on Naoshima today, from [Open-Meteo](https://open-meteo.com/), and the
+visitor's clock gives day, dusk or night. To try it: `#sky-rain`, `#sky-snow-dusk`, `#sky-night` and so on.
 
 | Place | Building | Content |
 | --- | --- | --- |

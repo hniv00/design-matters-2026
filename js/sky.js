@@ -1,39 +1,11 @@
-// Weather and time of day on the islands follow the visitor's own.
-//
-// Nobody is asked for their location: the browser's time zone (for example
-// Europe/Berlin) gives a rough city, Open-Meteo gives that city's weather,
-// and the visitor's clock gives the time of day. If anything fails, the
-// islands get the weather near Naoshima instead.
+// The islands have the real weather of Naoshima, from Open-Meteo, and the
+// time of day follows the visitor's own clock. If the weather can't be
+// fetched, the sky stays clear.
 //
 // For trying it out: add #sky-rain, #sky-snow, #sky-fog, #sky-cloudy,
 // #sky-night, #sky-dusk (or combine them, #sky-rain-night) to the address.
 
-const NAOSHIMA = { lat: 34.46, lon: 133.99, name: 'the islands' };
-
-// Time zone → a city in it. Rough on purpose.
-const ZONES = {
-  'Europe/Prague': [50.08, 14.44], 'Europe/Bratislava': [48.15, 17.11], 'Europe/Berlin': [52.52, 13.4],
-  'Europe/Vienna': [48.21, 16.37], 'Europe/Warsaw': [52.23, 21.01], 'Europe/Budapest': [47.5, 19.04],
-  'Europe/London': [51.51, -0.13], 'Europe/Dublin': [53.35, -6.26], 'Europe/Paris': [48.86, 2.35],
-  'Europe/Amsterdam': [52.37, 4.9], 'Europe/Brussels': [50.85, 4.35], 'Europe/Zurich': [47.38, 8.54],
-  'Europe/Madrid': [40.42, -3.7], 'Europe/Lisbon': [38.72, -9.14], 'Europe/Rome': [41.9, 12.5],
-  'Europe/Copenhagen': [55.68, 12.57], 'Europe/Stockholm': [59.33, 18.07], 'Europe/Oslo': [59.91, 10.75],
-  'Europe/Helsinki': [60.17, 24.94], 'Europe/Tallinn': [59.44, 24.75], 'Europe/Riga': [56.95, 24.11],
-  'Europe/Vilnius': [54.69, 25.28], 'Europe/Kyiv': [50.45, 30.52], 'Europe/Kiev': [50.45, 30.52],
-  'Europe/Bucharest': [44.43, 26.1], 'Europe/Sofia': [42.7, 23.32], 'Europe/Athens': [37.98, 23.73],
-  'Europe/Istanbul': [41.01, 28.98], 'Europe/Belgrade': [44.79, 20.45], 'Europe/Zagreb': [45.81, 15.98],
-  'Europe/Ljubljana': [46.06, 14.51],
-  'America/New_York': [40.71, -74.01], 'America/Toronto': [43.65, -79.38], 'America/Chicago': [41.88, -87.63],
-  'America/Denver': [39.74, -104.99], 'America/Phoenix': [33.45, -112.07], 'America/Los_Angeles': [34.05, -118.24],
-  'America/Vancouver': [49.28, -123.12], 'America/Mexico_City': [19.43, -99.13], 'America/Sao_Paulo': [-23.55, -46.63],
-  'America/Argentina/Buenos_Aires': [-34.6, -58.38], 'America/Bogota': [4.71, -74.07],
-  'Asia/Tokyo': [35.68, 139.69], 'Asia/Seoul': [37.57, 126.98], 'Asia/Shanghai': [31.23, 121.47],
-  'Asia/Hong_Kong': [22.32, 114.17], 'Asia/Singapore': [1.35, 103.82], 'Asia/Kolkata': [28.61, 77.21],
-  'Asia/Calcutta': [28.61, 77.21], 'Asia/Dubai': [25.2, 55.27], 'Asia/Jerusalem': [31.77, 35.21],
-  'Asia/Bangkok': [13.76, 100.5], 'Asia/Jakarta': [-6.21, 106.85], 'Asia/Manila': [14.6, 120.98],
-  'Australia/Sydney': [-33.87, 151.21], 'Australia/Melbourne': [-37.81, 144.96], 'Pacific/Auckland': [-36.85, 174.76],
-  'Africa/Cairo': [30.04, 31.24], 'Africa/Johannesburg': [-26.2, 28.05], 'Africa/Lagos': [6.52, 3.38],
-};
+const NAOSHIMA = { lat: 34.46, lon: 133.99 };
 
 // Open-Meteo weather codes → what we draw
 const KIND = (code) =>
@@ -85,11 +57,7 @@ export async function startSky(onChange) {
     onChange?.();
   });
   if (forced().kind) return;
-  let zone = '';
-  try {
-    zone = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-  } catch {}
-  const [lat, lon] = ZONES[zone] || [NAOSHIMA.lat, NAOSHIMA.lon];
+  const { lat, lon } = NAOSHIMA;
   try {
     const ctrl = new AbortController();
     setTimeout(() => ctrl.abort(), 6000);
