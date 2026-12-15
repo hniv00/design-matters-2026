@@ -1,90 +1,18 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="Islands" />
-    <title>Veronika Hniličková · Senior Product Designer & Experience Team Lead</title>
-    <meta name="claude:search" content="A playable designer portfolio set on hand-drawn art islands. Visitors build a little avatar, take leaflets at an info stand, slip off their shoes in a museum with audio guides, press stamps into a festival passport at curious spots and write a real message at the post office. The islands have real island weather, and the time of day follows the visitor's clock. Black ink line and two-colour risograph style, like a festival map or a cosy exploration game." />
-    <meta name="description" content="Portfolio of Veronika Hniličková, senior product designer and experience lead: a small art festival on hand-drawn islands." />
-    <meta property="og:title" content="Veronika Hniličková · Portfolio" />
-    <meta property="og:description" content="A portfolio you can visit like an art festival on a few small islands." />
-    <meta name="theme-color" content="#1F3FD1" />
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="assets/icon-180.png" />
-    <link rel="manifest" href="manifest.webmanifest" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="css/style.css" />
-  </head>
-  <body>
-    <!-- Rough crayon edge used by the UI borders -->
-    <svg class="defs" aria-hidden="true" focusable="false">
-      <filter id="crayon-edge">
-        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="4" result="noise" />
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.5" />
-      </filter>
-      <filter id="stamp-rough">
-        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="9" result="n" />
-        <feDisplacementMap in="SourceGraphic" in2="n" scale="2.5" result="d" />
-        <feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="2" seed="3" result="blot" />
-        <feColorMatrix in="blot" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.6 1.55" result="holes" />
-        <feComposite in="d" in2="holes" operator="in" />
-      </filter>
-    </svg>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fcf7ed">
+<title>Design Islands Festival · Veronika Hniličková</title>
+<meta name="description" content="Take the ferry through Veronika Hniličková’s product design portfolio. Four projects, an open studio and a post office.">
+<style id="paper-stock"></style>
+<link rel="stylesheet" href="css/collage.css">
+</head><body>
 
-    <header class="hud">
-      <a class="brand paper" href="./">
-        <span class="name-full" id="brand-name">Veronika Hniličková</span>
-        <span class="name-short" id="brand-short" aria-hidden="true">Veronika</span>
-        <small id="brand-tagline"></small>
-      </a>
-      <div class="hud-right">
-        <button type="button" class="paper chip quick" data-go="museum">Exhibits</button>
-        <button type="button" class="paper chip quick wide-only" data-go="cv">CV</button>
-        <button type="button" class="paper chip quick wide-only" data-go="post">Contact</button>
-        <details class="menu" id="menu">
-          <summary class="paper chip">Map</summary>
-          <ul class="paper" id="menu-list"></ul>
-        </details>
-      </div>
-    </header>
-
-    <main>
-      <canvas id="world" tabindex="0" aria-label="A hand-drawn map of islands. Use the arrow keys to walk, or the Map menu to visit each place."></canvas>
-      <p class="paper chip hint" id="hint">
-        <span class="for-touch">Tap or hold anywhere to walk · tap things to poke them</span>
-        <span class="for-keys">Arrow keys or WASD to walk · E to go in or poke things · or click anywhere</span>
-      </p>
-      <p class="paper chip toast" id="toast" role="status" hidden></p>
-      <div class="kit" id="kit" hidden>
-        <button type="button" class="paper chip kit-btn" id="passport" aria-label="Festival passport">
-          <svg class="ico" viewBox="0 0 24 28" aria-hidden="true"><rect x="2" y="2" width="20" height="24" rx="2.5" fill="#1F3FD1" stroke="#1A1A1A" stroke-width="2"/><circle cx="12" cy="12" r="5" fill="none" stroke="#F7B3A0" stroke-width="1.8"/><path d="M7 12h10M12 7c-2 3-2 7 0 10M12 7c2 3 2 7 0 10" stroke="#F7B3A0" stroke-width="1.2" fill="none"/><path d="M7 21h10" stroke="#F7B3A0" stroke-width="1.8"/></svg>
-          <span class="label">Passport</span><span class="count" id="stamp-count"></span>
-        </button>
-      </div>
-      <p class="paper chip sky-chip" id="sky-chip" title="Today's real weather on the islands, and your time of day"></p>
-      <div class="torch" id="torch" popover="manual" aria-hidden="true"></div>
-      <div class="meishi" id="meishi" popover="manual" aria-hidden="true"></div>
-      <noscript>
-        <p class="paper noscript">This portfolio is a little explorable world and needs JavaScript to run.</p>
-      </noscript>
-    </main>
-
-    <dialog id="panel" aria-labelledby="panel-title">
-      <div class="sheet-handle" aria-hidden="true"></div>
-      <form method="dialog" class="close-form">
-        <button class="close" aria-label="Close">✕</button>
-      </form>
-      <p class="kicker" id="panel-kicker"></p>
-      <h2 id="panel-title" tabindex="-1" autofocus></h2>
-      <div id="panel-body"></div>
-    </dialog>
-
-    <script type="module" src="js/main.js"></script>
-  </body>
-</html>
+<img hidden id="artwork" alt="" src="assets/collage/print.png">
+<img hidden id="objects" alt="" src="assets/collage/objects.png">
+<img hidden id="cast" alt="" src="assets/collage/cast.png">
+<img hidden id="places" alt="" src="assets/collage/places.png">
+<div id="app">
+<header><div class="mast"><button data-go="ferry" class="brand" aria-label="Design Islands Festival"><svg aria-hidden="true" viewBox="0 0 42 36"><circle cx="21" cy="14" r="13" fill="#ff411d"/><path stroke="currentColor" stroke-width="3.6" d="M2 25h38M8 32h26"/></svg><span>Design Islands Festival</span></button><button data-go="pass" id="pass" aria-label="Your festival pass">Pass</button><button data-go="map" class="compass">Map</button></div><nav aria-label="Portfolio"><button data-go="museum" title="Museum">Case studies</button><button data-go="studio" title="Studio">CV</button><button data-go="talks" title="Stage">Talks</button><button data-go="bench" title="The bench">Approach</button><button data-go="post" title="Post office">Contact</button></nav></header>
+<main tabindex="-1"></main>
+</div><script type="module" src="js/collage.js"></script></body></html>

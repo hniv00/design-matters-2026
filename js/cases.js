@@ -11,13 +11,13 @@
 //      work    a piece of work: kicker, title, paras, image { src, alt }
 //              interests: highlights it for visitors who came for those
 //      list    outcomes
-//    learned           "What I learned", the closing note
+//    learned           "What She learned", the closing note
 // ─────────────────────────────────────────────────────────────
 
 export const caseDetails = {
   adintelligence: {
     headline: "Raising a data analytics platform's design and strategy <em>maturity</em>.",
-    intro: "An <strong>enterprise ad-intelligence platform</strong>, where customers track competitor spend, analyse market allocation and monitor ad airings across very large datasets. A powerful product that had grown feature by feature, with direction set largely on assumption and feedback, with no shared design system underneath. I was brought in to raise its product design and strategy maturity, first through a focused one-month diagnostic, then an ongoing transformation.",
+    intro: "An <strong>enterprise ad-intelligence platform</strong>, where customers track competitor spend, analyse market allocation and monitor ad airings across very large datasets. A powerful product that had grown feature by feature, with direction set largely on assumption and feedback, with no shared design system underneath. Veronika was brought in to raise its product design and strategy maturity, first through a focused one-month diagnostic, then an ongoing transformation.",
     facts: [["Sector", "Ad intelligence · Media monitoring · Analytics"], ["Platform", "Enterprise web app · desktop-first SaaS"], ["Scope", "Diagnostic · Research · Design system · Product strategy"], ["Duration", "Oct 2025 – July 2026"], ["Type", "Client project"]],
     heroCaption: "Presented partially anonymised; no real data, abstracted view.",
     parts: [
@@ -44,7 +44,7 @@ export const caseDetails = {
             title: "Product diagnostic",
             interests: ["leadership", "ai"],
             paras: [
-              "A focused assessment across product, design and intelligent automation. I contributed stakeholder and customer interviews, a UX/UI audit, proto-personas, journey maps and exploratory design visions — feeding a prioritised set of recommendations and a clear <em>product North Star</em> for the year ahead.",
+              "A focused assessment across product, design and intelligent automation. She contributed stakeholder and customer interviews, a UX/UI audit, proto-personas, journey maps and exploratory design visions — feeding a prioritised set of recommendations and a clear <em>product North Star</em> for the year ahead.",
             ],
             image: { src: "assets/projects/ai-work1.webp", alt: "Diagnostic — audit, journey maps, recommendations (abstracted)" },
           },
@@ -54,7 +54,7 @@ export const caseDetails = {
             title: "Design system &amp; DesignOps from scratch",
             interests: ["design-system"],
             paras: [
-              "In Phase 2 I built the platform's first design system: foundations, tokens and a documented component library. I embedded design into the product development lifecycle with a lightweight <em>DesignOps workflow</em>. It's now in active use by engineering, making development faster and more consistent.",
+              "In phase two, Veronika built the platform's first design system: foundations, tokens and a documented component library. She embedded design into the product development lifecycle with a lightweight <em>DesignOps workflow</em>. It's now in active use by engineering, making development faster and more consistent.",
             ],
             image: { src: "assets/projects/ai-work2.webp", alt: "Design-system foundations, tokens & components (abstracted)" },
           },
@@ -64,7 +64,7 @@ export const caseDetails = {
             title: "Structured research for roadmap prioritisation",
             interests: ["research", "data"],
             paras: [
-              "To replace assumption-driven decisions with validated insight, together with a researcher, we ran <em>in-depth interviews</em> across both customer segments: a deliberate mix of novice to advanced users spanning buyer, analyst, executive, seller and researcher roles. We launched a <em>quantitative survey</em> right after.",
+              "To replace assumption-driven decisions with validated insight, Veronika and a researcher ran <em>in-depth interviews</em> across both customer segments: a deliberate mix of novice to advanced users spanning buyer, analyst, executive, seller and researcher roles. They launched a <em>quantitative survey</em> right after.",
               "Synthesising that research into the roadmap: validating the core persona hypothesis (<em>deep-analysis users vs. quick-answer users</em>), identifying the outliers that don't fit the model, and using insights to shape and prioritise what features and initiatives come next.",
             ],
             image: { src: "assets/projects/ai-work3.webp", alt: "Research synthesis across segments (abstracted)" },
@@ -75,7 +75,7 @@ export const caseDetails = {
             title: "Quick improvements &amp; exploration",
             interests: ["ai", "research"],
             paras: [
-              "Alongside the strategy work, I turned audit quick wins into concrete UX improvements — tickets put directly in development. I also ideated next-generation features, including a <em>personalised homepage concept</em> with AI insights — concept-tested with users before any code to cut time-to-value.",
+              "Alongside the strategy work, she turned audit quick wins into concrete UX improvements — tickets put directly in development. She also explored next-generation features, including a <em>personalised homepage concept</em> with AI insights — concept-tested with users before any code to cut time-to-value.",
             ],
             image: { src: "assets/projects/ai-work5.webp", alt: "Personalised homepage concept (abstracted)" },
           },
@@ -101,7 +101,7 @@ export const caseDetails = {
   },
   nordic: {
     headline: "Building the design function and the design <em>culture</em> for a bank that lacked both.",
-    intro: "A digital-first <strong>Scandinavian challenger bank</strong> across three Nordic markets. Mortgages at its core, savings alongside, and a unique product for the elderly. I joined as its first dedicated web UX designer. I owned the work end-to-end, from public marketing sites to the online-banking portals.",
+    intro: "A digital-first <strong>Scandinavian challenger bank</strong> across three Nordic markets. Mortgages at its core, savings alongside, and a unique product for the elderly. Veronika joined as its first dedicated web UX designer. She owned the work end-to-end, from public marketing sites to the online-banking portals.",
     facts: [["Sector", "Fintech · Mortgage & savings bank"], ["Platform", "Responsive web · mobile-first"], ["Scope", "Public sites + banking portals"], ["Duration", "2022–2024 · 2.5 yrs"], ["Type", "Client project"]],
     heroCaption: "Presented anonymised; no real data, all visuals are abstracted.",
     parts: [
@@ -116,7 +116,7 @@ export const caseDetails = {
               { title: "A misunderstood proposition", html: "Many potential clients arrived expecting personal loans the bank no longer offered. The public website had to say plainly what the bank does and doesn't." },
             ],
           },
-          { type: 'pull', html: "As the only designer, I owned the work end-to-end and had to advocate for human-centred approach." },
+          { type: 'pull', html: "As the only designer, she owned the work end-to-end and had to advocate for a human-centred approach." },
         ],
       },
       {
@@ -138,7 +138,7 @@ export const caseDetails = {
             title: "From filing cabinet to live dashboard",
             interests: ["fintech"],
             paras: [
-              "Two disconnected portals (savings transactions and mortgage document-storage) became one online-banking experience. I made the mortgage part genuinely interactive, with a clear dashboard and motivating elements like repayment bonuses.",
+              "Two disconnected portals (savings transactions and mortgage document-storage) became one online-banking experience. She made the mortgage part genuinely interactive, with a clear dashboard and motivating elements like repayment bonuses.",
             ],
             image: { src: "assets/projects/nb-work2.webp", alt: "Unified online-banking dashboard (abstracted)" },
           },
@@ -148,7 +148,7 @@ export const caseDetails = {
             title: "Self-service mortgage center",
             interests: ["fintech", "service-design"],
             paras: [
-              "To relieve the call centres and give clients control, I designed self-service access to the mortgage application: customers could see <em>current status</em>, upcoming steps, the reasons behind a potential rejection, and exactly which documents the banker still needed to proceed.",
+              "To relieve the call centres and give clients control, Veronika designed self-service access to the mortgage application: customers could see <em>current status</em>, upcoming steps, the reasons behind a potential rejection, and exactly which documents the banker still needed to proceed.",
             ],
             image: { src: "assets/projects/nb-work3.webp", alt: "Mortgage self-service status flow (abstracted)" },
           },
@@ -158,7 +158,7 @@ export const caseDetails = {
             title: "Quiet summer turned into an accessibility backlog",
             interests: ["accessibility"],
             paras: [
-              "Nordic summers slowed the roadmap, which freed two months to set my own focus. I ran a <em>full accessibility audit</em> of the public sites, structured and prioritised the issues with the team into a backlog, and set developers up to clear them gradually over the following six months alongside their main work.",
+              "Nordic summers slowed the roadmap, which freed two months to pursue a project of her choice. She ran a <em>full accessibility audit</em> of the public sites, structured and prioritised the issues with the team into a backlog, and set developers up to clear them gradually over the following six months alongside their main work.",
             ],
             image: { src: "assets/projects/nb-work4.webp", alt: "Accessibility-audit backlog (abstracted)" },
           },
@@ -168,7 +168,7 @@ export const caseDetails = {
             title: "Designing for the 60+ audience",
             interests: ["accessibility", "research"],
             paras: [
-              "A dedicated <em>product for the elderly</em> took me past contrast ratios into the psychology of how older adults experience digital services: their mental models, confidence and trust issues, and the surprising facts about their digital habits. This understanding drove the information architecture, content and interaction patterns.",
+              "A dedicated <em>product for the elderly</em> took her past contrast ratios into the psychology of how older adults experience digital services: their mental models, confidence and trust issues, and the surprising facts about their digital habits. This understanding drove the information architecture, content and interaction patterns.",
             ],
             image: { src: "assets/projects/nb-work5.webp", alt: "60+ sub-brand — research-led IA (abstracted)" },
           },
@@ -178,7 +178,7 @@ export const caseDetails = {
             title: "Every stakeholder gets to read the same data",
             interests: ["research", "facilitation", "leadership"],
             paras: [
-              "I ran ongoing usability tests and multi-month satisfaction surveys, then set up a shared cloud folder where every stakeholder could access the data — both raw and in a summarised, simplified version. It surfaced something that changed the conversation with leadership: the real dissatisfaction wasn't with the interface, it was with <em>service and communication</em>.",
+              "She ran ongoing usability tests and multi-month satisfaction surveys, then set up a shared cloud folder where every stakeholder could access the data — both raw and in a summarised, simplified version. It surfaced something that changed the conversation with leadership: the real dissatisfaction wasn't with the interface, it was with <em>service and communication</em>.",
             ],
             image: { src: "assets/projects/nb-work6.webp", alt: "Survey-insights summary (abstracted)" },
           },
@@ -200,11 +200,11 @@ export const caseDetails = {
         ],
       },
     ],
-    learned: "Much of the pushback came from stakeholders without a design background — choosing a colour for taste over contrast, or requesting to fill the negative space because it “looked empty.” I learned to argue from <em>clear, data-driven evidence</em>. I also learned to translate UX insight into business language, showing not just <em>what the problem was, but why it mattered</em>.",
+    learned: "Much of the pushback came from stakeholders without a design background — choosing a colour for taste over contrast, or requesting to fill the negative space because it “looked empty.” She learned to argue from <em>clear, data-driven evidence</em>. She also learned to translate UX insight into business language, showing not just <em>what the problem was, but why it mattered</em>.",
   },
   egov: {
     headline: "Architecting the UX for a national justice system's <em>digital</em> transformation.",
-    intro: "A <strong>Middle Eastern government ministry</strong> set out to bring its entire justice system online — end-to-end digital courts with national digital-identity integration. With a programme already in flight, our team was brought in to lead the UX design and architecture — working alongside another vendor to shape a complex public-serving product.",
+    intro: "A <strong>Middle Eastern government ministry</strong> set out to bring its entire justice system online — end-to-end digital courts with national digital-identity integration. With a programme already in flight, Veronika’s team was brought in to lead the UX design and architecture — working alongside another vendor to shape a complex public-serving product.",
     facts: [["Sector", "Public sector · GovTech · LegalTech"], ["Platform", "eGov portal · internal + citizen-facing"], ["Surface", "Service blueprints · RTL system · IA"], ["Duration", "Oct 2024 – Sep 2025"], ["Type", "Client project"]],
     heroCaption: "Presented heavily anonymised; all visuals abstracted.",
     parts: [
@@ -231,7 +231,7 @@ export const caseDetails = {
             title: "UX mapping &amp; RTL design system",
             interests: ["service-design", "design-system", "govtech"],
             paras: [
-              "Discovery was heavy service mapping, role modelling and edge-case analysis before any UI. I worked on this together with <em>business analysts from our team</em>, in constant communication with another design team and analysts from the other vendor and product owners on the client side. Alongside, we built a scalable <em>Right-to-Left design system</em> to modern enterprise standards: Arabic typography, grid and fully mirrored interactive components.",
+              "Discovery was heavy service mapping, role modelling and edge-case analysis before any UI. She worked with her team’s <em>business analysts</em>, in constant communication with another design team and analysts from the other vendor and product owners on the client side. In parallel, the team built a scalable <em>Right-to-Left design system</em> to modern enterprise standards: Arabic typography, grid and fully mirrored interactive components.",
             ],
             image: { src: "assets/projects/gov-work1.webp", alt: "LTR-vs-RTL component comparison (abstracted)" },
           },
@@ -241,7 +241,7 @@ export const caseDetails = {
             title: "Complex judicial-services workflows",
             interests: ["service-design", "govtech"],
             paras: [
-              "Our team owned several judicial-services modules built on complex, multi-role workflows, where legal professionals, citizens and court staff all act together. We produced <em>hybrid system-and-journey maps</em> that made the logic legible to stakeholders.",
+              "Her team owned several judicial-services modules built on complex, multi-role workflows, where legal professionals, citizens and court staff all act together. They produced <em>hybrid system-and-journey maps</em> that made the logic legible to stakeholders.",
               "An example module is the <em>“online marriage”</em>. Such a flow requires digital-identity verification, secure document submission and asynchronous judicial approvals, turning a paper-heavy, in-person process into a coherent remote service while preserving its legal weight.",
             ],
             image: { src: "assets/projects/gov-work2.webp", alt: "Hybrid system-and-journey map — branching across roles (abstracted)" },
@@ -277,9 +277,9 @@ export const caseDetails = {
   },
   mingly: {
     headline: "Connection for everyone — a dating app that's <em>accessible</em> by default.",
-    intro: "A research-led rebrand and redesign of <strong>TvojeLáska → Mingly</strong>, an online dating platform built primarily for people with disabilities while staying open to everyone. I owned it end-to-end: from primary research, through branding, to a prototype validated with disabled users.",
+    intro: "A research-led rebrand and redesign of <strong>TvojeLáska → Mingly</strong>, an online dating platform built primarily for people with disabilities while staying open to everyone. Veronika owned it end-to-end: from primary research, through branding, to a prototype validated with disabled users.",
     facts: [["Sector", "Non-profit · Online dating"], ["Platform", "Responsive web · mobile-first"], ["Scope", "Redesign · Rebrand · Accessibility"], ["Duration", "Mar – Nov 2023"], ["Type", "Non-profit · master's thesis"]],
-    heroCaption: "Public non-profit project; real brand and screens. Full methodology documented in my master's thesis.",
+    heroCaption: "Public non-profit project; real brand and screens. Full methodology documented in her master’s thesis.",
     parts: [
       {
         title: "The challenge",
@@ -325,7 +325,7 @@ export const caseDetails = {
             title: "Structuring a feature-rich product",
             interests: ["research"],
             paras: [
-              "Before any UI, I worked the structure. I used <em>How-Might-We</em> questions, personas, sitemaps and user workflows. I prioritised scope with <em>MoSCoW</em> and prioritisation matrices before moving into wireframes. That kept an ambitious, feature-rich product disciplined and grounded in real user needs.",
+              "Veronika started with the structure. She used <em>How-Might-We</em> questions, personas, sitemaps and user workflows. She prioritised scope with <em>MoSCoW</em> and prioritisation matrices before moving into wireframes. That kept an ambitious, feature-rich product disciplined and grounded in real user needs.",
             ],
             image: { src: "assets/projects/mg-work3.webp", alt: "Sitemap, personas & MoSCoW prioritisation" },
           },
@@ -345,7 +345,7 @@ export const caseDetails = {
             title: "Tested and iterated",
             interests: ["research", "accessibility"],
             paras: [
-              "An interactive prototype tested qualitatively with <em>eight users across a range of mental and physical disabilities</em>. Feedback reshaped the design: membership simplified from three packages to two clear tiers, the home dashboard moved from cards to a faster tile system, and the match profile swapped a gallery for familiar swipe-through photos. After this iteration, I produced the finalised desktop layouts.",
+              "An interactive prototype tested qualitatively with <em>eight users across a range of mental and physical disabilities</em>. Feedback reshaped the design: membership simplified from three packages to two clear tiers, the home dashboard moved from cards to a faster tile system, and the match profile swapped a gallery for familiar swipe-through photos. After this iteration, she produced the finalised desktop layouts.",
             ],
             image: { src: "assets/projects/mg-work5.webp", alt: "Membership comparison table · home tiles · desktop layouts" },
           },

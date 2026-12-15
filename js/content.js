@@ -3,8 +3,8 @@
 //  Everything people read on the site lives here.
 //
 //  The site is a design festival on a few small islands. Visitors arrive by
-//  ferry and get a festival bundle at the info stand: a festival pass with four
-//  museum tickets and the programme inside, plus up to three leaflets (their
+//  ferry and receive a pass with four
+//  museum tickets and the programme inside. The optional stand offers leaflets (their
 //  "interests", which highlight matching parts). In the museum they take their
 //  shoes off, tear a ticket and can listen to the audio guide. Curiosities are
 //  facts about Veronika, each with a stamp for the pass. Once they've seen the
@@ -83,10 +83,10 @@ export const places = [
       <ul class="events">
         <li data-interests="speaking ai accessibility"><span class="tag">Talk</span><strong>Designing for Everyone, Especially the Bots</strong><small>Design Matters Tokyo 2026 · main stage · Nov 2026</small><p>Agent Experience, and why accessibility is the foundation for designing for AI agents.</p></li>
         <li data-interests="facilitation speaking"><span class="tag">Evenings</span><strong>Design community evenings</strong><small>Prague · organiser &amp; host · Aug 2026 – now</small><p>A series of open knowledge-sharing evenings for designers and product people, on topics from the world of product and experience.</p></li>
-        <li data-interests="facilitation ai speaking"><span class="tag">Session</span><strong>Agent Experience (AX)</strong><small>UXcamp Europe, Berlin · session host · May 2026</small><p>An open discussion session I led; together the group put together a set of AX principles.</p></li>
+        <li data-interests="facilitation ai speaking"><span class="tag">Session</span><strong>Agent Experience (AX)</strong><small>UXcamp Europe, Berlin · session host · May 2026</small><p>Veronika led a discussion in which the group drafted a set of AX principles.</p></li>
         <li data-interests="mentoring speaking accessibility"><span class="tag">Lectures</span><strong>Digital accessibility · Designer–developer collaboration</strong><small>Prague University of Economics and Business (VŠE) · external lecturer · Mar – May 2025</small><p>Two lessons for students.</p></li>
       </ul>
-      <p>Want me to speak or run a workshop with your team? Send a postcard from the post office.</p>`,
+      <p>Interested in a talk or a workshop for your team?</p>`,
   },
   {
     id: 'bench',
@@ -121,13 +121,13 @@ export const places = [
 //   A working studio: each part of the CV is something lying around.
 //   data-interests highlights a line for visitors who came for that interest.
 export const studio = {
-  intro: 'Product designer and Experience Lead at Ciklum. I lead the Experience service line in the Czech and Slovak delivery centre and still design end to end, with a focus on discovery, research and strategy.',
+  intro: 'Veronika Hniličková is a Senior Product Designer and Experience Lead at Ciklum. She leads a team of eight in Czechia and Slovakia and designs products from discovery through delivery.',
   desk: {
     title: 'On the desk',
     note: 'What I\'m working on right now',
     items: [
       { text: 'Setting the strategy for the Experience service line in Ciklum\'s CZ/SK centre', interests: 'leadership' },
-      { text: 'Making the team\'s quality visible and shaping our Experience service offerings', interests: 'leadership' },
+      { text: 'Making the team\'s quality visible and shaping Ciklum’s Experience service offerings', interests: 'leadership' },
       { text: 'Accessible, agent-ready products: designing for people and for AI agents', interests: 'ai accessibility' },
       { text: 'Hosting design community evenings in Prague', interests: 'facilitation speaking' },
     ],
@@ -143,8 +143,8 @@ export const studio = {
         line: 'Leading the Experience service line (design, product management, business analysis, research) in the Czech and Slovak delivery centre, a team of 8.',
         interests: 'leadership mentoring',
         points: [
-          'Set the centre\'s strategy, make the team\'s quality visible, shape the Experience service offerings.',
-          'Line-manage senior team members, drive hiring, growth plans and onboarding for new talents, knowledge-sharing engagement (public events, company workshops).',
+          'She sets the centre’s strategy and shapes its Experience services.',
+          'She mentors senior colleagues, leads hiring and onboarding, and organises public events and internal workshops.',
         ],
       },
       {
@@ -177,7 +177,7 @@ export const studio = {
         when: 'Oct 2019 – Dec 2021',
         role: 'React JS Developer',
         where: 'CN Group CZ a.s.',
-        line: 'Developed responsive web applications utilising React JS. Which is why I talk to engineers in their language.',
+        line: 'She built responsive web apps in React. She still speaks fluent developer.',
       },
       {
         when: 'Jun 2019 – Jun 2020',
@@ -351,13 +351,13 @@ export const curiosities = [
   },
   {
     id: 'yellow-pumpkin', kind: 'pumpkin', x: 575, y: 1040, name: 'Yellow pumpkin',
-    lines: ['A giant dotted pumpkin, sunbathing at the end of the pier.', 'You try to count the dots. You lose count at 43.'],
+    lines: ['A dotted pumpkin. No visible signs of a deadline.', 'You try to count the dots. You lose count at 43.'],
     motif: 'dots',
     fact: '[A fun fact about you. Example: the thing you\'d happily count dots on for hours.]',
   },
   {
     id: 'red-pumpkin', kind: 'redPumpkin', x: 290, y: 965, name: 'Red pumpkin',
-    lines: ['A red pumpkin full of holes. You peek inside and it echoes: hellooo!', 'Still echoing. Hellooo...'],
+    lines: ['You peer inside. The pumpkin is unfurnished.', 'Excellent acoustics, though.'],
     motif: 'pumpkin',
     fact: '[A fun fact about you]',
   },
@@ -375,19 +375,19 @@ export const curiosities = [
   },
   {
     id: 'ogi-cat', kind: 'cat', x: 1300, y: 1080, color: '#F04A23', name: 'Island cat', burst: 'hearts',
-    lines: ['Mrrp. The cat allows exactly one pat.', 'The cat is asleep now. Shh.'],
+    lines: ['The cat has approved one pat.', 'Your request for a second pat is under review.'],
     motif: 'cat',
     fact: '[Cats or dogs? And why]',
   },
   {
     id: 'port-cat', kind: 'cat', x: 770, y: 1430, color: '#8A8479', name: 'Port cat', burst: 'hearts',
-    lines: ['A grey cat waiting for the fishing boats. Mrow.', 'It blinks at you slowly. That means you\'re friends now.'],
+    lines: ['The harbour master is waiting for lunch.', 'You get a slow blink. That counts as a reference.'],
     motif: 'cat',
-    fact: '[A fun fact about you]',
+    fact: 'I led the team behind a student film festival for over 200 people. I designed its visual identity, too.',
   },
   {
     id: 'vending', kind: 'vending', x: 880, y: 1395, name: 'Vending machine',
-    lines: ['Ka-chunk! A cold can of peach soda.', 'Ka-chunk! Hot milk tea, in a can, somehow.', 'Ka-chunk! Barley tea. Very refreshing.'],
+    lines: ['Peach soda. The machine accepts compliments.', 'Hot milk tea. Yes, in a can.', 'Barley tea. The machine remembers you.'],
     motif: 'can',
     fact: '[Your go-to drink or snack]',
   },
