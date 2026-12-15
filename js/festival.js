@@ -8,7 +8,6 @@ import { DEFAULT_LOOK, drawPortrait, portrait } from './avatar.js';
 import { sky, isNight } from './sky.js';
 
 const KEY = 'islands-festival:v1';
-const MARKER = '#F04A23';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const byId = (list, id) => list.find((x) => x.id === id);
@@ -18,7 +17,7 @@ const today = () => {
 };
 
 // ── Saved state (per browser) ──
-const fresh = () => ({ look: null, interests: [], prints: {}, stubs: [], cards: [], meishi: false, introSeen: false, standDone: false, lights: false });
+const fresh = () => ({ look: null, interests: [], prints: {}, stubs: [], cards: [], seen: [], meishi: false, introSeen: false, standDone: false, lights: false, finale: false });
 export const state = (() => {
   try {
     const s = { ...fresh(), ...JSON.parse(localStorage.getItem(KEY)) };
@@ -48,31 +47,46 @@ export const look = () => state.look || DEFAULT_LOOK;
 const hasKit = () => !!state.look && state.standDone;
 
 let api;
-let marks = null; // { start } while the circles are being drawn on the map
 let onClose = null;
 let previewRaf = 0;
-let shoesOff = false; // in the museum, in slippers
-let museumVisits = 0;
+let shoesOff = false; // in the museum, in socks
 
-// ── Which places and exhibits match the visitor's interests ──
-function circled() {
-  const ids = new Set();
-  for (const i of state.interests.map((id) => byId(interests, id)).filter(Boolean)) {
-    for (const at of i.at) ids.add(byId(caseStudies, at) ? 'museum' : at);
-  }
-  return [...ids];
-}
+// ── Which places and exhibits match the visitor's leaflets ──
 const interestsFor = (id) => state.interests.map((x) => byId(interests, x)).filter((i) => i && i.at.includes(id));
-const exhibitsFor = () => caseStudies.filter((cs) => interestsFor(cs.id).length);
+
+// ── The festival programme: what there is to see, and when you've seen it all ──
+const PROGRAMME = [
+  { id: 'museum', what: 'Four case studies, each with an audio guide', done: () => caseStudies.every((cs) => state.seen.includes(cs.id)), count: () => `${caseStudies.filter((cs) => state.seen.includes(cs.id)).length}/${caseStudies.length}` },
+  { id: 'cv', what: 'My CV, as a working studio', done: () => state.seen.includes('cv') },
+  { id: 'talks', what: 'Talks, lectures and workshops I run', done: () => state.seen.includes('talks') },
+  { id: 'bench', what: 'Sit down for how I think about design', done: () => state.seen.includes('bench') },
+];
+const allSeen = () => PROGRAMME.every((x) => x.done());
+const markSeen = (id) => {
+  if (!state.seen.includes(id)) state.seen.push(id);
+  save();
+};
+function programmeHTML(withTicks) {
+  return `<ul class="programme">${PROGRAMME.map((x) => {
+    const p = byId(places, x.id);
+    const done = withTicks && x.done();
+    return `<li class="${done ? 'done' : ''}"><button type="button" class="prog-go" data-go="${x.id}"><strong>${esc(p.title)}</strong><small>${esc(p.area)}</small></button><span>${esc(x.what)}${withTicks && x.count ? ` · ${x.count()}` : ''}</span>${withTicks ? `<i aria-label="${done ? 'Seen' : 'Not yet'}">${done ? '✓' : ''}</i>` : ''}</li>`;
+  }).join('')}
+    <li class="extra"><button type="button" class="prog-go" data-go="post"><strong>Post office</strong><small>${esc(byId(places, 'post').area)}</small></button><span>My contacts, or a quick note to me</span></li>
+    <li class="extra"><span class="prog-go"><strong>Curiosities</strong><small>All over the islands</small></span><span>Little facts about me, each with a stamp for your pass</span></li>
+  </ul>`;
+}
 
 // ── HUD ──
 const $ = (s) => document.querySelector(s);
-const STATIONS = curiosities.filter((q) => q.stamp);
+const STATIONS = curiosities.filter((q) => q.fact);
 const stamped = () => STATIONS.filter((q) => state.prints[q.id]?.length).length;
 function renderKit() {
   $('#kit').hidden = !hasKit();
   const n = stamped();
   $('#stamp-count').textContent = n ? `${n}/${STATIONS.length}` : '';
+  const lab = $('#passport .label');
+  if (lab) lab.textContent = 'Festival pass';
 }
 function bump(el) {
   el.classList.remove('bump');
@@ -118,7 +132,7 @@ function stampSVG(q, date, { tilt = 0, ink = inkOf(q), o = 0.9, cls = '' } = {})
       <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="3.6"/>
       <circle cx="50" cy="50" r="38" fill="none" stroke="currentColor" stroke-width="1.4"/>
       <text x="50" y="22" text-anchor="middle" font-size="7.5" letter-spacing="2">ART ISLANDS</text>
-      ${MOTIF[q.stamp.motif] || MOTIF.heart}
+      ${MOTIF[q.motif] || MOTIF.heart}
       <text x="50" y="80" text-anchor="middle" font-size="${name.length > 13 ? 6.2 : 7.5}">${esc(name)}</text>
       <text x="50" y="88" text-anchor="middle" font-size="6">${d}.${m}.${y.slice(2)}</text>
     </g>
@@ -128,9 +142,8 @@ function stampSVG(q, date, { tilt = 0, ink = inkOf(q), o = 0.9, cls = '' } = {})
 // Prints sit where the visitor pressed them, in % of the passport page.
 function sheetHTML(fresh) {
   return STATIONS.flatMap((q) =>
-    (state.prints[q.id] || []).map(
-      (p, i) =>
-        `<span class="print-at" style="left:${p.x}%; top:${p.y}%">${stampSVG(q, p.date, { tilt: p.tilt, o: p.o, cls: fresh === `${q.id}:${i}` ? 'fresh' : '' })}</span>`,
+    (state.prints[q.id] || []).slice(0, 1).map(
+      (p) => `<span class="print-at" style="left:${p.x}%; top:${p.y}%">${stampSVG(q, p.date, { tilt: p.tilt, o: 0.9, cls: fresh === q.id ? 'fresh' : '' })}</span>`,
     ),
   ).join('');
 }
@@ -152,8 +165,8 @@ function intro() {
     'Welcome to the islands',
     site.name,
     `<p class="lede">${esc(site.tagline)}.</p>
-     <p>This portfolio is a small art festival on a few islands. My work hangs in the museum, my CV lives in a studio, there's a bench where I tell you how I think, and a post office if you want to write to me.</p>
-     ${route.length ? `<p class="from-postcard">Someone sent you a postcard. They came looking for <strong>${route.map(esc).join(', ')}</strong>, and those places are circled on your map.</p>` : ''}
+     <p>This portfolio is a small design festival on a few islands. Pick up your festival pass at the info stand on the pier: it has the programme, so you know what's where.</p>
+     ${route.length ? `<p class="from-postcard">Someone sent you a postcard. They came looking for <strong>${route.map(esc).join(', ')}</strong>, and those parts are highlighted for you.</p>` : ''}
      <div class="actions">
        <button type="button" class="btn primary" data-act="hop">Hop off the ferry</button>
        <button type="button" class="btn" data-act="exhibits">Straight to the museum</button>
@@ -163,12 +176,6 @@ function intro() {
   );
   state.introSeen = true;
   save();
-  if (route.length) {
-    onClose = () => {
-      marks = { start: performance.now() / 1000 + 1.2 };
-      api.overview(2.4 + circled().length * 0.4);
-    };
-  }
 }
 
 // Info stand: passport photo, leaflets, then the passport.
@@ -181,7 +188,7 @@ function standLook() {
   show(
     'Festival info · 1 of 2',
     'Who\'s visiting?',
-    `<p class="speech">“Welcome! First, the passport photo. How do you look today?”</p>
+    `<p class="speech">“Welcome to the festival! Who are you today? This little you walks around the islands.”</p>
      <div class="builder">
        <canvas class="avatar-preview" width="150" height="150" aria-label="Your avatar"></canvas>
        <div>
@@ -228,12 +235,12 @@ function standInterests() {
   show(
     'Festival info · 2 of 2',
     'The leaflet rack',
-    `<p class="speech">“Take any leaflets that look interesting. Up to three, and I'll circle the places on your map.”</p>
+    `<p class="speech">“Take any leaflets that look interesting, up to three. Wherever you go, the parts about them will be highlighted.”</p>
      <div class="rack">${rack}</div>
      <p class="small" id="in-hand"></p>
      <div class="actions">
        <button type="button" class="btn" data-act="just-looking">I'm just looking around</button>
-       <button type="button" class="btn primary" data-act="circle" ${state.interests.length ? '' : 'disabled'}>Circle them on my map</button>
+       <button type="button" class="btn primary" data-act="circle" ${state.interests.length ? '' : 'disabled'}>Take these</button>
      </div>`,
     '#F04A23',
   );
@@ -260,32 +267,27 @@ function weatherWord() {
   return '';
 }
 
+function ticketMini(cs, i) {
+  return `<span class="t-mini" style="--card:${esc(cs.color)}; --i:${i}">${esc(cs.short || cs.title)}</span>`;
+}
+
 function standHandover() {
   state.standDone = true;
   save();
-  const spots = circled();
-  const ex = exhibitsFor();
-  const where = spots
-    .map((id) => (id === 'museum' ? `the museum (${ex.length} ${ex.length === 1 ? 'exhibit' : 'exhibits'})` : byId(places, id).title))
-    .map(esc);
-  const img = portrait(look(), 96).toDataURL();
   show(
     'Festival info',
-    'Here you go!',
-    `<div class="handover">
-       <div class="passport-mini"><img src="${img}" alt="Your passport photo"><span>Festival<br>passport</span></div>
+    'Your festival bundle',
+    `<div class="bundle">
+       <div class="pass-cover"><small>Art Islands</small><strong>Design Festival</strong><span>Festival pass</span><em>Not valid for international travel</em></div>
+       <div class="t-fan">${caseStudies.map(ticketMini).join('')}</div>
      </div>
-     <p class="speech">“Your festival passport. Around the islands there are stamp stations at the curious spots. You stamp it yourself!${weatherWord()}”</p>
-     ${where.length ? `<p class="speech">“I've circled ${where.join(', ')} on your map.”</p>` : '<p class="speech">“No plan? The best way to see the islands.”</p>'}
+     <p class="speech">“Here's your festival pass. Tucked inside are four tickets for the museum, one per exhibit, and the programme. Curious spots around the islands have stamps for your pass.${weatherWord()}”</p>
+     <h3>What's on</h3>
+     ${programmeHTML(false)}
      <div class="actions"><button type="button" class="btn primary" data-act="close">Thanks!</button></div>`,
     '#F04A23',
   );
   renderKit();
-  onClose = () => {
-    if (!spots.length) return;
-    marks = { start: performance.now() / 1000 + 1.2 };
-    api.overview(2.4 + spots.length * 0.4);
-  };
 }
 
 function standAgain() {
@@ -295,7 +297,7 @@ function standAgain() {
     'Welcome back!',
     `<p class="speech">“${mine.length ? `Still looking for ${esc(mine.join(', '))}?` : 'Enjoying the islands?'} Anything I can do?”</p>
      <div class="actions">
-       <button type="button" class="btn" data-act="look">New passport photo</button>
+       <button type="button" class="btn" data-act="look">Change my look</button>
        <button type="button" class="btn" data-act="to-interests">Swap my leaflets</button>
        <button type="button" class="btn primary" data-act="close">All good</button>
      </div>`,
@@ -329,16 +331,15 @@ function museumDoor(p) {
   show(
     p.area,
     'Shoes off, please',
-    `<p class="speech">“${barefoot ? 'Already barefoot? Slippers anyway, the floor is cold.' : `Welcome! Your ${esc(shoeName())} can wait in cubby number 6.`}${sky.kind === 'rain' ? ' And leave the umbrella in the stand, please.' : ''}”</p>
+    `<p class="speech">“Welcome! Your ${esc(shoeName())} can wait in cubby number 6.${sky.kind === 'rain' ? ' And leave the umbrella in the stand, please.' : ''}”</p>
      ${shoeRack()}
-     <div class="actions"><button type="button" class="btn primary" data-act="slippers">Put on the slippers</button></div>`,
+     <div class="actions"><button type="button" class="btn primary" data-act="slippers">Leave them and go in</button></div>`,
     p.color,
   );
 }
 
 function museum(p) {
-  if (!shoesOff && hasKit()) return museumDoor(p);
-  museumVisits++;
+  if (!shoesOff && hasKit() && look().shoes !== 'none') return museumDoor(p);
   const cards = caseStudies
     .map((cs) => {
       const mine = interestsFor(cs.id);
@@ -346,11 +347,11 @@ function museum(p) {
       return `<article class="card" style="--card:${esc(cs.color)}">
         <img src="${esc(cs.image)}" alt="${esc(cs.imageAlt)}" loading="lazy">
         <div class="card-body">
-          ${mine.length ? `<p class="on-route">Circled for you: ${mine.map((i) => esc(i.label)).join(', ')}</p>` : ''}
+          ${mine.length ? `<p class="on-route">From your leaflets: ${mine.map((i) => esc(i.label)).join(', ')}</p>` : ''}
           <h3>${esc(cs.title)}</h3>
           <p class="meta">${[cs.year, ...cs.tags].map(esc).join(' · ')}</p>
           <p>${esc(cs.oneLiner)}</p>
-          <button type="button" class="btn ${seen ? '' : 'primary'}" data-ticket="${cs.id}">${seen ? 'See it again' : 'Get a ticket'}</button>
+          <button type="button" class="btn ${seen ? '' : 'primary'}" data-ticket="${cs.id}">${seen || !hasKit() ? 'Go in' : 'Use my ticket'}</button>
         </div>
       </article>`;
     })
@@ -360,7 +361,7 @@ function museum(p) {
     isNight() ? 'Museum · night tour' : p.title,
     `${nightBar()}
      <div class="museum-top">
-       <p>${shoesOff ? 'You pad around in slippers. ' : ''}Four exhibits, newest first. Each has an audio guide.</p>
+       <p>${shoesOff ? 'You pad around in your socks. ' : ''}Four exhibits, newest first. ${hasKit() ? 'Your pass has a ticket for each.' : 'Each has an audio guide.'}</p>
        <p class="no-shots" aria-label="Sign: no screenshots, please"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="13" y="7" width="14" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="20" cy="20" r="16" fill="none" stroke="#F04A23" stroke-width="3"/><path d="M9 31L31 9" stroke="#F04A23" stroke-width="3"/></svg><span>No screenshots,<br>please</span></p>
      </div>
      <div class="cards">${cards}</div>`,
@@ -375,15 +376,17 @@ function nightBar() {
     <button type="button" class="btn" data-act="lights">${state.lights ? 'Back to the torch' : 'Turn the lights on'}</button></p>`;
 }
 
+const ticketNo = (cs) => String(1000 + caseStudies.indexOf(cs) * 137).padStart(6, '0');
+
 function ticket(cs) {
   if (state.stubs.includes(cs.id) || !hasKit()) return exhibit(cs);
-  const no = String(1000 + ((cs.id.length * 97 + state.stubs.length * 13) % 9000)).padStart(6, '0');
+  const no = ticketNo(cs);
   show(
     'Museum · ticket office',
     cs.title,
     `<div class="ticket" style="--card:${esc(cs.color)}">
        <div class="ticket-main">
-         <small>Art islands museum · admit one${isNight() ? ' · night tour' : ''}</small>
+         <small>Art Islands Design Festival · museum · admit one${isNight() ? ' · night tour' : ''}</small>
          <strong>${esc(cs.title)}</strong>
          <span>${esc(cs.year)} · No. ${no}</span>
        </div>
@@ -391,7 +394,7 @@ function ticket(cs) {
          <span>STUB</span><small>${no}</small>
        </button>
      </div>
-     <p class="small center tear-hint">Tear off the stub to go in. <span class="for-touch">Tap or drag it.</span><span class="for-keys">Click or drag it.</span></p>`,
+     <p class="small center tear-hint">The ticket from your pass. Tear off the stub to go in. <span class="for-touch">Tap or drag it.</span><span class="for-keys">Click or drag it.</span></p>`,
     cs.color,
   );
   const stubEl = document.querySelector('.ticket-stub');
@@ -449,6 +452,7 @@ function audioGuide(cs) {
 
 function exhibit(cs) {
   shoesOff = shoesOff || hasKit();
+  markSeen(cs.id);
   const mine = interestsFor(cs.id).map((i) => i.id);
   const idx = caseStudies.indexOf(cs);
   const next = caseStudies[(idx + 1) % caseStudies.length];
@@ -508,6 +512,7 @@ function handCard(then) {
 }
 
 function studioPlace(p) {
+  markSeen('cv');
   const first = !state.meishi;
   state.meishi = true;
   save();
@@ -556,7 +561,8 @@ function studioPlace(p) {
 }
 
 function simplePlace(p) {
-  show(p.area, p.title, p.body, p.color);
+  markSeen(p.id);
+  show(p.id === 'bench' ? 'You sit down on the bench' : p.area, p.title, p.body, p.color);
   for (const li of document.querySelectorAll('#panel-body [data-interests]')) {
     if (li.dataset.interests.split(' ').some((i) => state.interests.includes(i))) li.classList.add('hl');
   }
@@ -565,68 +571,76 @@ function simplePlace(p) {
 // ── Stamp stations ──
 let stationFor = null;
 
-/** Called when a curiosity is poked. */
+/** Called when a curiosity is poked: open its card after the speech bubble. */
 export function station(q) {
-  if (!q.stamp) return;
-  if (!hasKit()) {
-    if (!station.told) {
-      station.told = true;
-      api.toast('There\'s a stamp station here. Pick up a passport at the festival info by the harbour.');
-    }
-    return;
-  }
-  if (state.prints[q.id]?.length) return;
+  if (!q.fact) return;
   clearTimeout(station.timer);
   station.timer = setTimeout(() => {
     if (!$('#panel').open) openStation(q);
-  }, 1300);
+  }, 1100);
 }
 
+let inked = false;
 function openStation(q, fresh) {
   stationFor = q;
-  const n = state.prints[q.id]?.length || 0;
+  inked = false;
+  const has = !!state.prints[q.id]?.length;
+  const tool = `<div class="stamp-tool${has ? ' used' : ''}" id="stamp-tool">
+      <button type="button" class="rubber-btn" data-act="ink" ${has || !hasKit() ? 'disabled' : ''} aria-label="Press the stamp into the ink pad">
+        <span class="handle"></span>
+        <span class="rubber" style="--ink:${inkOf(q)}">${stampSVG(q, today(), { o: 1 })}</span>
+      </button>
+      <button type="button" class="inkpad" data-act="ink" ${has || !hasKit() ? 'disabled' : ''} aria-label="Ink pad"></button>
+    </div>`;
   show(
-    'Stamp station',
+    'Curiosity',
     q.name,
-    `<div class="station">
-       <div class="stamp-tool" aria-hidden="true">
-         <div class="handle"></div>
-         <div class="rubber" style="--ink:${inkOf(q)}">${stampSVG(q, today(), { o: 1 })}</div>
-         <div class="inkpad"></div>
-       </div>
-       <div class="pp-sheet" id="sheet" role="button" tabindex="0" aria-label="Your passport page. ${n ? 'Press again anywhere.' : 'Click where you want the stamp.'}">${sheetHTML(fresh)}</div>
+    `<div class="fact">
+       <small>Did you know?</small>
+       <p>${esc(q.fact)}</p>
      </div>
-     <p class="small center" id="stamp-hint">${n === 0 ? 'Press the stamp anywhere on the page.' : n === 1 ? 'A bit faint. Press again, harder?' : 'That one came out nicely.'}</p>
-     ${n ? `<p class="stamp-note">“${esc(q.stamp.note)}”</p>` : ''}
-     <div class="actions"><button type="button" class="btn primary" data-act="close">${n ? 'Done' : 'Maybe later'}</button></div>`,
-    inkOf(q),
+     ${hasKit()
+       ? `<div class="station">
+           ${tool}
+           <div class="pp-sheet${has ? '' : ' waiting'}" id="sheet" role="button" tabindex="0" aria-label="A page of your festival pass">${sheetHTML(fresh)}</div>
+         </div>
+         <p class="small center" id="stamp-hint">${has ? 'Stamp collected. It\'s in your festival pass.' : 'Keep it? Press the stamp into the ink pad, then onto the page.'}</p>`
+       : '<p class="small">There\'s a stamp here for your festival pass. Pick up a pass at the info stand on the pier.</p>'}
+     <div class="actions"><button type="button" class="btn primary" data-act="close">${has ? 'Done' : 'Back to the islands'}</button></div>`,
+    '#F04A23',
   );
+}
+
+function inkUp() {
+  if (!stationFor || state.prints[stationFor.id]?.length) return;
+  inked = true;
+  $('#stamp-tool')?.classList.add('inked');
+  $('#sheet')?.classList.add('ready');
+  const h = $('#stamp-hint');
+  if (h) h.textContent = 'Inked! Now press it anywhere on the page.';
 }
 
 function press(e) {
   const q = stationFor;
   const sheet = e.currentTarget;
-  if (!q) return;
-  const list = (state.prints[q.id] ||= []);
-  if (list.length >= 2) return;
+  if (!q || state.prints[q.id]?.length) return;
+  if (!inked) {
+    const h = $('#stamp-hint');
+    if (h) h.textContent = 'Ink first: press the stamp into the ink pad.';
+    bump($('#stamp-tool'));
+    return;
+  }
   const r = sheet.getBoundingClientRect();
   const x = e.clientX ? ((e.clientX - r.left) / r.width) * 100 : 20 + Math.random() * 60;
   const y = e.clientY ? ((e.clientY - r.top) / r.height) * 100 : 20 + Math.random() * 60;
-  const prev = list[0];
-  list.push({
-    x: Math.max(8, Math.min(92, prev && Math.hypot(prev.x - x, prev.y - y) < 12 ? prev.x + 1.2 : x)),
-    y: Math.max(8, Math.min(92, prev && Math.hypot(prev.x - x, prev.y - y) < 12 ? prev.y + 0.8 : y)),
-    tilt: Math.round(-14 + Math.random() * 28),
-    o: list.length ? 0.92 : 0.48,
-    date: today(),
-  });
+  state.prints[q.id] = [{ x: Math.max(12, Math.min(88, x)), y: Math.max(10, Math.min(90, y)), tilt: Math.round(-14 + Math.random() * 28), date: today() }];
   save();
   renderKit();
   bump($('#passport'));
   try {
     navigator.vibrate?.(25);
   } catch {}
-  openStation(q, `${q.id}:${list.length - 1}`);
+  openStation(q, q.id);
 }
 
 // ── Post office ──
@@ -651,33 +665,26 @@ function postOffice(p) {
     p.area,
     p.title,
     `${full ? `<details class="letter" open><summary>There's a letter waiting for you</summary><div class="letter-body">${site.letter}</div></details>` : ''}
-     <h3>Write to Veronika</h3>
-     <form class="pc-form" id="pc-form">
-       <div class="pc-lines">
-         <label>Your message<textarea name="message" rows="5" required placeholder="Hi Veronika,"></textarea></label>
-         <label>Your name<input name="name" autocomplete="name" required></label>
-         <label>Your email, for my reply<input name="email" type="email" autocomplete="email" required></label>
-       </div>
-       <div class="pc-side" aria-hidden="true">
-         <div class="pc-stamp"><img src="${portrait(look(), 80).toDataURL()}" alt=""></div>
-         <p>To: Veronika<br>The post office<br>Art islands</p>
-       </div>
-       <button class="btn primary" type="submit">Drop it in the postbox</button>
-     </form>
-     <p class="small" id="pc-status" role="status"></p>
-     <h3>Send something to a colleague</h3>
-     ${cards.length
-       ? `<ul class="shop-cards">${cards
-           .map((cs) => `<li style="--card:${esc(cs.color)}"><span>${esc(cs.short || cs.title)}</span><button type="button" class="btn" data-act="copy" data-link="${esc(exhibitLink(cs.id))}">Copy link</button></li>`)
-           .join('')}</ul>`
-       : '<p class="small">Postcards from the museum shop end up here.</p>'}
-     ${mine.length ? `<p>Or send your whole route (${esc(mine.join(', '))}): <button type="button" class="btn" data-act="copy" data-link="${esc(routeLink())}">Copy route link</button></p>` : ''}
-     <h3>Or find me</h3>
-     <ul class="links">
-       <li>${esc(site.email)}</li>
-       <li><a href="${esc(site.linkedin)}" target="_blank" rel="noopener">LinkedIn</a></li>
-       <li><a href="${esc(site.cv)}" target="_blank" rel="noopener">CV (PDF)</a></li>
-     </ul>`,
+     <div class="contacts">
+       <div class="contact"><small>Email</small><strong>${esc(site.email)}</strong><button type="button" class="btn" data-act="copy" data-link="${esc(site.email)}">Copy</button></div>
+       <a class="contact" href="${esc(site.linkedin)}" target="_blank" rel="noopener"><small>LinkedIn</small><strong>Say hi there</strong></a>
+       <a class="contact" href="${esc(site.cv)}" target="_blank" rel="noopener"><small>CV</small><strong>Download the PDF</strong></a>
+     </div>
+     <details class="quick-note">
+       <summary class="btn">Just want to send a quick note? Write it here</summary>
+       <form class="pc-form" id="pc-form">
+         <div class="pc-lines">
+           <label>Your message<textarea name="message" rows="4" required placeholder="Hi Veronika,"></textarea></label>
+           <label>Your name<input name="name" autocomplete="name" required></label>
+           <label>Your email, for my reply<input name="email" type="email" autocomplete="email" required></label>
+         </div>
+         <button class="btn primary" type="submit">Drop it in the postbox</button>
+       </form>
+       <p class="small" id="pc-status" role="status"></p>
+     </details>
+     <h3>Send your festival to a colleague</h3>
+     ${cards.map((cs) => `<p class="share-row"><span>Postcard: ${esc(cs.short || cs.title)}</span><button type="button" class="btn" data-act="copy" data-link="${esc(exhibitLink(cs.id))}">Copy link</button></p>`).join('')}
+     <p class="share-row"><span>${mine.length ? `The islands, with ${esc(mine.join(', '))} highlighted` : 'The whole festival'}</span><button type="button" class="btn" data-act="copy" data-link="${esc(routeLink())}">Copy link</button></p>`,
     p.color,
   );
 }
@@ -688,6 +695,7 @@ async function sendPostcard(form) {
   const btn = form.querySelector('[type=submit]');
   if (!site.formKey) {
     status.innerHTML = `This postbox isn't connected yet. Copy your message and email it to <strong>${esc(site.email)}</strong>. <button type="button" class="btn" data-act="copy-msg">Copy message</button>`;
+    return;
     return;
   }
   btn.disabled = true;
@@ -709,85 +717,48 @@ async function sendPostcard(form) {
   }
 }
 
-// ── Passport ──
+// ── Festival pass ──
 function openPassport() {
   const img = portrait(look(), 110).toDataURL();
   const mine = state.interests.map((id) => byId(interests, id)?.label).filter(Boolean);
-  const stubs = state.stubs
-    .map((id, i) => {
-      const cs = byId(caseStudies, id);
-      return `<li class="stub" style="--card:${esc(cs.color)}; --tilt:${((i * 29) % 11) - 5}deg"><span>${esc(cs.short || cs.title)}</span></li>`;
+  const tickets = caseStudies
+    .map((cs, i) => {
+      const used = state.stubs.includes(cs.id);
+      return used
+        ? `<li class="stub" style="--card:${esc(cs.color)}; --tilt:${((i * 29) % 11) - 5}deg"><span>${esc(cs.short || cs.title)}</span><small>used</small></li>`
+        : `<li><button type="button" class="t-whole" style="--card:${esc(cs.color)}" data-ticket="${cs.id}"><small>Admit one</small><strong>${esc(cs.short || cs.title)}</strong><span>No. ${ticketNo(cs)}</span></button></li>`;
     })
     .join('');
-  const notes = STATIONS.filter((q) => state.prints[q.id]?.length)
-    .map((q) => `<li><strong>${esc(q.name)}:</strong> ${esc(q.stamp.note)}</li>`)
+  const facts = STATIONS.filter((q) => state.prints[q.id]?.length)
+    .map((q) => `<li><strong>${esc(q.name)}:</strong> ${esc(q.fact)}</li>`)
     .join('');
   show(
-    'Your kit',
-    'Festival passport',
+    'Art Islands Design Festival',
+    'Festival pass',
     `<div class="passport">
        <div class="pp-page pp-id">
-         <img src="${img}" alt="Your passport photo">
+         <img src="${img}" alt="Your festival character">
          <dl>
-           <dt>Holder</dt><dd>A curious visitor</dd>
-           <dt>Here for</dt><dd>${mine.length ? mine.map(esc).join(', ') : 'Just looking around'}</dd>
-           <dt>Stamps</dt><dd>${stamped()} of ${STATIONS.length} stations</dd>
+           <dt>Pass holder</dt><dd>A curious visitor</dd>
+           <dt>Leaflets</dt><dd>${mine.length ? mine.map(esc).join(', ') : 'None, just looking around'}</dd>
+           <dt>Stamps</dt><dd>${stamped()} of ${STATIONS.length}</dd>
          </dl>
+         <p class="not-travel">Festival pass. Not valid for international travel.</p>
        </div>
-       <div class="pp-sheet">${sheetHTML() || '<p class="empty">No stamps yet. Look for stamp stations at the curious spots around the islands.</p>'}</div>
+       <div class="pp-sheet">${sheetHTML() || '<p class="empty">No stamps yet. Curious spots around the islands have them.</p>'}</div>
      </div>
-     ${notes ? `<ul class="stamp-notes">${notes}</ul>` : ''}
-     ${stubs ? `<h3>Ticket stubs</h3><ul class="stubs">${stubs}</ul>` : ''}
-     ${state.meishi ? `<h3>In the back pocket</h3>${meishiHTML()}` : ''}
-     <p class="small">Change your photo or your leaflets at the festival info by the harbour.</p>`,
+     <h3>Museum tickets</h3>
+     <ul class="stubs">${tickets}</ul>
+     <h3>Programme</h3>
+     ${programmeHTML(true)}
+     ${facts ? `<h3>What you found out about me</h3><ul class="stamp-notes">${facts}</ul>` : ''}
+     ${state.meishi ? `<h3>In the back pocket</h3>${meishiHTML()}` : ''}`,
     '#1F3FD1',
   );
 }
 
-// ── Map marks: the stand circles your places in red marker ──
-export function drawMarks(c, t) {
-  if (!marks) return;
-  const ids = circled();
-  ids.forEach((id, n) => {
-    const p = byId(places, id);
-    if (!p?.bounds) return;
-    const k = Math.max(0, Math.min(1, (t - marks.start - n * 0.4) / 0.8));
-    if (!k) return;
-    const cx = p.bounds.x + p.bounds.w / 2;
-    const cy = p.bounds.y + p.bounds.h / 2 + 10;
-    const rx = p.bounds.w / 2 + 22;
-    const ry = p.bounds.h / 2 + 18;
-    let seed = id.length * 31;
-    const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
-    const turns = 1.12;
-    const steps = Math.floor(70 * k);
-    c.save();
-    c.strokeStyle = MARKER;
-    c.globalAlpha = 0.85;
-    c.lineWidth = 5;
-    c.lineCap = 'round';
-    c.lineJoin = 'round';
-    c.beginPath();
-    const a0 = -2.2 + rnd() * 0.4;
-    for (let i = 0; i <= steps; i++) {
-      const a = a0 + (i / 70) * Math.PI * 2 * turns;
-      const wob = 1 + Math.sin(a * 3 + seed) * 0.03 + (i / 70) * 0.06;
-      const x = cx + Math.cos(a) * rx * wob;
-      const y = cy + Math.sin(a) * ry * wob;
-      i ? c.lineTo(x, y) : c.moveTo(x, y);
-    }
-    c.stroke();
-    if (k === 1 && id === 'museum') {
-      const n2 = exhibitsFor().length;
-      c.globalAlpha = 1;
-      c.font = '700 40px "Instrument Sans", "Helvetica Neue", Arial, sans-serif';
-      c.fillStyle = MARKER;
-      c.textAlign = 'center';
-      c.fillText(`${n2} for you!`, cx + rx * 0.55, cy - ry - 8);
-    }
-    c.restore();
-  });
-}
+// The map has no marks any more: leaflets only highlight, they don't steer.
+export function drawMarks() {}
 
 // ── Wiring ──
 export function openPlace(p) {
@@ -815,6 +786,26 @@ export function closed() {
   const f = onClose;
   onClose = null;
   f?.();
+  if (hasKit() && !state.finale && allSeen()) {
+    state.finale = true;
+    save();
+    setTimeout(finale, 500);
+  }
+}
+
+function finale() {
+  show(
+    'Art Islands Design Festival',
+    'You\'ve seen the whole festival!',
+    `<div class="finale" aria-hidden="true">${caseStudies.map(ticketMini).join('')}</div>
+     <p class="lede">All four exhibits, the studio, the talks and the bench. Now you know how I work.</p>
+     <p>Stay as long as you like: there are still curiosities with stamps around the islands${stamped() < STATIONS.length ? ` (${STATIONS.length - stamped()} left)` : ''}. Or head to the post office to send your festival to a colleague, or a note to me.</p>
+     <div class="actions">
+       <button type="button" class="btn" data-act="close">Keep exploring</button>
+       <button type="button" class="btn primary" data-go="post">To the post office</button>
+     </div>`,
+    '#F04A23',
+  );
 }
 
 function copy(text, b, label) {
@@ -842,7 +833,13 @@ function onPanelClick(e) {
     save();
     return syncPicks();
   }
-  if (d.ticket) return ticket(byId(caseStudies, d.ticket));
+  if (d.ticket) {
+    return ticket(byId(caseStudies, d.ticket));
+  }
+  if (d.go) {
+    api.close();
+    return api.goTo(d.go);
+  }
   switch (d.act) {
     case 'hop':
     case 'close':
@@ -852,6 +849,8 @@ function onPanelClick(e) {
       return api.goTo('museum');
     case 'museum':
       return museum(byId(places, 'museum'));
+    case 'ink':
+      return inkUp();
     case 'slippers':
       shoesOff = true;
       return museum(byId(places, 'museum'));
@@ -892,7 +891,7 @@ function onPanelClick(e) {
     case 'circle':
       return standHandover();
     case 'copy':
-      return copy(d.link, b, 'Link copied!');
+      return copy(d.link, b, 'Copied!');
     case 'copy-msg': {
       const f = document.querySelector('#pc-form');
       const v = f ? Object.fromEntries(new FormData(f)) : {};
@@ -935,5 +934,4 @@ export function initFestival(hooks) {
 export function welcome() {
   if (sharedExhibit) return openExhibit(sharedExhibit.id);
   if (!state.introSeen || sharedRoute.length) return intro();
-  if (state.interests.length) marks = { start: performance.now() / 1000 + 0.4 };
 }

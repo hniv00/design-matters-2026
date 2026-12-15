@@ -2,12 +2,13 @@
 //  ✏️  THIS IS THE FILE TO EDIT.
 //  Everything people read on the site lives here.
 //
-//  The site is an art festival on a few small islands. Visitors arrive by
-//  ferry, pick up a festival passport and a few leaflets at the info stand
-//  (their "interests"), and the stand circles the matching works on their map.
-//  In the museum they take their shoes off, tear a ticket and can listen to
-//  the audio guide. Curiosities around the islands have stamp stations for the
-//  passport. At the post office they write Veronika a real message.
+//  The site is a design festival on a few small islands. Visitors arrive by
+//  ferry and get a festival bundle at the info stand: a festival pass with four
+//  museum tickets and the programme inside, plus up to three leaflets (their
+//  "interests", which highlight matching parts). In the museum they take their
+//  shoes off, tear a ticket and can listen to the audio guide. Curiosities are
+//  facts about Veronika, each with a stamp for the pass. Once they've seen the
+//  whole programme, the festival says so. The post office has her contacts.
 //
 //  Sections below:
 //    site          name, tagline, contact
@@ -59,7 +60,6 @@ export const places = [
     y: 900,
     color: '#F7B3A0',
     title: 'Museum',
-    body: `<p>Four exhibits, newest first. Each ticket gets you in; tear off the stub and keep it in your passport.</p>`,
   },
   {
     id: 'cv',
@@ -366,12 +366,11 @@ export const looks = {
 };
 
 // ── Curiosities ──────────────────────────────────────────────
-//   Walk up and press E (or tap) to hear a line. Most have a stamp station:
-//   the visitor presses the stamp into their festival passport themselves.
-//     stamp.motif   the drawing on the rubber stamp: cat | pumpkin | dots | heart
-//                   | ogre | can | lighthouse | gate | olive | cup
-//     stamp.note    printed under the stamp in the passport. ✏️ Make these yours:
-//                   a funny fact about you that doesn't belong in a CV.
+//   Walk up and press E (or tap): a line in a speech bubble, then a card with
+//   a fact about Veronika and a rubber stamp for the festival pass.
+//     motif   the drawing on the rubber stamp: cat | pumpkin | dots | heart
+//             | ogre | can | lighthouse | gate | olive | cup
+//     fact    ✏️ a fact about you that doesn't belong in a CV. Make these yours.
 export const curiosities = [
   {
     id: 'bikes', kind: 'bikes', x: 690, y: 960, name: 'Bike rental', action: 'bike',
@@ -381,56 +380,67 @@ export const curiosities = [
   {
     id: 'yellow-pumpkin', kind: 'pumpkin', x: 575, y: 1040, name: 'Yellow pumpkin',
     lines: ['A giant dotted pumpkin, sunbathing at the end of the pier.', 'You try to count the dots. You lose count at 43.'],
-    stamp: { motif: 'dots', note: 'Counted the dots. Lost count at 43.' },
+    motif: 'dots',
+    fact: '[A fun fact about you. Example: the thing you\'d happily count dots on for hours.]',
   },
   {
     id: 'red-pumpkin', kind: 'redPumpkin', x: 290, y: 965, name: 'Red pumpkin',
     lines: ['A red pumpkin full of holes. You peek inside and it echoes: hellooo!', 'Still echoing. Hellooo...'],
-    stamp: { motif: 'pumpkin', note: 'Said hello to a pumpkin. It said hello back.' },
+    motif: 'pumpkin',
+    fact: '[A fun fact about you]',
   },
   {
     id: 'heart-hut', kind: 'heartHut', x: 1240, y: 570, name: 'Heartbeat hut', burst: 'hearts',
     lines: ['Ba-dum. Ba-dum. Thousands of recorded heartbeats echo inside.', 'You could leave yours here too, someday.'],
-    stamp: { motif: 'heart', note: 'Ba-dum. Ba-dum.' },
+    motif: 'heart',
+    fact: '[Something that makes your heart beat faster, outside of work]',
   },
   {
     id: 'oni', kind: 'oni', x: 900, y: 1098, name: 'Friendly ogre',
     lines: ['This island is said to be the ogre island from an old tale.', 'This ogre just waves. You wave back.'],
-    stamp: { motif: 'ogre', note: 'Waved at an ogre. Survived.' },
+    motif: 'ogre',
+    fact: '[Something people find scary that you love, or the other way round]',
   },
   {
     id: 'ogi-cat', kind: 'cat', x: 1300, y: 1080, color: '#F04A23', name: 'Island cat', burst: 'hearts',
     lines: ['Mrrp. The cat allows exactly one pat.', 'The cat is asleep now. Shh.'],
-    stamp: { motif: 'cat', note: 'Allowed exactly one pat.' },
+    motif: 'cat',
+    fact: '[Cats or dogs? And why]',
   },
   {
     id: 'port-cat', kind: 'cat', x: 770, y: 1430, color: '#8A8479', name: 'Port cat', burst: 'hearts',
     lines: ['A grey cat waiting for the fishing boats. Mrow.', 'It blinks at you slowly. That means you\'re friends now.'],
-    stamp: { motif: 'cat', note: 'Slow blink. Friends now.' },
+    motif: 'cat',
+    fact: '[A fun fact about you]',
   },
   {
     id: 'vending', kind: 'vending', x: 880, y: 1395, name: 'Vending machine',
     lines: ['Ka-chunk! A cold can of peach soda.', 'Ka-chunk! Hot milk tea, in a can, somehow.', 'Ka-chunk! Barley tea. Very refreshing.'],
-    stamp: { motif: 'can', note: 'Ka-chunk!' },
+    motif: 'can',
+    fact: '[Your go-to drink or snack]',
   },
   {
     id: 'lighthouse', kind: 'lighthouse', x: 1130, y: 1352, name: 'Red lighthouse',
     lines: ['The little red lighthouse. Its glass glows like a lantern at dusk.'],
-    stamp: { motif: 'lighthouse', note: 'Glows at dusk. Come back tonight.' },
+    motif: 'lighthouse',
+    fact: '[A fun fact about you]',
   },
   {
     id: 'torii', kind: 'torii', x: 1530, y: 990, name: 'Seaside gate',
     lines: ['You bow at the gate. A breeze rustles the olive groves.'],
-    stamp: { motif: 'gate', note: 'Bowed. The breeze bowed back.' },
+    motif: 'gate',
+    fact: '[A place you\'d like to travel to next]',
   },
   {
     id: 'old-olive', kind: 'bigOlive', x: 1810, y: 880, name: 'Old olive tree',
     lines: ['This olive tree must be ancient.', 'You find a heart-shaped leaf. Lucky!'],
-    stamp: { motif: 'olive', note: 'Found a heart-shaped leaf.' },
+    motif: 'olive',
+    fact: '[A fun fact about you]',
   },
   {
     id: 'tea', kind: 'tea', x: 1590, y: 880, name: 'Tea stall',
     lines: ['“Tea? Veronika says tea beats coffee. Every single time.”', 'A second cup. Still warm, still better than coffee.'],
-    stamp: { motif: 'cup', note: 'Veronika would pick tea over coffee. Every time.' },
+    motif: 'cup',
+    fact: 'I\'d pick tea over coffee. Every single time.',
   },
 ];

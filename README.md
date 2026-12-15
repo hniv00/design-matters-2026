@@ -10,33 +10,35 @@ something a visitor would really do on an art island.
 
 ## The loop
 
-1. **Arrive by ferry.** A short welcome with two ways in: walk around, or go straight to the museum.
-2. **Festival info stand.** Build an avatar (bird, tanuki or deer; something on its head; something on its
-   feet; a colour), then take up to three leaflets from the rack (UX research, design systems, AI, fintech…).
-3. **Circled map.** The camera pulls back and the stand circles the matching places in red marker.
-4. **Museum.** Shoes off at the door (your avatar's shoes wait in cubby 6), then four exhibits. Tear the ticket
-   stub to go in. Each exhibit has an audio guide (recordings to come, transcript now), the parts that match
-   your leaflets are highlighted, and the museum shop gives you a postcard of the work. After 7 pm the museum
-   does a night tour by torchlight (with a "lights on" switch). A sign asks for no screenshots.
-5. **Stamp stations.** Curiosities around the islands (pumpkins, cats, the tea stall…) have rubber stamps. You
-   press the stamp into your passport yourself, wherever you like; the first press comes out faint.
-6. **Studio (CV).** Veronika hands you her business card with both hands. The CV is the studio itself: notes on
-   the desk, roles pegged on a line, tools in a jar, the team sketchbook, framed education, the PDF in a drawer.
-7. **The bench.** Sit down for how she thinks about design.
-8. **Post office.** Write Veronika a postcard that really arrives (Web3Forms), send museum-shop postcards to a
-   colleague as links, and pick up a letter if your passport is full.
+1. **Arrive by ferry.** A short welcome: pick up your festival pass at the info stand, or go straight to the museum.
+2. **Festival info stand.** Build a little character (bird, tanuki or deer; something on its head; something
+   on its feet; a colour) and take up to three leaflets (UX research, design systems, AI, fintech…). Leaflets
+   only highlight the matching parts of the case studies, CV and talks; nothing on the map is circled.
+3. **The festival bundle.** A design-festival pass ("not valid for international travel") with four museum
+   tickets and the programme inside: what is on which island and what it is for.
+4. **Museum.** Shoes off at the door (they wait in cubby 6). Use a ticket from your pass and tear the stub to go
+   in. Each exhibit has an audio guide (recordings to come, transcript now) and a museum-shop postcard. After
+   7 pm there's a night tour by torchlight. A sign asks for no screenshots.
+5. **Curiosities.** Each is a little fact about Veronika with a rubber stamp: ink it on the pad, then press it
+   once onto a page of the pass, wherever you like.
+6. **Studio (CV).** Veronika hands you her business card with both hands. The CV is the studio itself.
+7. **Talks & workshops** and **the bench** (how she thinks about design) are places on the programme too.
+8. **The end.** Once the four exhibits, the studio, the talks and the bench are seen, the festival says so and
+   offers to keep exploring or go to the post office.
+9. **Post office.** Her email, LinkedIn and CV first; a quick note form that opens on demand (Web3Forms); links
+   to send your festival to a colleague; a letter for a full set of stamps.
 
 The weather is the real weather on Naoshima today, from [Open-Meteo](https://open-meteo.com/), and the
 visitor's clock gives day, dusk or night. To try it: `#sky-rain`, `#sky-snow-dusk`, `#sky-night` and so on.
 
 | Place | Building | Content |
 | --- | --- | --- |
-| Festival info | stand on the pier | avatar, leaflets, passport |
+| Festival info | stand on the pier | character, leaflets, festival pass with tickets and programme |
 | Museum | concrete museum in a hill | 4 case studies, shoe rack, audio guide, shop |
 | Studio | white water-drop dome | the CV, business card |
 | Talks & workshops | brick smelter | talks, sessions, lectures, workshops |
 | The bench | bench under an olive tree | design approach and mindset |
-| Post office | letter-roofed terminal + postbox | message to Veronika, postcards for colleagues |
+| Post office | letter-roofed terminal + postbox | contacts, quick note, links for colleagues |
 
 Deep links: `?route=research,accessibility` or `#route-research--accessibility` (a route), `?exhibit=nordic` or `#exhibit-nordic` (one case study).
 
