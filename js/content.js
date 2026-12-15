@@ -24,10 +24,9 @@ export const site = {
   name: 'Veronika Hniličková',
   shortName: 'Veronika',
   tagline: 'Senior Product Designer & Experience Lead',
-  email: 'you@example.com', // TODO: real address
-  linkedin: 'https://www.linkedin.com/', // TODO: real profile
-  cv: '#', // TODO: link to the CV PDF
-  oldPortfolio: 'https://hniv00.github.io/portfolio/',
+  email: 'hnilickova.vh@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/veronika-hnilickova/',
+  behance: 'https://www.behance.net/veronikahnilickova',
   // Messages from the post office are delivered by Web3Forms (free).
   // Get an access key for your email at https://web3forms.com and paste it here.
   // Until then the post office shows your email address instead.
@@ -80,12 +79,12 @@ export const places = [
     color: '#F04A23',
     title: 'Talks & workshops',
     body: `
-      <p>An old copper smelter turned art space, and the place where I share what I've learned.</p>
+      <p>An old copper smelter turned art space, and the place where I pass on what I learn.</p>
       <ul class="events">
-        <li data-interests="speaking ai accessibility"><span class="tag">Talk</span><strong>Designing for Everyone, Especially the Bots</strong><small>Design Matters Tokyo · main stage · Nov 2026</small></li>
-        <li data-interests="facilitation ai speaking"><span class="tag">Session</span><strong>Agent Experience (AX): a discussion session I led</strong><small>UXcamp Europe, Berlin · May 2026</small></li>
-        <li data-interests="mentoring speaking accessibility"><span class="tag">Lectures</span><strong>Accessibility · Designer–developer collaboration</strong><small>Prague University of Economics and Business (VŠE) · spring 2025</small></li>
-        <li data-interests="facilitation"><span class="tag">Workshops</span><strong>Community design evenings</strong><small>Prague · [years, topics]</small></li>
+        <li data-interests="speaking ai accessibility"><span class="tag">Talk</span><strong>Designing for Everyone, Especially the Bots</strong><small>Design Matters Tokyo 2026 · main stage · Nov 2026</small><p>Agent Experience, and why accessibility is the foundation for designing for AI agents.</p></li>
+        <li data-interests="facilitation speaking"><span class="tag">Evenings</span><strong>Design community evenings</strong><small>Prague · organiser &amp; host · Aug 2026 – now</small><p>A series of open knowledge-sharing evenings for designers and product people, on topics from the world of product and experience.</p></li>
+        <li data-interests="facilitation ai speaking"><span class="tag">Session</span><strong>Agent Experience (AX)</strong><small>UXcamp Europe, Berlin · session host · May 2026</small><p>An open discussion session I led; together the group put together a set of AX principles.</p></li>
+        <li data-interests="mentoring speaking accessibility"><span class="tag">Lectures</span><strong>Digital accessibility · Designer–developer collaboration</strong><small>Prague University of Economics and Business (VŠE) · external lecturer · Mar – May 2025</small><p>Two lessons for students.</p></li>
       </ul>
       <p>Want me to speak or run a workshop with your team? Send a postcard from the post office.</p>`,
   },
@@ -122,85 +121,141 @@ export const places = [
 //   A working studio: each part of the CV is something lying around.
 //   data-interests highlights a line for visitors who came for that interest.
 export const studio = {
-  intro: 'Senior product designer and experience lead. I bring design foundations and evidence-based practice to complex products, from enterprise analytics and national eGov services to banking and accessible consumer apps.',
+  intro: 'Product designer and Experience Lead at Ciklum. I lead the Experience service line in the Czech and Slovak delivery centre and still design end to end, with a focus on discovery, research and strategy.',
   desk: {
     title: 'On the desk',
     note: 'What I\'m working on right now',
     items: [
-      { text: 'Growing the Experience team in the Czech and Slovak delivery centre', interests: 'leadership mentoring' },
-      { text: 'Research and a first design system for an ad-intelligence analytics platform', interests: 'research design-system' },
-      { text: 'Notes from my Design Matters Tokyo talk on designing for AI agents', interests: 'ai speaking' },
+      { text: 'Setting the strategy for the Experience service line in Ciklum\'s CZ/SK centre', interests: 'leadership' },
+      { text: 'Making the team\'s quality visible and shaping our Experience service offerings', interests: 'leadership' },
+      { text: 'Accessible, agent-ready products: designing for people and for AI agents', interests: 'ai accessibility' },
+      { text: 'Hosting design community evenings in Prague', interests: 'facilitation speaking' },
     ],
   },
   line: {
     title: 'On the line',
     note: 'Where I\'ve been, newest first',
     roles: [
-      { when: 'Jul 2026 – now', role: 'Experience Lead CZ/SK', where: 'Ciklum', line: 'Representing the Experience service line and leading a team of designers', interests: 'leadership mentoring' },
-      { when: '[years] – now', role: 'Senior Product Designer', where: 'Ciklum', line: 'Ad-intelligence platform, national eGov justice portal, Nordic challenger bank' },
-      { when: '[years]', role: 'React JS Developer', where: '[Company]', line: 'My developer years, which is why I talk to engineers in their language' },
-      { when: '[years]', role: 'UX Designer', where: 'Monfit', line: '[one line]' },
+      {
+        when: 'Jul 2026 – now',
+        role: 'Experience Lead CZ/SK',
+        where: 'Ciklum',
+        line: 'Leading the Experience service line (design, product management, business analysis, research) in the Czech and Slovak delivery centre, a team of 8.',
+        interests: 'leadership mentoring',
+        points: [
+          'Set the centre\'s strategy, make the team\'s quality visible, shape the Experience service offerings.',
+          'Line-manage senior team members, drive hiring, growth plans and onboarding for new talents, knowledge-sharing engagement (public events, company workshops).',
+        ],
+      },
+      {
+        when: 'Jan 2022 – now',
+        role: 'Senior Product Designer',
+        where: 'Ciklum (formerly CN Group)',
+        line: 'End-to-end product design with a focus on discovery, research and strategy.',
+        interests: 'research experiments ai accessibility facilitation',
+        points: [
+          'User research, product analysis and usability data analysis to find key friction points and drive data-driven, iterative design.',
+          'Interactive and AI-assisted prototypes, validated through user and A/B testing.',
+          'Accessibility (WCAG) and agent-ready products.',
+          'Design sprint facilitation to define problems and prototype solutions fast.',
+          'Pre-sales design assets and concepts for business development.',
+        ],
+        projectsTitle: 'Key projects',
+        projects: [
+          'Enterprise ad-intelligence platform for data tracking and analysis',
+          'Online portal for the Ministry of Justice UAE',
+          'Public websites and customer portals for bank products (Scandinavian market)',
+          'AI-driven platform for reducing errors in big data',
+          'Mobile app for a home fall-detection system',
+          'IoT gamified solution of a good hygiene habit formation in children',
+          'IoT app supporting a personal smart device',
+          'Onboarding solution for dental practices platform',
+          'Career page redesign (CN Group)',
+        ],
+      },
+      {
+        when: 'Oct 2019 – Dec 2021',
+        role: 'React JS Developer',
+        where: 'CN Group CZ a.s.',
+        line: 'Developed responsive web applications utilising React JS. Which is why I talk to engineers in their language.',
+      },
+      {
+        when: 'Jun 2019 – Jun 2020',
+        role: 'UX Designer',
+        where: 'Monfit health s.r.o.',
+        line: 'Designed the UX/UI and information architecture for a mobile health and fitness application within a start-up environment.',
+      },
     ],
   },
   jar: {
     title: 'In the jar',
-    note: 'Tools and skills',
-    tools: ['Product strategy', 'UX research', 'Design systems', 'DesignOps', 'Service design', 'Accessibility (WCAG 2.2)', 'A/B testing', 'Usability testing', 'Facilitation', 'Figma', 'Lovable', 'Claude', 'ChatGPT', 'Gemini', 'Figma AI'],
+    note: 'Skills and tools',
+    groups: [
+      { label: 'Core UX & design', tools: ['User experience', 'Interaction design', 'Prototyping', 'Wireframing', 'Information architecture', 'Product research', 'User testing', 'Design thinking'] },
+      { label: 'Methodologies', tools: ['Agile project management', 'Design sprint facilitation'] },
+      { label: 'Design & prototyping', tools: ['Figma', 'Adobe XD', 'Photoshop', 'Illustrator', 'Lightroom'] },
+      { label: 'Research & analytics', tools: ['Useberry', 'Maze', 'Microsoft Clarity', 'Google Analytics'] },
+      { label: 'Collaboration', tools: ['FigJam', 'Miro', 'Mural', 'Jira', 'Azure DevOps'] },
+      { label: 'AI', tools: ['Claude', 'ChatGPT', 'Gemini', 'Lovable', 'Figma AI (incl. Figma Make)'] },
+      { label: 'Other media', tools: ['DaVinci Resolve', 'Blender 3D'] },
+    ],
   },
   sketchbook: {
     title: 'The team sketchbook',
     note: 'Leading and mentoring',
     items: [
-      { text: 'Leading and growing the Experience team at Ciklum CZ/SK', interests: 'leadership' },
-      { text: 'Mentored a junior designer through the Mingly redesign', interests: 'mentoring' },
-      { text: 'Lectures at VŠE on accessibility and designer–developer collaboration', interests: 'mentoring speaking' },
-      { text: '[More on how you lead and mentor]', interests: 'leadership mentoring' },
+      { text: 'Leading a team of 8 across design, product management, business analysis and research', interests: 'leadership' },
+      { text: 'Line-managing senior team members: hiring, growth plans and onboarding new talents', interests: 'leadership mentoring' },
+      { text: 'Knowledge sharing: public events and company workshops', interests: 'mentoring facilitation' },
+      { text: 'Lectures at VŠE on digital accessibility and designer–developer collaboration', interests: 'mentoring speaking accessibility' },
     ],
   },
   wall: {
     title: 'Framed on the wall',
     note: 'Education',
-    items: [{ when: '– 2024', text: '[Degree], Tomas Bata University in Zlín', line: 'Thesis project: Mingly (it\'s in the museum)' }],
+    items: [
+      { when: 'Sep 2021 – Jun 2024', text: 'Digital Design (Master of Arts, MgA.)', where: 'Tomas Bata University in Zlín, Faculty of Multimedia Communications', line: 'Thesis project: Mingly (it\'s in the museum)' },
+      { when: 'Feb 2022 – Jun 2022', text: 'Communication Design (Erasmus)', where: 'University of Algarve, Escola Superior de Educação e Comunicação' },
+      { when: 'Sep 2018 – Jun 2021', text: 'Web Technologies (Engineer, Ing.)', where: 'Prague University of Economics and Business, Faculty of Informatics and Statistics' },
+      { when: 'Sep 2015 – Jun 2019', text: 'Applied Informatics (Bachelor, Bc.)', where: 'Prague University of Economics and Business, Faculty of Informatics and Statistics' },
+    ],
+  },
+  shelf: {
+    title: 'On the shelf',
+    note: 'Passion projects. My passion for design doesn\'t clock out.',
+    items: [
+      { when: 'Mar 2023 – Nov 2023', title: 'UX design: TvojeLáska / Mingly', text: 'A complex UX/UI solution for an online dating and community app, primarily for people with physical and mental disabilities.' },
+      { when: 'Sep 2020 – May 2021', title: 'UX design: Booxy', text: 'Redesigned the whole UX/UI of a mobile app: competitor analysis, user research, naming the main problems and solving them in an interactive prototype tested with users.' },
+      { when: 'Sep 2019 – Feb 2020', title: 'Organising: MULTIFEST student film festival', text: 'Led the organising team of a student film festival for more than 200 spectators. Created its graphics and visual identity and ran its social media.' },
+    ],
+  },
+  board: {
+    title: 'Pinned by the door',
+    note: 'Languages and certificates',
+    languages: [['Czech', 'C2'], ['English', 'C1'], ['Spanish', 'A2']],
+    certificates: [
+      'Market Acumen, Relationships & Stakeholder Management Program (Ciklum)',
+      'Cambridge English First Certificate (B2/C1)',
+      'Driving licence, group B',
+    ],
   },
 };
 
 // ── Case studies (the museum's exhibits) ─────────────────────
-//   sections[].interests  which interests this part proves; it gets
-//                         highlighted for visitors who came for them
+//   The card in the museum hall. The full exhibit (text, pictures,
+//   outcomes) lives in js/cases.js under the same id.
 export const caseStudies = [
   {
     id: 'adintelligence',
     short: 'Ad data', // on the passport stamp
     title: 'Advertisement data analytics platform',
-    year: '2025 – now',
+    year: '2025 – 2026',
     role: 'Senior Product Designer',
     tags: ['Research', 'Design system', 'Product strategy'],
     color: '#F04A23',
     image: 'assets/projects/ai-hero.webp',
     imageAlt: 'A laptop in a pool of light showing the analytics platform\'s search screen',
-    link: 'https://hniv00.github.io/portfolio/adintelligence.html',
     oneLiner: 'Moving a powerful but assumption-driven enterprise platform toward research-led product design.',
-    sections: [
-      {
-        title: 'The situation',
-        html: `<p>An enterprise ad-intelligence platform where customers track competitor spend and monitor ad airings across huge datasets. It grew feature by feature, with direction set largely on assumption and no shared design system underneath.</p>`,
-      },
-      {
-        title: 'A one-month diagnostic',
-        interests: ['leadership', 'ai'],
-        html: `<p>Across product, design and intelligent automation: stakeholder and customer interviews, a UX/UI audit, proto-personas, journey maps and design visions. The result was a prioritised set of recommendations and a product North Star for the year.</p>`,
-      },
-      {
-        title: 'Research instead of opinions',
-        interests: ['research', 'data'],
-        html: `<p>15 in-depth interviews across both customer segments and a survey with 19 respondents. Now I'm testing the core persona hypothesis (deep-analysis users vs. quick-answer users) and finding the outliers that don't fit it.</p>`,
-      },
-      {
-        title: 'The first design system',
-        interests: ['design-system'],
-        html: `<p>Foundations, tokens and a documented component library, plus a lightweight DesignOps workflow. Engineering uses it today.</p>`,
-      },
-    ],
   },
   {
     id: 'nordic',
@@ -212,35 +267,7 @@ export const caseStudies = [
     color: '#A9B6EE',
     image: 'assets/projects/nb-hero.webp',
     imageAlt: 'A phone showing the bank\'s mobile site, lying on a round peach table',
-    link: 'https://hniv00.github.io/portfolio/nordic-bank.html',
     oneLiner: 'From “no web designer” to a bank that designs, tests and decides with users and data.',
-    sections: [
-      {
-        title: 'The situation',
-        interests: ['fintech', 'leadership'],
-        html: `<p>A digital-first mortgage and savings bank in three Nordic markets. I joined as its first dedicated web UX designer: no digital design foundations, portals that looked nothing like the websites, and a proposition people misunderstood.</p>`,
-      },
-      {
-        title: 'Foundations that scaled',
-        interests: ['design-system'],
-        html: `<p>A mobile-first visual system and component library, moved to Figma. When the bank acquired another bank, we cloned the system for the new brand with little effort.</p>`,
-      },
-      {
-        title: 'Experiments from zero',
-        interests: ['experiments', 'data'],
-        html: `<p>The company's first A/B tests, behavioural analytics with Microsoft Clarity, and a redesigned mortgage calculator tested in Useberry before production. Test-before-ship became the norm.</p>`,
-      },
-      {
-        title: 'Accessibility Summer',
-        interests: ['accessibility'],
-        html: `<p>A full accessibility audit of the public sites, prioritised with the team into a backlog developers cleared over six months. For the 60+ sub-brand I researched how older adults experience digital services.</p>`,
-      },
-      {
-        title: 'Closing the loop with users',
-        interests: ['research', 'facilitation'],
-        html: `<p>Usability tests, satisfaction surveys over months, and a shared insights page for department managers. The finding for leadership: much of the dissatisfaction came from communication with bankers and support, not the interface. I also coached content editors, support and marketing.</p>`,
-      },
-    ],
   },
   {
     id: 'egov',
@@ -252,35 +279,7 @@ export const caseStudies = [
     color: '#F04A23',
     image: 'assets/projects/gov-hero.webp',
     imageAlt: 'Two people in silhouette discussing a service blueprint on a large screen',
-    link: 'https://hniv00.github.io/portfolio/egov-justice.html',
     oneLiner: 'Architecting the UX for a national justice system going fully digital.',
-    sections: [
-      {
-        title: 'The situation',
-        interests: ['govtech'],
-        html: `<p>A Middle Eastern ministry brought its entire justice system online: digital court processing, national digital identity and fully remote legal services, up to digitally conducted marriages. More than one vendor worked on the portal.</p>`,
-      },
-      {
-        title: 'No screens before the blueprint',
-        interests: ['service-design'],
-        html: `<p>Service mapping, role modelling and edge-case analysis came first. I produced hybrid system-and-journey maps for multi-role workflows, where outside professionals, citizens and court staff act inside the same case.</p>`,
-      },
-      {
-        title: 'Online marriage',
-        interests: ['service-design'],
-        html: `<p>Dual-party digital-identity verification, secure document submission and asynchronous judicial approvals turned a paper-heavy, in-person process into a remote service that keeps its legal weight.</p>`,
-      },
-      {
-        title: 'A right-to-left design system',
-        interests: ['design-system'],
-        html: `<p>With another design team: Arabic typography, grid and fully mirrored components.</p>`,
-      },
-      {
-        title: 'Working across vendors and cultures',
-        interests: ['facilitation'],
-        html: `<p>Aligning on direction with the other vendor, translating UX rationale into business value and adapting to different business etiquettes, while keeping the end user in the room.</p>`,
-      },
-    ],
   },
   {
     id: 'mingly',
@@ -292,34 +291,7 @@ export const caseStudies = [
     color: '#A9B6EE',
     image: 'assets/projects/mg-hero.webp',
     imageAlt: 'A hand holding a phone with the Mingly app against a blue perforated wall',
-    link: 'https://hniv00.github.io/portfolio/mingly.html',
     oneLiner: 'A research-led rebrand and redesign of a dating platform for people with disabilities, open to everyone.',
-    sections: [
-      {
-        title: 'The situation',
-        html: `<p>A Czech non-profit dating platform with about 3,000 users, 66% of them with a disability. The interface had real accessibility failings. Most disability-specific platforms segregate users; this one had to let everyone mix.</p>`,
-      },
-      {
-        title: 'Research first',
-        interests: ['research'],
-        html: `<p>An audit, a user survey, dating-behaviour analysis and a competitor review. Key findings: people come for a serious relationship, want to describe their disability on their own terms, and 82% also use other dating apps.</p>`,
-      },
-      {
-        title: 'Accessible by default',
-        interests: ['accessibility', 'design-system'],
-        html: `<p>A new name and identity, and a component library built to WCAG 2.2: contrast, type scale and touch targets.</p>`,
-      },
-      {
-        title: 'Tested with the people it\'s for',
-        interests: ['research', 'accessibility'],
-        html: `<p>An interactive prototype tested with eight users with a range of disabilities. Membership went from three packages to two clear tiers, and the home page from cards to faster tiles.</p>`,
-      },
-      {
-        title: 'A junior designer alongside',
-        interests: ['mentoring'],
-        html: `<p>I scoped work a junior designer could take on and supported them through it.</p>`,
-      },
-    ],
   },
 ];
 
@@ -333,9 +305,9 @@ export const interests = [
   { id: 'service-design', group: 'Craft', label: 'Service design & journeys', at: ['egov'] },
   { id: 'experiments', group: 'Craft', label: 'Experiments & analytics', at: ['nordic'] },
   { id: 'accessibility', group: 'Craft', label: 'Accessibility', at: ['mingly', 'nordic', 'talks'] },
-  { id: 'ai', group: 'How I work', label: 'Working with AI', at: ['talks', 'adintelligence'] }, // TODO: a hands-on project example
-  { id: 'facilitation', group: 'How I work', label: 'Facilitation', at: ['talks', 'egov', 'nordic'] }, // TODO: client workshops
-  { id: 'mentoring', group: 'How I work', label: 'Mentoring', at: ['cv', 'talks', 'mingly'] },
+  { id: 'ai', group: 'How I work', label: 'Working with AI', at: ['talks', 'adintelligence', 'cv'] }, // TODO: a hands-on project example
+  { id: 'facilitation', group: 'How I work', label: 'Facilitation', at: ['talks', 'egov', 'nordic', 'cv'] }, // TODO: client workshops
+  { id: 'mentoring', group: 'How I work', label: 'Mentoring', at: ['cv', 'talks'] },
   { id: 'leadership', group: 'How I work', label: 'Leading teams & strategy', at: ['cv', 'adintelligence', 'nordic'] },
   { id: 'speaking', group: 'How I work', label: 'Talks', at: ['talks'] },
   { id: 'fintech', group: 'Industry', label: 'Fintech', at: ['nordic'] },

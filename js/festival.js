@@ -4,6 +4,7 @@
 // main.js runs the world; this file owns what the visitor carries.
 
 import { site, places, studio, caseStudies, interests, interestGroups, looks, curiosities } from './content.js';
+import { caseDetails } from './cases.js';
 import { DEFAULT_LOOK, drawPortrait, portrait } from './avatar.js';
 import { sky, isNight } from './sky.js';
 
@@ -436,7 +437,8 @@ function tear(cs, el) {
 
 function audioGuide(cs) {
   const n = caseStudies.indexOf(cs) + 1;
-  const script = cs.audioScript || `${cs.oneLiner} ${cs.sections.map((s) => s.title).join('. ')}.`;
+  const works = (caseDetails[cs.id]?.parts || []).flatMap((p) => p.blocks).filter((b) => b.type === 'work');
+  const script = cs.audioScript || `${cs.oneLiner} ${works.map((w) => w.title.replace(/&amp;/g, '&')).join('. ')}.`;
   return `<div class="audio-guide">
       <button type="button" class="ag-play" data-act="audio" data-id="${cs.id}" ${cs.audio ? '' : 'disabled'} aria-label="Play the audio guide">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
@@ -456,12 +458,33 @@ function exhibit(cs) {
   const mine = interestsFor(cs.id).map((i) => i.id);
   const idx = caseStudies.indexOf(cs);
   const next = caseStudies[(idx + 1) % caseStudies.length];
-  const sections = cs.sections
-    .map((s) => {
-      const hits = (s.interests || []).filter((i) => mine.includes(i)).map((i) => byId(interests, i).label);
-      return `<section class="cs-part${hits.length ? ' hl' : ''}">
-        ${hits.length ? `<p class="margin-note">You came for: ${hits.map(esc).join(', ')}</p>` : ''}
-        <h3>${esc(s.title)}</h3>${s.html}</section>`;
+  const d = caseDetails[cs.id] || { parts: [] };
+  const block = (b, i) => {
+    if (b.type === 'cards')
+      return `<div class="cs-labels">${b.cards.map((c, j) => `<div class="cs-label" style="--tilt:${[-1.2, 0.8, -0.5, 1.1][j % 4]}deg"><h4>${c.title}</h4><p>${c.html}</p></div>`).join('')}</div>`;
+    if (b.type === 'pull') return `<p class="cs-pull">${b.html}</p>`;
+    if (b.type === 'list') return `<ul class="cs-outcomes">${b.items.map((it) => `<li>${it}</li>`).join('')}</ul>`;
+    if (b.type === 'work') {
+      const hits = (b.interests || []).filter((x) => mine.includes(x)).map((x) => byId(interests, x).label);
+      return `<section class="cs-work${hits.length ? ' hl' : ''}${i % 2 ? ' flip' : ''}">
+        <figure class="cs-pic"><img src="${esc(b.image.src)}" alt="${esc(b.image.alt)}" loading="lazy"></figure>
+        <div class="cs-text">
+          ${hits.length ? `<p class="margin-note">You came for: ${hits.map(esc).join(', ')}</p>` : ''}
+          ${b.kicker ? `<p class="cs-kicker">${esc(b.kicker)}</p>` : ''}
+          <h4>${b.title}</h4>
+          ${b.paras.map((x) => `<p>${x}</p>`).join('')}
+        </div>
+      </section>`;
+    }
+    return '';
+  };
+  const rooms = d.parts
+    .map((part, n) => {
+      let w = 0;
+      return `<section class="cs-room">
+        <h3 class="cs-room-title"><span>${String(n + 1).padStart(2, '0')}</span>${esc(part.title)}</h3>
+        ${part.blocks.map((b) => block(b, b.type === 'work' ? w++ : 0)).join('')}
+      </section>`;
     })
     .join('');
   const kept = state.cards.includes(cs.id);
@@ -470,11 +493,18 @@ function exhibit(cs) {
     cs.title,
     `${nightBar()}
      ${audioGuide(cs)}
-     <img class="cs-hero" src="${esc(cs.image)}" alt="${esc(cs.imageAlt)}">
-     <p class="meta">${esc(cs.role)} · ${cs.tags.map(esc).join(' · ')}</p>
-     <p class="lede">${esc(cs.oneLiner)}</p>
-     ${sections}
-     <p><a href="${esc(cs.link)}" target="_blank" rel="noopener">The full case study, with all the pictures →</a></p>
+     ${d.headline ? `<p class="cs-headline">${d.headline}</p>` : `<p class="lede">${esc(cs.oneLiner)}</p>`}
+     <figure class="cs-hero-fig">
+       <img class="cs-hero" src="${esc(cs.image)}" alt="${esc(cs.imageAlt)}">
+       ${d.heroCaption ? `<figcaption>${esc(d.heroCaption)}</figcaption>` : ''}
+     </figure>
+     ${d.intro ? `<p class="cs-intro">${d.intro}</p>` : ''}
+     <dl class="cs-wall-label">
+       <div><dt>Role</dt><dd>${esc(cs.role)}</dd></div>
+       ${(d.facts || []).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}
+     </dl>
+     ${rooms}
+     ${d.learned ? `<blockquote class="cs-learned"><small>What I learned</small><p>${d.learned}</p></blockquote>` : ''}
      <div class="shop">
        <p><strong>Museum shop.</strong> Postcards of this work, free. Send them to a colleague from the post office.</p>
        <button type="button" class="btn" data-act="take-card" data-id="${cs.id}" ${kept ? 'disabled' : ''}>${kept ? 'In your bag' : 'Take a postcard'}</button>
@@ -531,12 +561,15 @@ function studioPlace(p) {
          <section class="obj line">
            <h3>${esc(s.line.title)}</h3><p class="obj-note">${esc(s.line.note)}</p>
            <ol class="pegged">${s.line.roles
-             .map((r, i) => `<li class="${hl(r.interests).trim()}" style="--tilt:${[2, -2, 1, -1][i % 4]}deg"><span class="when">${esc(r.when)}</span><strong>${esc(r.role)}</strong><em>${esc(r.where)}</em>${esc(r.line)}</li>`)
+             .map(
+               (r, i) => `<li class="${hl(r.interests).trim()}" style="--tilt:${[2, -2, 1, -1][i % 4]}deg"><span class="when">${esc(r.when)}</span><strong>${esc(r.role)}</strong><em>${esc(r.where)}</em>${esc(r.line)}
+                 ${r.points?.length || r.projects?.length ? `<details><summary>More</summary>${r.points?.length ? `<ul>${r.points.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${r.projects?.length ? `<b>${esc(r.projectsTitle || 'Projects')}</b><ul>${r.projects.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</details>` : ''}</li>`,
+             )
              .join('')}</ol>
          </section>
          <section class="obj jar">
            <h3>${esc(s.jar.title)}</h3><p class="obj-note">${esc(s.jar.note)}</p>
-           <ul class="pencils">${s.jar.tools.map((t, i) => `<li style="--c:${['#F04A23', '#F04A23', '#A9B6EE', '#1A1A1A', '#A9B6EE'][i % 5]}">${esc(t)}</li>`).join('')}</ul>
+           ${s.jar.groups.map((g, gi) => `<p class="jar-label">${esc(g.label)}</p><ul class="pencils">${g.tools.map((t, i) => `<li style="--c:${['#F04A23', '#A9B6EE', '#F6F2EA', '#A9B6EE', '#F04A23'][(gi + i) % 5]}">${esc(t)}</li>`).join('')}</ul>`).join('')}
          </section>
          <section class="obj sketchbook">
            <h3>${esc(s.sketchbook.title)}</h3><p class="obj-note">${esc(s.sketchbook.note)}</p>
@@ -544,16 +577,21 @@ function studioPlace(p) {
          </section>
          <section class="obj wall">
            <h3>${esc(s.wall.title)}</h3><p class="obj-note">${esc(s.wall.note)}</p>
-           ${s.wall.items.map((it) => `<div class="frame"><span class="when">${esc(it.when)}</span><strong>${esc(it.text)}</strong><small>${esc(it.line)}</small></div>`).join('')}
+           ${s.wall.items.map((it) => `<div class="frame"><span class="when">${esc(it.when)}</span><strong>${esc(it.text)}</strong><small>${esc(it.where)}</small>${it.line ? `<small>${esc(it.line)}</small>` : ''}</div>`).join('')}
          </section>
-         <section class="obj drawer">
-           <h3>The drawer</h3><p class="obj-note">The paper version</p>
-           <a class="btn" href="${esc(site.cv)}" target="_blank" rel="noopener">Take the CV (PDF)</a>
+         <section class="obj shelf">
+           <h3>${esc(s.shelf.title)}</h3><p class="obj-note">${esc(s.shelf.note)}</p>
+           <ul class="spines">${s.shelf.items.map((it) => `<li><span class="when">${esc(it.when)}</span><strong>${esc(it.title)}</strong>${esc(it.text)}</li>`).join('')}</ul>
+         </section>
+         <section class="obj board">
+           <h3>${esc(s.board.title)}</h3><p class="obj-note">${esc(s.board.note)}</p>
+           <ul class="langs">${s.board.languages.map(([l, lv]) => `<li><span>${esc(l)}</span><b>${esc(lv)}</b></li>`).join('')}</ul>
+           <ul class="certs">${s.board.certificates.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
          </section>
        </div>
        <h3>The card you got</h3>
        ${meishiHTML()}
-       <ul class="links"><li><a href="${esc(site.linkedin)}" target="_blank" rel="noopener">LinkedIn</a></li></ul>`,
+       <ul class="links"><li><a href="${esc(site.linkedin)}" target="_blank" rel="noopener">LinkedIn</a></li><li><a href="${esc(site.behance)}" target="_blank" rel="noopener">Behance</a></li></ul>`,
       p.color,
     );
   if (first) handCard(render);
@@ -668,7 +706,7 @@ function postOffice(p) {
      <div class="contacts">
        <div class="contact"><small>Email</small><strong>${esc(site.email)}</strong><button type="button" class="btn" data-act="copy" data-link="${esc(site.email)}">Copy</button></div>
        <a class="contact" href="${esc(site.linkedin)}" target="_blank" rel="noopener"><small>LinkedIn</small><strong>Say hi there</strong></a>
-       <a class="contact" href="${esc(site.cv)}" target="_blank" rel="noopener"><small>CV</small><strong>Download the PDF</strong></a>
+       <a class="contact" href="${esc(site.behance)}" target="_blank" rel="noopener"><small>Behance</small><strong>More of my work</strong></a>
      </div>
      <details class="quick-note">
        <summary class="btn">Just want to send a quick note? Write it here</summary>
