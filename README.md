@@ -2,8 +2,10 @@
 
 A portfolio you can visit like a small art festival on a few hand-drawn islands.
 
-**Prototype v2 of the "Festival passport" concept** (branch `claude/project-thread-nbbkxk`). The visual
-style is still the old oil-pastel one; only the structure and game loop are new. Every interaction is
+**Prototype v2 of the "Festival passport" concept.** The visual style is a provisional **Ink & Riso** pass:
+paper #EFEAE0, ink #1A1A1A, cobalt #1F3FD1 and vermilion #F04A23 (plus light tints of each), risograph speckle
+instead of oil-pastel grain, the colour layer printed slightly off the black line, and Instrument Sans for all
+text. Drawings are still the old ones, recoloured; final hand-drawn assets will replace them. Every interaction is
 something a visitor would really do on an art island.
 
 ## The loop

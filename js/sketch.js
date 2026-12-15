@@ -1,38 +1,38 @@
-// Crayon / oil-pastel rendering helpers.
+// Ink & riso rendering helpers (the file kept its old name: "crayon" fills are now riso ink).
 //
 // Everything is drawn with slightly wobbly outlines and grainy "pastel"
 // fills: a colour tile with tiny holes and horizontal streaks, so the paper
 // shows through like oil pastel on a sketchbook page. A seeded random
 // generator keeps every wobble stable from frame to frame.
 
-export const PAPER = '#f6f1e6';
-export const INK = '#1d1b1e';
+export const PAPER = '#EFEAE0';
+export const INK = '#1A1A1A';
 
 // Palette pulled from the reference sketches.
 export const C = {
   paper: PAPER,
   ink: INK,
-  white: '#fbf8f3',
-  pink: '#ef5a98',
-  blush: '#f6b3c8',
-  orange: '#f2552c',
-  red: '#e23b2e',
-  marigold: '#f5a623',
-  yellow: '#f7d046',
-  sand: '#f3d9a4',
-  cobalt: '#2453c8',
-  sky: '#86c9ee',
-  sea: '#5ea6e2',
-  turquoise: '#3fb8c9',
-  lavender: '#a5a0f2',
-  leaf: '#62b86e',
-  green: '#2fa36b',
-  deep: '#1f6b4f',
-  sage: '#9fb07a',
-  grey: '#8b8f99',
-  concrete: '#cfccc6',
-  brick: '#c4553a',
-  bark: '#6b3f2a',
+  white: '#F6F2EA',
+  pink: '#F04A23',
+  blush: '#F7B3A0',
+  orange: '#F04A23',
+  red: '#F04A23',
+  marigold: '#F04A23',
+  yellow: '#F7B3A0',
+  sand: '#E4DCCB',
+  cobalt: '#1F3FD1',
+  sky: '#A9B6EE',
+  sea: '#1F3FD1',
+  turquoise: '#A9B6EE',
+  lavender: '#A9B6EE',
+  leaf: '#EFEAE0',
+  green: '#1A1A1A',
+  deep: '#1A1A1A',
+  sage: '#A9B6EE',
+  grey: '#8A8479',
+  concrete: '#E4DCCB',
+  brick: '#F04A23',
+  bark: '#1A1A1A',
 };
 
 export function mulberry32(seed) {
@@ -63,17 +63,13 @@ function grainTile(color, holes) {
   let seed = 7;
   for (const ch of key) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0;
   const rng = mulberry32(seed);
-  // Horizontal runs of varying pressure, like pastel dragged across paper.
-  for (let y = 0; y < S; y++) {
-    const rowPressure = 0.7 + rng() * 0.3;
-    for (let x = 0; x < S; ) {
-      const len = 2 + Math.floor(rng() * 18);
-      const gap = rng() < holes;
-      const a = gap ? rng() * 0.25 : rowPressure * (0.72 + rng() * 0.28);
-      for (let k = 0; k < len && x < S; k++, x++) {
-        d[(y * S + x) * 4 + 3] = Math.round(Math.min(1, a + (rng() - 0.5) * 0.12) * 255);
-      }
-    }
+  // Risograph ink: mostly solid, with fine speckles where the drum missed.
+  for (let i = 0; i < S * S; i++) {
+    const r = rng();
+    let a = 0.9 + rng() * 0.1;
+    if (r < holes * 0.45) a = rng() * 0.35;
+    else if (r < holes * 0.8) a = 0.6 + rng() * 0.2;
+    d[i * 4 + 3] = Math.round(a * 255);
   }
   g.putImageData(im, 0, 0);
   tiles.set(key, c);
@@ -148,10 +144,10 @@ export function shape(ctx, rng, points, opts = {}) {
     fill,
     base = PAPER,
     stroke = INK,
-    width = 2.6,
+    width = 3.4,
     closed = true,
     amp = 2.2,
-    passes = 2,
+    passes = 1,
     alpha = 1,
     holes = 0.24,
   } = opts;
@@ -161,6 +157,9 @@ export function shape(ctx, rng, points, opts = {}) {
   if (fill && closed) {
     const p = wobble(points, rng, amp * 0.5, true);
     ctx.globalAlpha = alpha;
+    // Riso misregistration: the colour layer lands a little off the black line.
+    ctx.save();
+    ctx.translate(2.2, 1.6);
     if (base) {
       ctx.fillStyle = base;
       trace(ctx, p, true);
@@ -174,9 +173,10 @@ export function shape(ctx, rng, points, opts = {}) {
     }
     ctx.fillStyle = crayon(ctx, fill, holes);
     ctx.fill();
+    ctx.restore();
   }
   if (stroke) {
-    ctx.strokeStyle = crayon(ctx, stroke, 0.18);
+    ctx.strokeStyle = stroke;
     ctx.lineWidth = width;
     for (let i = 0; i < passes; i++) {
       ctx.globalAlpha = alpha * (i ? 0.5 : 1);

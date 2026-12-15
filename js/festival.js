@@ -8,7 +8,7 @@ import { DEFAULT_LOOK, drawPortrait, portrait } from './avatar.js';
 import { sky, isNight } from './sky.js';
 
 const KEY = 'islands-festival:v1';
-const MARKER = '#e23b2e';
+const MARKER = '#F04A23';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const byId = (list, id) => list.find((x) => x.id === id);
@@ -94,7 +94,7 @@ function unpop(el) {
 }
 
 // ── Rubber stamps ──
-const INKS = ['#2453c8', '#c8302a', '#1f7a4f', '#5b3fc4'];
+const INKS = ['#1F3FD1', '#F04A23', '#1A1A1A', '#1F3FD1'];
 const inkOf = (q) => INKS[STATIONS.indexOf(q) % INKS.length];
 const S = 'fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"';
 const MOTIF = {
@@ -159,7 +159,7 @@ function intro() {
        <button type="button" class="btn" data-act="exhibits">Straight to the museum</button>
      </div>
      <p class="small"><span class="for-keys">Walk with the arrow keys or click where you want to go.</span><span class="for-touch">Tap where you want to go, or hold to keep walking.</span></p>`,
-    '#f5a623',
+    '#F04A23',
   );
   state.introSeen = true;
   save();
@@ -197,7 +197,7 @@ function standLook() {
        <button type="button" class="btn" data-act="random">Surprise me</button>
        <button type="button" class="btn primary" data-act="to-interests">Looks good</button>
      </div>`,
-    '#f5a623',
+    '#F04A23',
   );
   startPreview();
 }
@@ -215,11 +215,11 @@ function stopPreview() {
   cancelAnimationFrame(previewRaf);
 }
 
-const GROUP_INK = { Craft: '#2453c8', 'How I work': '#ef5a98', Industry: '#2fa36b' };
+const GROUP_INK = { Craft: '#1F3FD1', 'How I work': '#F04A23', Industry: '#1A1A1A' };
 function standInterests() {
   const rack = interestGroups
     .map(
-      (g) => `<div class="rack-shelf" style="--band:${GROUP_INK[g] || '#f5a623'}"><span class="shelf-label">${esc(g)}</span><div class="leaflets">${interests
+      (g) => `<div class="rack-shelf" style="--band:${GROUP_INK[g] || '#F04A23'}"><span class="shelf-label">${esc(g)}</span><div class="leaflets">${interests
         .filter((i) => i.group === g)
         .map((i) => `<button type="button" class="leaflet" data-interest="${i.id}" aria-pressed="${state.interests.includes(i.id)}"><b></b><span>${esc(i.label)}</span></button>`)
         .join('')}</div></div>`,
@@ -235,7 +235,7 @@ function standInterests() {
        <button type="button" class="btn" data-act="just-looking">I'm just looking around</button>
        <button type="button" class="btn primary" data-act="circle" ${state.interests.length ? '' : 'disabled'}>Circle them on my map</button>
      </div>`,
-    '#f5a623',
+    '#F04A23',
   );
   syncPicks();
 }
@@ -278,7 +278,7 @@ function standHandover() {
      <p class="speech">“Your festival passport. Around the islands there are stamp stations at the curious spots. You stamp it yourself!${weatherWord()}”</p>
      ${where.length ? `<p class="speech">“I've circled ${where.join(', ')} on your map.”</p>` : '<p class="speech">“No plan? The best way to see the islands.”</p>'}
      <div class="actions"><button type="button" class="btn primary" data-act="close">Thanks!</button></div>`,
-    '#f5a623',
+    '#F04A23',
   );
   renderKit();
   onClose = () => {
@@ -299,19 +299,19 @@ function standAgain() {
        <button type="button" class="btn" data-act="to-interests">Swap my leaflets</button>
        <button type="button" class="btn primary" data-act="close">All good</button>
      </div>`,
-    '#f5a623',
+    '#F04A23',
   );
 }
 
 // ── Museum ──
 const shoeName = () => byId(looks.shoes, look().shoes)?.label.toLowerCase() || 'shoes';
 
-const SV = (d, fill) => `<svg viewBox="0 0 60 30" aria-hidden="true"><g fill="${fill}" stroke="#1d1b1e" stroke-width="2.4" stroke-linejoin="round">${d}</g></svg>`;
+const SV = (d, fill) => `<svg viewBox="0 0 60 30" aria-hidden="true"><g fill="${fill}" stroke="#1A1A1A" stroke-width="2.4" stroke-linejoin="round">${d}</g></svg>`;
 const SHOES = {
-  sneakers: SV('<path d="M4 24V14l10-2 6 5h12l10 4v3z"/><path d="M30 24V14l10-2 6 5h8l2 4v3z"/>', '#fbf8f3'),
-  geta: SV('<rect x="4" y="14" width="22" height="6" rx="2"/><rect x="32" y="14" width="22" height="6" rx="2"/><path d="M8 20v6M22 20v6M36 20v6M50 20v6" fill="none"/>', '#c98a4b'),
-  boots: SV('<path d="M6 26V6h10v12h8v8z"/><path d="M32 26V6h10v12h8v8z"/>', '#f7d046'),
-  slippers: SV('<path d="M4 22c0-6 4-8 10-8h10c2 0 2 8 0 8z"/><path d="M32 22c0-6 4-8 10-8h10c2 0 2 8 0 8z"/>', '#ef5a98'),
+  sneakers: SV('<path d="M4 24V14l10-2 6 5h12l10 4v3z"/><path d="M30 24V14l10-2 6 5h8l2 4v3z"/>', '#F6F2EA'),
+  geta: SV('<rect x="4" y="14" width="22" height="6" rx="2"/><rect x="32" y="14" width="22" height="6" rx="2"/><path d="M8 20v6M22 20v6M36 20v6M50 20v6" fill="none"/>', '#1A1A1A'),
+  boots: SV('<path d="M6 26V6h10v12h8v8z"/><path d="M32 26V6h10v12h8v8z"/>', '#1A1A1A'),
+  slippers: SV('<path d="M4 22c0-6 4-8 10-8h10c2 0 2 8 0 8z"/><path d="M32 22c0-6 4-8 10-8h10c2 0 2 8 0 8z"/>', '#F04A23'),
 };
 SHOES.none = SHOES.slippers;
 
@@ -361,7 +361,7 @@ function museum(p) {
     `${nightBar()}
      <div class="museum-top">
        <p>${shoesOff ? 'You pad around in slippers. ' : ''}Four exhibits, newest first. Each has an audio guide.</p>
-       <p class="no-shots" aria-label="Sign: no screenshots, please"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="13" y="7" width="14" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="20" cy="20" r="16" fill="none" stroke="#c8302a" stroke-width="3"/><path d="M9 31L31 9" stroke="#c8302a" stroke-width="3"/></svg><span>No screenshots,<br>please</span></p>
+       <p class="no-shots" aria-label="Sign: no screenshots, please"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="13" y="7" width="14" height="26" rx="3" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="20" cy="20" r="16" fill="none" stroke="#F04A23" stroke-width="3"/><path d="M9 31L31 9" stroke="#F04A23" stroke-width="3"/></svg><span>No screenshots,<br>please</span></p>
      </div>
      <div class="cards">${cards}</div>`,
     p.color,
@@ -531,7 +531,7 @@ function studioPlace(p) {
          </section>
          <section class="obj jar">
            <h3>${esc(s.jar.title)}</h3><p class="obj-note">${esc(s.jar.note)}</p>
-           <ul class="pencils">${s.jar.tools.map((t, i) => `<li style="--c:${['#f5a623', '#ef5a98', '#86c9ee', '#2fa36b', '#a5a0f2'][i % 5]}">${esc(t)}</li>`).join('')}</ul>
+           <ul class="pencils">${s.jar.tools.map((t, i) => `<li style="--c:${['#F04A23', '#F04A23', '#A9B6EE', '#1A1A1A', '#A9B6EE'][i % 5]}">${esc(t)}</li>`).join('')}</ul>
          </section>
          <section class="obj sketchbook">
            <h3>${esc(s.sketchbook.title)}</h3><p class="obj-note">${esc(s.sketchbook.note)}</p>
@@ -740,7 +740,7 @@ function openPassport() {
      ${stubs ? `<h3>Ticket stubs</h3><ul class="stubs">${stubs}</ul>` : ''}
      ${state.meishi ? `<h3>In the back pocket</h3>${meishiHTML()}` : ''}
      <p class="small">Change your photo or your leaflets at the festival info by the harbour.</p>`,
-    '#2453c8',
+    '#1F3FD1',
   );
 }
 
@@ -780,7 +780,7 @@ export function drawMarks(c, t) {
     if (k === 1 && id === 'museum') {
       const n2 = exhibitsFor().length;
       c.globalAlpha = 1;
-      c.font = '700 40px Gaegu, "Comic Sans MS", cursive';
+      c.font = '700 40px "Instrument Sans", "Helvetica Neue", Arial, sans-serif';
       c.fillStyle = MARKER;
       c.textAlign = 'center';
       c.fillText(`${n2} for you!`, cx + rx * 0.55, cy - ry - 8);

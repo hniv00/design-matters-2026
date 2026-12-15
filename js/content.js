@@ -48,7 +48,7 @@ export const places = [
     kind: 'stand',
     x: 1000,
     y: 1385,
-    color: '#f5a623',
+    color: '#F04A23',
     title: 'Festival info',
   },
   {
@@ -57,7 +57,7 @@ export const places = [
     kind: 'museum',
     x: 470,
     y: 900,
-    color: '#f7d046',
+    color: '#F7B3A0',
     title: 'Museum',
     body: `<p>Four exhibits, newest first. Each ticket gets you in; tear off the stub and keep it in your passport.</p>`,
   },
@@ -67,7 +67,7 @@ export const places = [
     kind: 'drop',
     x: 1030,
     y: 520,
-    color: '#86c9ee',
+    color: '#A9B6EE',
     title: 'Studio',
     // The studio's contents (the CV) are in `studio` below.
   },
@@ -77,7 +77,7 @@ export const places = [
     kind: 'chimney',
     x: 1585,
     y: 275,
-    color: '#f2552c',
+    color: '#F04A23',
     title: 'Talks & workshops',
     body: `
       <p>An old copper smelter turned art space, and the place where I share what I've learned.</p>
@@ -95,7 +95,7 @@ export const places = [
     kind: 'bench',
     x: 1690,
     y: 770,
-    color: '#2fa36b',
+    color: '#1A1A1A',
     title: 'The bench',
     // ✏️ Your approach to design, mindset and focus. Placeholder text for now.
     body: `
@@ -113,7 +113,7 @@ export const places = [
     kind: 'post',
     x: 1200,
     y: 1065,
-    color: '#ef5a98',
+    color: '#F04A23',
     title: 'Post office',
   },
 ];
@@ -175,7 +175,7 @@ export const caseStudies = [
     year: '2025 – now',
     role: 'Senior Product Designer',
     tags: ['Research', 'Design system', 'Product strategy'],
-    color: '#f5a623',
+    color: '#F04A23',
     image: 'assets/projects/ai-hero.webp',
     imageAlt: 'A laptop in a pool of light showing the analytics platform\'s search screen',
     link: 'https://hniv00.github.io/portfolio/adintelligence.html',
@@ -209,7 +209,7 @@ export const caseStudies = [
     year: '2022 – 2024',
     role: 'Lead UX Designer (sole designer)',
     tags: ['Fintech', 'A/B testing', 'Accessibility'],
-    color: '#86c9ee',
+    color: '#A9B6EE',
     image: 'assets/projects/nb-hero.webp',
     imageAlt: 'A phone showing the bank\'s mobile site, lying on a round peach table',
     link: 'https://hniv00.github.io/portfolio/nordic-bank.html',
@@ -249,7 +249,7 @@ export const caseStudies = [
     year: '2024 – 2025',
     role: 'Senior UX Designer',
     tags: ['GovTech', 'Service design', 'RTL design system'],
-    color: '#f2552c',
+    color: '#F04A23',
     image: 'assets/projects/gov-hero.webp',
     imageAlt: 'Two people in silhouette discussing a service blueprint on a large screen',
     link: 'https://hniv00.github.io/portfolio/egov-justice.html',
@@ -289,7 +289,7 @@ export const caseStudies = [
     year: '2023',
     role: 'Lead Product Designer & Researcher',
     tags: ['Accessibility', 'Rebrand', 'Non-profit'],
-    color: '#a5a0f2',
+    color: '#A9B6EE',
     image: 'assets/projects/mg-hero.webp',
     imageAlt: 'A hand holding a phone with the Mingly app against a blue perforated wall',
     link: 'https://hniv00.github.io/portfolio/mingly.html',
@@ -362,7 +362,7 @@ export const looks = {
     { id: 'boots', label: 'Rain boots' },
     { id: 'none', label: 'Barefoot' },
   ],
-  color: ['#ef5a98', '#2453c8', '#f5a623', '#2fa36b'],
+  color: ['#F04A23', '#1F3FD1', '#1A1A1A', '#A9B6EE'],
 };
 
 // ── Curiosities ──────────────────────────────────────────────
@@ -399,12 +399,12 @@ export const curiosities = [
     stamp: { motif: 'ogre', note: 'Waved at an ogre. Survived.' },
   },
   {
-    id: 'ogi-cat', kind: 'cat', x: 1300, y: 1080, color: '#f5a623', name: 'Island cat', burst: 'hearts',
+    id: 'ogi-cat', kind: 'cat', x: 1300, y: 1080, color: '#F04A23', name: 'Island cat', burst: 'hearts',
     lines: ['Mrrp. The cat allows exactly one pat.', 'The cat is asleep now. Shh.'],
     stamp: { motif: 'cat', note: 'Allowed exactly one pat.' },
   },
   {
-    id: 'port-cat', kind: 'cat', x: 770, y: 1430, color: '#8b8f99', name: 'Port cat', burst: 'hearts',
+    id: 'port-cat', kind: 'cat', x: 770, y: 1430, color: '#8A8479', name: 'Port cat', burst: 'hearts',
     lines: ['A grey cat waiting for the fishing boats. Mrow.', 'It blinks at you slowly. That means you\'re friends now.'],
     stamp: { motif: 'cat', note: 'Slow blink. Friends now.' },
   },

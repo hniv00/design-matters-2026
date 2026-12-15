@@ -186,7 +186,7 @@ const PAINT = {
     for (const x of [-58, 58]) line(ctx, rng, [[x, 0], [x, -96]], { width: 2.4 });
     // attendant
     shape(ctx, rng, ellipse(14, -66, 13, 15, rng, 0.05), { fill: C.cobalt });
-    shape(ctx, rng, ellipse(14, -88, 10, 10, rng, 0.05), { fill: '#f3d2b3' });
+    shape(ctx, rng, ellipse(14, -88, 10, 10, rng, 0.05), { fill: '#F7B3A0' });
     shape(ctx, rng, ellipse(14, -95, 11, 6, rng, 0.05), { fill: INK, base: INK, passes: 1 });
     dot(ctx, 18, -88, 1.4, INK);
     // counter
@@ -195,7 +195,7 @@ const PAINT = {
     hatch(ctx, rng, counter, C.sky, { spacing: 10, alpha: 0.3 });
     shape(ctx, rng, rect(-48, -42, 26, 30), { fill: color || C.marigold, passes: 1 });
     ctx.save();
-    ctx.font = '700 22px Gaegu, "Comic Sans MS", cursive';
+    ctx.font = '700 22px "Instrument Sans", "Helvetica Neue", Arial, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillStyle = INK;
     ctx.fillText('i', -35, -20);
@@ -241,7 +241,7 @@ const PAINT = {
     // curtain (noren)
     for (let i = 0; i < 3; i++) shape(ctx, rng, rect(-42 + i * 28, -104, 26, 30), { fill: C.cobalt, passes: 1 });
     ctx.save();
-    ctx.font = '700 15px Gaegu, "Comic Sans MS", cursive';
+    ctx.font = '700 15px "Instrument Sans", "Helvetica Neue", Arial, sans-serif';
     ctx.textAlign = 'center';
     ctx.fillStyle = C.white;
     ctx.fillText('TEA', 0, -84);
@@ -300,7 +300,7 @@ const PAINT = {
     ctx.restore();
     shape(ctx, rng, rect(-34, -110, 68, 26), { fill: C.yellow });
     ctx.fillStyle = INK;
-    ctx.font = '700 19px Gaegu, "Comic Sans MS", cursive';
+    ctx.font = '700 19px "Instrument Sans", "Helvetica Neue", Arial, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('BIKES', 0, -96);
@@ -363,9 +363,9 @@ const PAINT = {
   heartHut(ctx, rng) {
     shadow(ctx, 56, 8);
     const wall = rect(-42, -56, 84, 56);
-    shape(ctx, rng, wall, { fill: '#3b3035' });
+    shape(ctx, rng, wall, { fill: '#1A1A1A' });
     hatch(ctx, rng, wall, C.grey, { spacing: 7, slant: 0, alpha: 0.35, width: 1.4 });
-    shape(ctx, rng, [[-50, -52], [0, -84], [50, -52]], { fill: '#2a2326' });
+    shape(ctx, rng, [[-50, -52], [0, -84], [50, -52]], { fill: '#1A1A1A' });
     shape(ctx, rng, rect(-11, -26, 22, 26), { fill: C.white, passes: 1 });
     ctx.save();
     heartPath(ctx, 0, -40, 11);
@@ -418,7 +418,7 @@ const PAINT = {
     const b = ellipse(0, -84, 60, 42, rng, 0.22, 26);
     shape(ctx, rng, b, { fill: C.sage, stroke: C.deep, width: 2.4 });
     scribble(ctx, rng, b, C.deep, { r: 5, spacing: 10, alpha: 0.45, width: 1.4 });
-    for (let i = 0; i < 16; i++) dot(ctx, (rng() - 0.5) * 90, -84 + (rng() - 0.5) * 60, 2.8, '#4b3a78');
+    for (let i = 0; i < 16; i++) dot(ctx, (rng() - 0.5) * 90, -84 + (rng() - 0.5) * 60, 2.8, '#1A1A1A');
   },
 
   // The white windmill of Shodoshima's olive park.
@@ -500,7 +500,7 @@ const PAINT = {
     const b = ellipse(0, -48, 30, 24, rng, 0.25, 20);
     shape(ctx, rng, b, { fill: C.sage, stroke: C.deep, width: 2 });
     hatch(ctx, rng, b, C.deep, { spacing: 7, alpha: 0.35, width: 1.4 });
-    for (let i = 0; i < 6; i++) dot(ctx, (rng() - 0.5) * 36, -48 + (rng() - 0.5) * 28, 2.3, '#4b3a78');
+    for (let i = 0; i < 6; i++) dot(ctx, (rng() - 0.5) * 36, -48 + (rng() - 0.5) * 28, 2.3, '#1A1A1A');
   },
 
   house(ctx, rng) {
@@ -709,7 +709,7 @@ export function buildWorld(places, curiosities = [], res = 1) {
     const rim = land === mainland ? land.poly.map(([x, y]) => [x, y - 12]) : grow(land.poly, cx, cy, 1.07);
     shape(g, rng, rim, { fill: C.sand, stroke: C.pink, width: 4, passes: 1, amp: 3 });
     shape(g, rng, land.poly, { fill: C.leaf, stroke: C.deep, width: 2.4, amp: 3 });
-    scribble(g, rng, land.poly, C.green, { r: 9, spacing: 22, width: 1.8, alpha: 0.55 });
+    scribble(g, rng, land.poly, C.sand, { r: 9, spacing: 22, width: 1.8, alpha: 0.9 });
     hatch(g, rng, land.poly, C.yellow, { spacing: 26, alpha: 0.35, width: 3 });
     for (let i = 0; i < (land.rx || 600) / 4; i++) {
       const x = cx - (land.rx || 1000) + rng() * (land.rx || 1000) * 2;

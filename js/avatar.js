@@ -4,7 +4,7 @@
 
 import { C, INK, PAPER, crayon, drawBike } from './sketch.js';
 
-export const DEFAULT_LOOK = { creature: 'bird', hat: 'beanie', shoes: 'sneakers', color: '#ef5a98' };
+export const DEFAULT_LOOK = { creature: 'bird', hat: 'beanie', shoes: 'sneakers', color: '#F04A23' };
 
 function paint(c, color) {
   c.fillStyle = color;
@@ -45,7 +45,7 @@ function shoe(c, x, y, type, color) {
     c.lineWidth = 1.8;
     c.stroke();
   } else if (type === 'geta') {
-    c.fillStyle = '#c99a63';
+    c.fillStyle = '#1A1A1A';
     c.beginPath();
     c.rect(x - 5, y - 3, 11, 2.6);
     c.fill();
@@ -66,7 +66,7 @@ function shoe(c, x, y, type, color) {
     c.beginPath();
     c.roundRect(x - 3.5, y - 9, 7, 9, 1.5);
     c.roundRect(x - 3.5, y - 4, 10, 4, 2);
-    c.fillStyle = C.yellow;
+    c.fillStyle = INK;
     c.fill();
     c.stroke();
   }
@@ -94,12 +94,12 @@ function hat(c, h, type, color) {
     c.stroke();
   } else if (type === 'straw') {
     ell(c, x, y - r * 0.55, r * 2, 4);
-    paint(c, '#e8c77a');
+    paint(c, '#E4DCCB');
     c.stroke();
     c.beginPath();
     c.ellipse(x, y - r * 0.6, r * 0.95, r * 0.95, 0, Math.PI, 0);
     c.closePath();
-    paint(c, '#e8c77a');
+    paint(c, '#E4DCCB');
     c.stroke();
     c.beginPath();
     c.rect(x - r * 0.95, y - r * 0.6 - 4, r * 1.9, 4);
@@ -201,7 +201,7 @@ const CREATURES = {
     lift: 5,
     legs(c, step, look) {
       c.lineWidth = 4;
-      c.strokeStyle = '#3a2c25';
+      c.strokeStyle = '#1A1A1A';
       c.beginPath();
       c.moveTo(-6, -8);
       c.lineTo(-6 + step, 0);
@@ -216,7 +216,7 @@ const CREATURES = {
     body(c) {
       // striped tail
       ell(c, -21, -12, 10, 6.5, -0.4);
-      solid(c, '#a88360');
+      solid(c, '#EFEAE0');
       c.save();
       c.lineWidth = 2;
       c.beginPath();
@@ -227,25 +227,25 @@ const CREATURES = {
       c.stroke();
       c.restore();
       ell(c, 0, -15, 17, 15);
-      solid(c, '#a88360');
+      solid(c, '#EFEAE0');
       ell(c, 5, -12, 9, 9);
-      c.fillStyle = '#f3e3c8';
+      c.fillStyle = '#F6F2EA';
       c.fill();
       // head
       ell(c, 5, -41, 3.5, 3.5);
-      solid(c, '#3a2c25');
+      solid(c, '#1A1A1A');
       ell(c, 17, -40, 3.5, 3.5);
-      solid(c, '#3a2c25');
+      solid(c, '#1A1A1A');
       ell(c, 11, -31, 11, 10);
-      solid(c, '#a88360');
+      solid(c, '#EFEAE0');
       ell(c, 14, -31, 7, 3.6);
-      c.fillStyle = '#3a2c25';
+      c.fillStyle = '#1A1A1A';
       c.fill();
       ell(c, 16, -31.5, 1.4, 1.4);
       c.fillStyle = C.white;
       c.fill();
       ell(c, 19, -27, 4.2, 3);
-      c.fillStyle = '#f3e3c8';
+      c.fillStyle = '#F6F2EA';
       c.fill();
       ell(c, 22.5, -27.5, 1.6, 1.3);
       c.fillStyle = INK;
@@ -257,7 +257,7 @@ const CREATURES = {
     lift: 12,
     legs(c, step, look) {
       c.lineWidth = 2.6;
-      c.strokeStyle = '#7a4d2b';
+      c.strokeStyle = '#1A1A1A';
       c.beginPath();
       for (const [x, s] of [[-11, 1], [-6, -1], [7, -1], [12, 1]]) {
         c.moveTo(x, -14);
@@ -274,7 +274,7 @@ const CREATURES = {
       c.fill();
       c.stroke();
       ell(c, 0, -10, 19, 10);
-      solid(c, '#c98a52');
+      solid(c, '#EFEAE0');
       c.fillStyle = C.white;
       for (const [x, y] of [[-8, -13], [-2, -15], [4, -12], [-12, -8], [9, -15]]) {
         ell(c, x, y, 1.6, 1.6);
@@ -287,14 +287,14 @@ const CREATURES = {
       c.lineTo(20, -26);
       c.lineTo(17, -12);
       c.closePath();
-      solid(c, '#c98a52');
+      solid(c, '#EFEAE0');
       // ear, head, snout
       ell(c, 11, -37, 5, 2.4, -0.5);
-      solid(c, '#c98a52');
+      solid(c, '#EFEAE0');
       ell(c, 17, -31, 7, 6);
-      solid(c, '#c98a52');
+      solid(c, '#EFEAE0');
       ell(c, 23, -29, 4, 3);
-      c.fillStyle = '#e9c49c';
+      c.fillStyle = '#F7B3A0';
       c.fill();
       ell(c, 26, -30, 1.4, 1.2);
       c.fillStyle = INK;

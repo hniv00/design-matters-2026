@@ -22,7 +22,7 @@ const SPEED = 250;
 const BIKE_BOOST = 1.75;
 const RADIUS = 12;
 const REACH = 64;
-const HAND = 'Gaegu, "Comic Sans MS", cursive';
+const HAND = '"Instrument Sans", "Helvetica Neue", Arial, sans-serif';
 const LABEL_FONT = `700 26px ${HAND}`;
 
 const things = [...places, ...curiosities];
@@ -735,7 +735,7 @@ function loop(now) {
 async function start() {
   try {
     await Promise.race([
-      Promise.all([document.fonts.load(LABEL_FONT), document.fonts.load('400 20px Gaegu')]),
+      Promise.all([document.fonts.load(LABEL_FONT), document.fonts.load('600 20px "Instrument Sans"')]),
       new Promise((r) => setTimeout(r, 2000)),
     ]);
   } catch {}
