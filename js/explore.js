@@ -1,10 +1,9 @@
-import {station} from './stations.js?v=10'
-import {geography,buildingsIn} from './islands.js?v=10'
-import {curiosities} from './content.js?v=10'
-import {drawObject,printIcons,objects} from './print.js?v=10'
+import {station,islandStops} from './stations.js?v=12'
+import {geography,buildingsIn} from './islands.js?v=12'
+import {drawObject,printIcons,objects} from './print.js?v=12'
 import {camera} from './camera.js?v=10'
 import {pointInPoly} from './sketch.js'
-import {drawPassenger,crewReady} from './landing.js?v=10'
+import {drawPassenger,crewReady} from './landing.js?v=12'
 
 // All hit targets and coasts share the print's original pixel coordinates.
 export function createWorld(wide){
@@ -29,14 +28,14 @@ function island([x,y]){
  return i===5?2:i // the pier belongs to the museum
 }
 const onLand=p=>island(p)>=0
-const doors=locations({studio:[137,108],talks:[134,128],museum:[928,710],post:[133,119],info:[137,109],bench:[1080,633]})
+const doors=locations({studio:[137,108],talks:[134,128],museum:[928,710],post:[133,119],info:[137,109],bench:[1276,533]})
 const buildings=locations({
  studio:[-123,-96,242,94],talks:[-139,-102,273,104],museum:[730,356,334,120],
  post:[-123,-101,238,93],info:[-135,-97,258,94],bench:[1140,503,103,54]
 })
 const labels=locations({
  studio:[-86,16,172,78],talks:[-133,17,266,78],museum:[787,492,222,78],
- post:[-110,16,220,78],info:[-116,16,232,78],bench:[1098,561,188,78]
+ post:[-110,16,220,78],info:[-116,16,232,78],bench:[1053,564,275,78]
 })
 // Walk around the printed architecture. The water itself is traversable.
 const blocks=Object.entries(buildings).filter(([id])=>id!=='talks').map(([, [x,y,w,h]])=>[x,y,x+w,y+h])
@@ -91,22 +90,7 @@ function waypoints(from,to,preferLand=true){
  for(let k=1;k;k=prev[k])path.unshift(nodes[k])
  return path
 }
-// x, ground line, width on the original sheet
-const layout={
- bikes:[700,647,88], 'yellow-pumpkin':[-179,97,76], 'brief':[-166,102,69],
- 'heart-hut':[177,39,73],oni:[1117,337,45], 'ogi-cat':[1056,685,51],
- 'port-cat':[850,748,55],vending:[181,56,56],lighthouse:[181,67,78],
- torii:[591,527,75],'old-olive':[-170,61,97],tea:[-179,79,80]
-}
-const stands={
- bikes:[801,674], 'yellow-pumpkin':[-112,119], 'brief':[-93,115],
- 'heart-hut':[134,98],oni:[1048,338], 'ogi-cat':[983,678],
- 'port-cat':[910,747],vending:[134,117],lighthouse:[135,104],
- torii:[657,562],'old-olive':[-113,107],tea:[-119,105]
-}
-const which={bikes:2,'yellow-pumpkin':1,'brief':3,'heart-hut':0,oni:2,
- 'ogi-cat':2,'port-cat':2,vending:3,lighthouse:4,torii:2,'old-olive':0,tea:4}
-const points=curiosities.map(q=>({...q,pos:shift(layout[q.id],which[q.id]),stand:shift(stands[q.id],which[q.id])}))
+const points=islandStops.map(q=>({...q,pos:shift(q.pos,q.island),stand:shift(q.stand,q.island)}))
 const position=([x,y])=>'left:'+(x-left)+'px;top:'+(y-top)+'px'
 const box=([x,y,w,h])=>position([x,y])+';width:'+w+'px;height:'+h+'px'
 function worldHTML({state,venues}){
@@ -116,7 +100,8 @@ function worldHTML({state,venues}){
  }).join('')
  const objects=points.map(q=>{
   const [x,y,w]=q.pos
-  return '<button data-find="'+q.id+'" class="find '+q.kind+(state.stamps[q.id]?' collected':'')+'" style="'+position([x,y])+';--size:'+w+'px" title="'+q.name+'" aria-label="'+q.name+'"><canvas data-art="'+q.id+'"></canvas></button>'
+  const sign=q.action==='bike'?'<span class="rental-sign" aria-hidden="true"></span>':''
+  return '<button data-find="'+q.id+'" class="find '+q.kind+(state.stamps[q.id]?' collected':'')+'" style="'+position([x,y])+';--size:'+w+'px" title="'+q.name+'" aria-label="'+q.name+'"><canvas data-art="'+q.id+'"></canvas>'+sign+'</button>'
  }).join('')
  return '<div class="ocean" aria-label="Island map. Drag to explore. Tap to travel. Use arrow keys to move."><div class="chart" style="width:'+width+'px;height:'+height+'px">'+
  geography(coasts,offsets,bounds,wide)+doorsHTML+objects+
@@ -150,6 +135,14 @@ function drawRider(ctx,who,mode,facing,step,hop){
 function startWorld({main,state,save,go,reduce,findOnMap}){
  const $=s=>main.querySelector(s),chart=$('.chart'),ocean=$('.ocean'),rider=$('.rider'),ctx=rider.getContext('2d')
  const pin=$('.pin'),bubble=$('.bubble'),mark=$('.destination-mark')
+ const rent=$('[data-find="bikes"]')
+ function rentalSign(){
+  const label=state.bike?'Return bike':'Rent a bike'
+  rent.title=label
+  rent.setAttribute('aria-label',label)
+  rent.querySelector('.rental-sign').textContent=label
+ }
+ rentalSign()
  const prints=Promise.all([printIcons(main),buildingsIn(main)])
  prints.then(()=>{if(!stopped)chart.dispatchEvent(new Event('project'))})
  function relocate(){
@@ -188,9 +181,6 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
   if(!moving)placePin()
   if(loaded)drawRider(ctx,state.who,mode,face,moving?travel/16:0,80*Math.sin(Math.PI*jump))
   if(moving&&!drag)cam.track(pos)
-  const rent=$('[data-find="bikes"]')
-  rent.title=state.bike?'Return bike':'Rent bike'
-  rent.setAttribute('aria-label',rent.title)
  }
  // Put the small pointer beside the passenger if a venue is directly above.
  function placePin(){
@@ -198,9 +188,9 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
   const head=rider.getBoundingClientRect(),size=head.width
   const x=head.left+size/2,y=head.bottom-size*.85
   const panel=ocean.getBoundingClientRect()
-  const keep=[...chart.querySelectorAll('.caption')].map(e=>e.getBoundingClientRect())
+  const keep=[...chart.querySelectorAll('.caption,.find,.rental-sign')].map(e=>e.getBoundingClientRect())
   const scale=chart.getBoundingClientRect().width/width
-  const spots=[[0,-.27],[.44,-.06],[-.44,-.06],[.44,.36],[-.44,.36],[0,.98]]
+  const spots=[[0,-.27],[.44,-.06],[-.44,-.06],[.44,.36],[-.44,.36],[0,-.55],[-.65,.27],[.65,.27],[0,.98]]
   let best=Infinity,chosen
   for(const [a,b] of spots){
    const cx=x+a*size,cy=y+b*size
@@ -219,13 +209,13 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
  function hide(){$(".hinted")?.classList.remove("hinted");clearTimeout(noticeTimer);anchorIcon=null;bubble.hidden=true}
  function discover(q){
   face=q.pos[0]<pos[0]?-1:1
-  if(q.id==='brief')$('.mobileBrief').classList.toggle('revised')
   const count=state.finds[q.id]||0
   state.finds[q.id]=count+1
   let text=q.name
   if(q.action){
    state.bike=!state.bike
-   text=state.bike?'Bike rented. Tap the bike shop again to return it.':'Bike returned.'
+   rentalSign()
+   text=state.bike?'You’re on a bike. Tap the shop again to return it.':'Bike returned.'
   }
   paint();persist()
   const icon=$('[data-find="'+q.id+'"]')
@@ -237,7 +227,7 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
     const piece=document.createElement(shake?'canvas':'i')
     if(shake){piece.width=80;piece.height=120;drawObject(piece.getContext('2d'),'can',0,0,80,120)}
     piece.className='pop'+(shake?' can':'')
-    piece.textContent=shake?'':q.action?'♪':q.motif==='cup'?'♨':q.motif==='dots'?'43':q.motif==='pumpkin'?'…':'♥'
+    piece.textContent=shake?'':q.action?'♪':q.motif==='cup'?'♨':q.motif==='dots'?'3':q.motif==='pumpkin'?'…':'♥'
     icon.append(piece)
     const frames=shake?['translateY(0)','translateY(9px)','translate(-10px,4px) rotate(-35deg)','translate(-16px,11px) rotate(-70deg)']:
      ['translateY(0) scale(.45)','translate(-3px,-12px)','translate(3px,-17px)','translateY(-21px)']

@@ -1,7 +1,24 @@
-import {curiosities} from './content.js?v=10'
-import {stampSVG} from './imprint.js?v=10'
+import {curiosities} from './content.js?v=12'
+import {stampSVG} from './imprint.js?v=12'
 
-export const stations=curiosities.filter(q=>q.motif)
+// The same stops drive the chart, keyboard travel, hints and stamp count.
+// Island index, artwork [x, ground, width], then a safe place to stand.
+const layout={
+ bikes:          [2,[709,603,113],[811,669]],
+ 'yellow-pumpkin':[1,[-179,97,76],[-112,119]],
+ 'heart-hut':    [0,[177,39,73],[134,98]],
+ 'ogi-cat':      [2,[985,683,54],[927,692]],
+ vending:        [3,[181,56,56],[134,117]],
+ lighthouse:     [4,[181,67,78],[135,104]],
+ torii:          [3,[-170,90,90],[-93,115]],
+ tea:            [4,[-179,79,80],[-119,105]]
+}
+export const islandStops=Object.entries(layout).map(([id,[island,pos,stand]])=>{
+ const q=curiosities.find(item=>item.id===id)
+ if(!q)throw new Error('Missing island stop '+id)
+ return {...q,island,pos,stand}
+})
+export const stations=islandStops.filter(q=>q.motif)
 const today=()=>{
  const d=new Date()
  return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')

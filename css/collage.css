@@ -285,6 +285,8 @@ main.landing{padding:0;display:flex;flex-direction:column;background:var(--blue)
 .find{width:var(--size);transform:translate(-50%,-96%);line-height:0;z-index:3;isolation:isolate}
 .find::before{content:'';position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:max(var(--hit),100%);height:max(var(--hit),100%)}
 .find canvas{display:block;width:100%;filter:drop-shadow(.8px 1.5px .4px #21110155);transition:translate .18s steps(3)}
+.rental-sign{position:absolute;top:104%;left:50%;translate:-50% 0;rotate:-3deg;scale:min(var(--reading),1.25);transform-origin:top center;white-space:nowrap;background:var(--red) var(--vermilion);color:var(--ink);font:500 22px/1.1 Anton,Impact,sans-serif;letter-spacing:.01em;padding:5px 10px 6px;clip-path:polygon(1% 3%,100% 0,98% 95%,0 100%)}
+.find:is(:focus-visible,:hover) .rental-sign{color:var(--paper);background:var(--blue) var(--sea-ink)}
 .find:hover canvas,.find:focus-visible canvas{translate:0 -4px}
 .rider{width:98px;transform:translate(-50%,-95.13%);pointer-events:none;z-index:5;filter:drop-shadow(0 1px 0 #fff5dd) drop-shadow(1px 1px 1px #17131060)}
 .destination-mark{width:23px;aspect-ratio:1;border:3px solid var(--red);outline:1px solid var(--paper);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:4;animation:mark .75s steps(5) infinite alternate}
@@ -553,6 +555,7 @@ main.museum .fan .ticket{margin:0;width:100%;transform:rotate(var(--tilt));filte
 .lenses .zoom-label{order:1;text-align:center;max-width:44px;font-size:12px}
 #app:has(.map) header .lenses button:hover:enabled{color:var(--blue)}
 #app .chart .caption{font-size:32px;line-height:1.08;gap:9px;scale:var(--reading);text-align:left;letter-spacing:0;color:var(--ink);background:var(--paper);clip-path:polygon(2% 2%,98% 0,100% 96%,0 100%);pointer-events:auto}
+#app .chart .caption[data-place=bench]{font-size:27px;scale:min(1.13,var(--reading))}
 .chart .caption:before{align-self:flex-start;margin-top:17px}
 .chart .caption small{font:650 21px/1.35 Work,sans-serif;letter-spacing:-.05em;text-transform:none;display:block;color:#062bab}
 #app .door:hover+.caption,#app .chart .caption:hover,#app .door:focus-visible+.caption{color:var(--blue);text-decoration:underline}
@@ -718,15 +721,15 @@ main.museum .fan .ticket{margin:0;width:100%;transform:rotate(var(--tilt));filte
 .boarding{height:max(510px,100svh - 58px);container-type:size}
 .boarding .bill p{left:5%;top:1.6%;font-size:clamp(14px,min(4.05vw,2.25cqh),20px);line-height:1.25;max-width:90%;width:43ch;letter-spacing:-.038em}
 .boarding .bill h1{top:13.8%;left:4.7%;font-size:min(16.6vw,8.52cqh);line-height:.98;letter-spacing:-.028em}
-.boarding .pick{top:41%;display:flex;align-items:center;left:0;right:0;justify-content:center;height:6.5%;font:670 clamp(18px,5.25vw,25px)/1.07 Work,sans-serif;letter-spacing:-.055em;margin:0}
-.boarding .guests{left:8.7%;right:1.9%;top:47.3%;bottom:max(9px,env(safe-area-inset-bottom))}
-.guest span{height:119px;padding:0 3px;gap:9px}
+.boarding .pick{display:none;margin:0;font:670 22px/1.07 Work,sans-serif;letter-spacing:-.055em}
+.boarding .guests{left:8.85%;right:8.85%;top:41%;bottom:max(9px,env(safe-area-inset-bottom))}
+.guest span{height:119px;padding:0 4px;gap:9px}
 .guest strong{font:500 clamp(21px,6.35vw,32px)/1.12 Anton,Impact,sans-serif;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1.4px;letter-spacing:.005em}
 .guest em{font-size:clamp(12.5px,3.55vw,18px);font-weight:500;max-width:17ch;letter-spacing:-.036em;line-height:1.17}
 .guest:focus-visible{outline:2px solid var(--paper);outline-offset:-1px}
 @media(max-width:370px){
  .boarding .bill p{font-size:13px}
- .guest span{height:124px}
+ .guest span{height:124px;padding-inline:2px}
  .guest em{font-size:12px}
 }
 @media(min-width:820px){
@@ -735,12 +738,14 @@ main.museum .fan .ticket{margin:0;width:100%;transform:rotate(var(--tilt));filte
  .boarding{height:max(592px,100svh - 76px)}
 }
 @media(min-width:820px) and (min-aspect-ratio:1/1){
- .boarding .bill p{top:4%;left:4%;width:29%;font-size:clamp(15px,min(1.5vw,2.55cqh),26px);color:var(--ink);line-height:1.27}
+ .boarding{--caption-height:101px}
+ .boarding .bill p{top:3%;left:4%;width:59%;text-wrap:balance;font-size:clamp(15px,min(1.48vw,2.7cqh),26px);color:var(--ink);line-height:1.27}
  .boarding .bill p span{display:inline}
- .boarding .bill h1{left:3.85%;top:19%;font-size:min(10.3vw,12.6cqh)}
- .boarding .pick{inset:auto auto 64px 4%;font-size:clamp(22px,2.36vw,41px);max-width:38%;display:block;height:auto;text-wrap:balance}
- .boarding .guests{inset:7% 6.8% 12px 45.9%}
- .guest span{height:101px;gap:11px}
+ .boarding .bill h1{left:3.85%;top:12%;font-size:min(9.1vw,13.8cqh)}
+ .boarding .bill h1 br{display:none}
+ .boarding .pick{inset:auto auto 12px 4%;font-size:min(2.4vw,4cqh);max-width:22%;display:block;height:var(--caption-height);text-wrap:balance}
+ .boarding .guests{inset:28% auto 12px calc(58% - min(26.5%,43.5cqh,435px));width:min(53%,87cqh,870px)}
+ .guest span{height:var(--caption-height);gap:11px}
  .guest strong{font-size:clamp(24px,2.24vw,37px)}
  .guest em{font-size:clamp(14px,1.22vw,21px);line-height:1.22;max-width:23ch}
 }
@@ -797,7 +802,7 @@ main.museum .fan .ticket{margin:0;width:100%;transform:rotate(var(--tilt));filte
 
 .ocean{overflow:clip}
 @media(min-width:820px) and (max-width:990px) and (min-aspect-ratio:1/1){
- .guest span{height:121px}
+ .boarding{--caption-height:121px}
  .guest em{font-size:13px}
 }
 @media(max-height:710px) and (max-width:819px){
@@ -809,10 +814,9 @@ main.museum .fan .ticket{margin:0;width:100%;transform:rotate(var(--tilt));filte
 }
 @media(min-width:820px) and (min-aspect-ratio:1/1) and (max-height:765px){
  .boarding .bill p{font-size:clamp(14px,1.4vw,18px)}
- .boarding .bill h1{top:20%;font-size:min(10.3vw,11.3cqh)}
 }
 @media(min-width:1450px) and (min-aspect-ratio:1/1){
- .guest span{height:132px}
+ .boarding{--caption-height:132px}
 }
 /* Island edition. Weather stays behind the controls and the paper notes. */
 .air{background:transparent;pointer-events:none;position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -823,8 +827,6 @@ main.landing{position:relative}
 #app .ocean .bubble small{display:block;color:#17141b;text-transform:none;font:530 15px/1.26 Work,sans-serif;letter-spacing:-.02em;margin-top:8px}
 #app .bubble:not([hidden]){right:auto}
 .ocean .find.collected:after{content:'';position:absolute;width:15%;aspect-ratio:1;border:2px solid var(--paper);border-radius:50%;background:var(--blue);bottom:3%;right:1%}
-.ocean .mobileBrief canvas{transform-origin:50% 91%;transition:rotate .45s steps(6)}
-.ocean .mobileBrief.revised canvas{rotate:12deg}
 #app .weather{display:block;font:520 14px/1.45 Work,sans-serif;letter-spacing:-.015em;margin:28px auto 0;text-align:center;max-width:560px}
 .weather a{display:inline-block;margin-left:4px;color:var(--blue)}
 .bench-art{position:relative;width:100%;vertical-align:bottom}
@@ -858,7 +860,6 @@ main.landing{position:relative}
 .postcard .copy-note{margin-left:18px}
 #app .postcard p{font-size:15px;margin-bottom:4px}
 @media(prefers-reduced-motion:reduce){
- .ocean .mobileBrief canvas{transition:none}
 }
 #app .ocean{background:var(--blue) var(--ocean)}
 
@@ -1155,3 +1156,7 @@ body:has(.viewer[open]){overflow:hidden}
 @keyframes impressed{from{scale:1.18}60%{scale:.95}to{scale:1}}
 @media(max-width:360px){#app .stamp-desk button,#app .ocean .bubble .stamp-desk button{font-size:15px}.stamp-hand{width:109px}}
 @media(prefers-reduced-motion:reduce){#app .stamp-desk.just-printed .stamp-ink,#app .chart .find.hinted:before{animation:none}}
+
+@media(max-width:465px){
+ #app #bar #shortcuts [data-go=bench]{flex-wrap:wrap;row-gap:2px;padding-block:8px}
+}

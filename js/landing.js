@@ -1,4 +1,4 @@
-import {loadPlate} from './print.js?v=10'
+import {loadPlate} from './print.js?v=12'
 import {cast,wardrobe} from './feet.js?v=10'
 import {stock,redInk,blueInk,mountains} from './paper.js'
 
@@ -215,25 +215,29 @@ export function runLanding(canvas,n,onEnd,display){
  }
 }
 
-// The boarding shot is a close-up of the same photograph used in the film.
-// Extend only the empty stretch of railing so all three visitors fit on deck.
-function deckPrint(w,base,water,wide,scale,vessel){
+// Crop the working ferry at its waterline. The cabin, sloping deck and
+// curved bow are three contiguous areas of the same photographic print.
+function deckPrint(w,unit,scale,vessel,wide){
  const sheet=document.createElement('canvas'),g=sheet.getContext('2d')
- const bow=w*(wide?.986:1.04),cabin=w*(wide?.466:.191)
- const fullHeight=wide?Math.min(base/1590,.41):Math.min((base-water+18)/532,.32)
- const unit=Math.max(.16,Math.min(fullHeight,wide?.41:w/1000))
- const join=1438,tip=2038,srcW=vessel.naturalWidth,srcH=vessel.naturalHeight
- const sx=wide?Math.min(unit,cabin/1480):Math.max(w/1110,unit)
- const height=srcH*unit
- const top=-535*unit
- const end=bow-(srcW-tip)*unit
- sheet.width=Math.ceil(w*scale);sheet.height=Math.ceil(height*scale)
+ const cabin=wide?Math.min(w*.287,unit*302):Math.min(w*.29,unit*140)
+ const tip=w*(wide?.967:.998)
+ const top=-325*unit,depth=435*unit
+ sheet.width=Math.ceil((w+16)*scale)
+ sheet.height=Math.ceil(depth*scale)
  g.scale(scale,scale)
- g.drawImage(vessel,0,0,join,srcH,cabin-join*sx,0,join*sx+1,height)
- // Stretch the straight railing once. The rising bow must stay at the tip.
- g.drawImage(vessel,join,0,tip-join,srcH,cabin,0,end-cabin+1,height)
- g.drawImage(vessel,tip,0,srcW-tip,srcH,end,0,bow-end,height)
- return {sheet,top,bottom:height+top}
+ g.translate(8,0)
+ const left=1438-(cabin+8)/unit
+ g.drawImage(vessel,left,215,1438-left,435,-8,0,cabin+9,depth)
+ g.drawImage(vessel,1438,215,728,435,cabin,0,tip-cabin,depth)
+ // Register shoe soles against the deck line, measured in the source print.
+ const profile=[[1390,549],[1520,548],[1700,545],[1870,540],[2000,533],[2158,513]]
+ function ground(x){
+  const at=Math.min(2158,Math.max(1390,1438+728*(x-cabin)/(tip-cabin)))
+  const i=profile.findIndex(([u],i)=>i>0&&u>=at)
+  const [a,y]=profile[i-1],[b,z]=profile[i]
+  return (y+(at-a)*(z-y)/(b-a)-540)*unit
+ }
+ return {sheet,top,ground}
 }
 
 export function runDeck(canvas,reduce){
@@ -277,23 +281,23 @@ export function runDeck(canvas,reduce){
   canvas.width=scene.width=Math.round(w*scale)
   canvas.height=scene.height=Math.round(h*scale)
   s.scale(scale,scale)
-  water=Math.round(h*(wide?.65:.409))
+  water=Math.round(h*(wide?.375:.409))
   s.fillStyle='#f8eddd';s.fillRect(0,0,w,h)
   const r=wide?Math.min(w*.224,h*.39):Math.min(w*.373,h*.205)
   s.save();s.beginPath();s.arc(w*(wide?.809:.887),h*(wide?.273:.258),r,0,7);s.clip()
   s.fillStyle=s.createPattern(stock(redInk),'repeat');s.fillRect(0,0,w,h)
   s.restore()
-  mountains(s,w+1,water,wide?w*.546:w*.65)
+  mountains(s,w+1,water,wide?Math.min(w*.411,h*.72):w*.65)
   s.fillStyle=s.createPattern(stock(blueInk),'repeat');s.fillRect(0,water,w,h)
-  const origin=wide?w*.459:w*.087,gap=((wide?.932:.981)*w-origin)/3
-  centres=targets.map((_,i)=>origin+(i+.5)*gap)
-  // Reserve room for the captions, the depth of the hull and the waterline.
-  const captions=targets[0].querySelector('span').offsetHeight
-  const bottom=parseFloat(getComputedStyle(targets[0].parentNode).bottom)||0
-  const clearance=captions+bottom+Math.min(74,w*.19)
-  base=h-(wide?Math.max(198,Math.min(w*.152,239)):Math.max(h<560?161:h<660?172:202,clearance))
-  stature=Math.min(gap*2.02,base-h*(wide?.095:.465),538)
-  ship=deckPrint(w,base,water,wide,scale,vessel)
+  // The cutouts share their centres with their clickable captions.
+  const row=targets[0].parentElement
+  centres=targets.map(b=>row.offsetLeft+b.offsetLeft+b.offsetWidth/2)
+  // Keep the stripe clear of the captions when the ship rolls.
+  const room=row.offsetTop+targets[0].querySelector('span').offsetTop-22
+  const unit=Math.min(w/(wide?870:454),(room-h*(wide?.291:.408))/(wide?414:401))
+  base=room-110*unit
+  stature=unit*220
+  ship=deckPrint(w,unit,scale,vessel,wide)
   paint()
  }
  function paint(){
@@ -310,11 +314,11 @@ export function runDeck(canvas,reduce){
   const pitch=f*.135,bob=reduce.matches?0:Math.round(Math.sin(pitch)*stature*.009),roll=reduce.matches?0:.47*Math.sin(pitch*.56)
   c.translate(w*.65,base+bob);c.rotate(rad(roll));c.translate(-w*.65,0)
   const k=stature/720
-  c.drawImage(ship.sheet,0,ship.top,ship.sheet.width/scale,ship.sheet.height/scale)
+  c.drawImage(ship.sheet,-8,ship.top,ship.sheet.width/scale,ship.sheet.height/scale)
   c.fillStyle=paper
-  for(let j=0;j<20;j++){
-   const x=(j+1)*w/21-(f*(j%3+1)*1.6)%27
-   const y=ship.bottom-8+(j*47)%6
+  for(let j=0;j<w/28;j++){
+   const x=j*29-(f*(j%3+1)*1.6)%27
+   const y=ship.top+ship.sheet.height/scale+(j*47)%6
    c.fill(new Path2D('M'+x+' '+y+'l'+(14+j%4*11)+' -1 -9 3 -32 0Z'))
   }
   // Separate held beats keep balance shifts independent from the ship's roll.
@@ -331,15 +335,19 @@ export function runDeck(canvas,reduce){
    {lean:-.06+.052*sway+.083*hover(1),shift:-10+17*sway,dip:5*sway},
    {lean:.017-.052*look-.039*hover(2),shift:10-7*look,dip:-3*look}
   ]
-  // Two points of contact per passenger, plus the long afternoon shadow.
+  // The deck rises towards the bow. Anchor each shadow at the same
+  // height as its shoes, before applying the common pitch and roll.
+  const onDeck=i=>{
+   c.save();c.translate(centres[i],ship.ground(centres[i]));c.scale(k,k)
+  }
   for(let i=0;i<3;i++){
-   c.save();c.translate(centres[i],0);c.scale(k,k)
+   onDeck(i)
    castShadow(i,poses[i])
    c.restore()
   }
   for(let i=0;i<3;i++){
    const pose=poses[i]
-   c.save();c.translate(centres[i],0);c.scale(k,k)
+   onDeck(i)
    printVisitor(c,i,pose.lean,0,pose)
    c.restore()
   }

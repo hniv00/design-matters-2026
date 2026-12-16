@@ -1,16 +1,16 @@
-import {quickMenu,passPrint,portrait,issuePass,directory} from './welcome.js?v=10'
-import {businessCard,bindCard} from './card.js?v=10'
+import {quickMenu,passPrint,portrait,issuePass,directory} from './welcome.js?v=12'
+import {businessCard,bindCard} from './card.js?v=12'
 import {exhibition,titles,bindGallery} from './exhibition.js?v=10'
 import {paper} from './paper.js'
 import {tide,weatherLayer,bulletin} from './tide.js?v=10'
 import {bindGuide} from './guides.js?v=10'
-import {bindPostcard,postcard} from './postcard.js?v=10'
-import {passport,bindPass} from './stations.js?v=10'
-import {createWorld} from './explore.js?v=10'
-import {buildingsIn} from './islands.js?v=10'
+import {bindPostcard,postcard} from './postcard.js?v=12'
+import {passport,bindPass} from './stations.js?v=12'
+import {createWorld} from './explore.js?v=12'
+import {buildingsIn} from './islands.js?v=12'
 import {shoeCheck,shoeroom,names} from './feet.js?v=10'
-import {runLanding,runDeck} from './landing.js?v=10'
-import {site,studio,caseStudies as cases,places} from './content.js?v=10'
+import {runLanding,runDeck} from './landing.js?v=12'
+import {site,studio,caseStudies as cases,places} from './content.js?v=12'
 
 const wide=matchMedia('(min-width: 820px) and (min-aspect-ratio: 6/5)')
 let world=createWorld(wide.matches)
@@ -30,7 +30,7 @@ const closeMenu=quickMenu(open=>{
  }
 })
 let arriving=false,clearPass
-const venues={museum:['Museum','Case studies'],studio:['Studio','CV'],talks:['Stage','Talks & workshops'],bench:['The bench','Approach'],post:['Post office','Contact'],info:['Festival info','Island guide']}
+const venues={museum:['Museum','Case studies'],studio:['Studio','CV'],talks:['Stage','Talks & workshops'],bench:['Philosophical Bench','Design approach'],post:['Post office','Contact'],info:['Festival info','Island guide']}
 const guests=[
  'I’m hiring. Two minutes, twelve tabs.',
  'I design products too. How does she work?',
@@ -50,7 +50,7 @@ const index=i=>'0'+(i+1)
 const island=k=>k==='bench'?'<svg class="bench-art" viewBox="0 0 480 190" aria-hidden="true"><path fill="#082fc2" d="M0 112H480V190H0Z"/><path fill="#ffefdb" d="M0 139L273 126 415 185 0 190ZM348 122h58l-9 2h-50Z"/><g transform="translate(104 87) skewY(-5)" fill="#15151c"><path d="M4 3H152L150 15H6ZM5 19H151L150 31H6ZM0 37H156V48H0ZM8 44H19L15 79H4ZM140 44H150L154 79H144Z"/><path stroke="#15151c" stroke-width="6" d="M11 3L13 43M143 3L141 43"/></g></svg>':'<canvas data-building="'+k+'" class="photo"></canvas>'
 function ferry(){
  return '<section class="boarding"><canvas class="viewfinder" aria-hidden="true"></canvas>'+
- '<div class="bill"><p>Welcome to <b>Design Islands</b>. This is <b>Veronika Hniličková’s</b> portfolio. She’s a Senior Product Designer at Ciklum.</p><h1>Who’s<br>arriving<br>today?</h1></div>'+
+ '<div class="bill"><p>Welcome to <b>Design Islands</b>. This is <b>Veronika Hniličková’s</b> portfolio. She’s a Senior Product Designer at Ciklum.</p><h1>Who’s <br>arriving <br>today?</h1></div>'+
  '<h2 class="pick" id="pick">Choose your character</h2>'+
  '<div class="guests" role="group" aria-labelledby="pick">'+names.map((n,i)=>'<button data-go="pick'+i+'" class="guest"><span><strong>'+n+'</strong><em>'+guests[i]+'</em></span></button>').join('')+'</div></section>'
 }
@@ -91,7 +91,7 @@ studio.line.roles.map(r=>'<details><summary>'+r.role+'<small>'+r.where+' · '+r.
 '<h2>Education</h2>'+studio.wall.items.map(i=>'<h3>'+i.text+'</h3>'+label(i.when)+'<p>'+i.where+'</p>').join('')+button('talks','Talks & workshops ↗','link')+button('post','Get in touch →')
 }
 function bench(){
-return heading('bench','Her approach')+'<p class="lead">There’s no usability test at the end of this.</p><button id="tea" class="back">Pour some tea ↗</button><div id="pause" role="status"></div>'+
+return heading('bench','Design approach')+'<p class="lead">There’s no usability test at the end of this.</p><button id="tea" class="back">Pour some tea ↗</button><div id="pause" role="status"></div>'+
 [['What would change the team’s mind?','On AdIntelligence, Veronika and the team took the assumptions behind the product back to the people using it. She wanted to know where a quick answer mattered more than another filter.'],['Who has to make this work?','In Nordic banking, she followed mortgage applications beyond the calculator. One question shaped the status flow. What happens after a customer hits submit?'],['Can everyone see the same thing?','In justice services, a shared map helped teams see where a case changed hands. That gave the team something concrete to disagree about.'],['Who’s missing from the room?','Mingly started with a question about who gets left out of online dating. Accessibility shaped the research and the components.']].map(([h,p],i)=>'<h2>'+h+'</h2><p>'+p+'</p>'+button('case'+i,titles[i]+' ↗','back')).join('')+button('talks','Talks & workshops →')
 }
 function post(){

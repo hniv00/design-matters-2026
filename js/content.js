@@ -361,7 +361,7 @@ export const curiosities = [
     id: 'yellow-pumpkin', kind: 'pumpkin', x: 575, y: 1040, name: 'Dotted pumpkin',
     lines: ['A dotted pumpkin. No visible signs of a deadline.', 'You try to count the dots. You lose count at 43.'],
     motif: 'dots',
-    fact: 'Veronika studied three subjects at university. She went from applied informatics to web technology to digital design.',
+    fact: 'Three dots on Veronika’s timeline. She studied applied informatics, then web technologies, then digital design.',
   },
   {
     id: 'brief', kind: 'mobileBrief', x: 290, y: 965, name: 'Moving brief',
@@ -370,10 +370,10 @@ export const curiosities = [
     fact: 'Veronika has seen a design brief from both sides. Before she designed products, she built interfaces in React.',
   },
   {
-    id: 'heart-hut', kind: 'heartHut', x: 1240, y: 570, name: 'Heartbeat hut', burst: 'hearts',
+    id: 'heart-hut', kind: 'heartHut', x: 1240, y: 570, name: 'Heartbeat Hut', burst: 'hearts',
     lines: ['A heartbeat. Someone just sent the prototype to a real user.', 'They found the button.'],
     motif: 'heart',
-    fact: 'For her master’s thesis, Veronika designed Mingly, a dating app. She tested it with people with disabilities.',
+    fact: 'Even senior designers need a second opinion. Veronika mentors senior colleagues at Ciklum.',
   },
   {
     id: 'oni', kind: 'oni', x: 900, y: 1098, name: 'Friendly ogre',
@@ -382,10 +382,10 @@ export const curiosities = [
     fact: 'Veronika teaches design students at VŠE how to work with developers. She’s worked on both sides.',
   },
   {
-    id: 'ogi-cat', kind: 'cat', x: 1300, y: 1080, color: '#F04A23', name: 'Island cat', burst: 'hearts',
+    id: 'ogi-cat', kind: 'cat', x: 1300, y: 1080, color: '#F04A23', name: 'Island Cat', burst: 'hearts',
     lines: ['The cat has approved one pat.', 'Your request for a second pat is under review.'],
     motif: 'cat',
-    fact: 'Veronika hosts design evenings in Prague. They give designers a place to meet after work.',
+    fact: 'The cat is here for the company. In Prague, Veronika hosts evenings where designers meet after work.',
   },
   {
     id: 'port-cat', kind: 'cat', x: 770, y: 1430, color: '#8A8479', name: 'Port cat', burst: 'hearts',
@@ -397,16 +397,16 @@ export const curiosities = [
     id: 'vending', kind: 'vending', x: 880, y: 1395, name: 'Vending machine',
     lines: ['Vending machine'],
     motif: 'can',
-    fact: 'Wrong change? Easy to spot. An error in a large data set? Veronika designed a tool that uses AI to help people find it.',
+    fact: 'Someone has to make the buttons work. Before she became a designer, Veronika built web apps in React.',
   },
   {
     id: 'lighthouse', kind: 'lighthouse', x: 1130, y: 1352, name: 'Red lighthouse',
     lines: ['The little red lighthouse. Its glass glows like a lantern at dusk.'],
     motif: 'lighthouse',
-    fact: 'Veronika leads a team of eight people in Czechia and Slovakia. They work in design, research, business analysis and product management.',
+    fact: 'Veronika leads a team of eight across Czechia and Slovakia. It includes designers, researchers, business analysts and product managers.',
   },
   {
-    id: 'torii', kind: 'torii', x: 1530, y: 990, name: 'Seaside gate',
+    id: 'torii', kind: 'torii', x: 1530, y: 990, name: 'Seaside Gate',
     lines: ['A gate with no sign-up form. Walk right through.'],
     motif: 'gate',
     fact: 'Veronika spent a semester in Portugal studying communication design at the University of Algarve.',
