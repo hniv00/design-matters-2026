@@ -1,4 +1,24 @@
-# Veronika Hniličková: an island portfolio
+# Design Islands Festival
+
+The collage edition runs from `index.html`. Serve this directory over HTTP, for example with `python3 -m http.server 8000`, then open http://localhost:8000/. The older Ink & Riso implementation is described below for reference. It uses a different entry point and content flow.
+
+## Collage edition
+
+- Go directly to `#map`, `#museum`, `#studio`, `#post`, `#pass` or `#case0` through `#case3`. All work stays accessible without collecting stamps.
+- Choosing a character takes you to the pier and onto the map. A stamped pass slides into Menu. It never blocks the map. With reduced motion the visitor gets a still pass. Menu lists each portfolio section with its location. The map controls float above the bottom edge.
+- The pass links to the four case studies in the museum, the island map and the festival guide. Each unused stamp shows where to find its story. Replaying the ferry returns the character to the pier without clearing the collection.
+- Art direction. Use warm monochrome photographic cutouts for people, buildings and vehicles. Use printed paper for scenery and large areas of colour. Use simple shapes for route lines, controls, seals and weather symbols. Motion follows the paper cutouts in short steps. Keep texture inside each piece. The boarding screen, arrival film and map share a single ferry print.
+- The studio and post office share the same contact card. Visitors can save a vCard at either stop. Museum tickets lead to exhibitions with a project question, image viewer and shortcuts to work and outcomes. When replacing a print, update its intrinsic dimensions in `js/exhibition.js` to keep these shortcuts stable.
+- The opening scene loads the ferry and two WebP character plates. Other scenes request buildings, objects and project images when needed. The older PNG sheets are source references only. The horizon, paper and ink are drawn in `js/landing.js` and `js/paper.js`.
+- On the map, tap a curiosity and tap **Stamp your pass** once to print its mark. Prints keep their local date in the visitor’s browser. Visitors can also stamp a previously discovered item from their pass.
+- Weather uses the existing Open-Meteo request for the island coordinates. The clock follows the visitor. Test the map at `/?sky=rain-night#map` or `/?sky=snow-dusk#map`. A failed request leaves the artwork clear and marks the weather as unavailable.
+- Set `site.formKey` in `js/content.js` to the public Web3Forms access key for the intended mailbox. Never put private credentials in client code. Without the public key the post office offers a mail draft and copying. With a key, verify receipt with the owner before launch. The app preserves a failed draft in memory.
+- For each item in `caseStudies` in `js/content.js`, set `audio` to the recording path and `audioScript` to the matching transcript. The default scripts live in `js/guides.js`. If there is no recording the visitor can use browser speech synthesis when supported. A transcript is always available.
+
+---
+
+## Previous Ink & Riso prototype
+
 
 A portfolio you can visit like a small art festival on a few hand-drawn islands.
 

@@ -4,16 +4,35 @@
 <meta name="theme-color" content="#fcf7ed">
 <title>Design Islands Festival · Veronika Hniličková</title>
 <meta name="description" content="Take the ferry through Veronika Hniličková’s product design portfolio. Four projects, an open studio and a post office.">
-<style id="paper-stock"></style>
-<link rel="stylesheet" href="css/collage.css">
+
+<link rel="stylesheet" href="css/collage.css?v=10">
 </head><body>
 
-<img hidden id="artwork" alt="" src="assets/collage/print.png">
-<img hidden id="objects" alt="" src="assets/collage/objects.png">
-<img hidden id="footwear" alt="" src="assets/collage/footwear.png">
-<img hidden id="cast" alt="" src="assets/collage/cast.png">
-<img hidden id="places" alt="" src="assets/collage/places.png">
+<img hidden id="ferry-print" alt="" src="assets/collage/ferry.webp">
+<img hidden id="objects" alt="" data-src="assets/collage/objects.webp">
+<img hidden id="footwear" alt="" src="assets/collage/footwear.webp">
+<img hidden id="cast" alt="" src="assets/collage/cast.webp">
+<img hidden id="places" alt="" data-src="assets/collage/places.webp">
 <div id="app">
-<header><div class="mast"><button data-go="ferry" class="brand" aria-label="Design Islands Festival"><svg aria-hidden="true" viewBox="0 0 42 36"><circle cx="21" cy="14" r="13" fill="#ff411d"/><path stroke="currentColor" stroke-width="3.6" d="M2 25h38M8 32h26"/></svg><span>Design Islands Festival</span></button><button data-go="pass" id="pass" aria-label="Your festival pass">Pass</button><button data-go="map" class="compass">Map</button></div><nav aria-label="Portfolio"><button data-go="museum" title="Museum">Case studies</button><button data-go="studio" title="Studio">CV</button><button data-go="talks" title="Stage">Talks</button><button data-go="bench" title="The bench">Approach</button><button data-go="post" title="Post office">Contact</button></nav></header>
+<header id="bar">
+ <button class="home" data-go="ferry" aria-label="Design Islands Festival">
+  <svg aria-hidden="true" viewBox="0 0 42 36"><circle cx="21" cy="14" r="13" fill="#ff411d"/><path stroke="currentColor" stroke-width="3.6" d="M2 25h38M8 32h26"/></svg>
+  Design Islands Festival
+ </button>
+ <button id="quick" aria-expanded="false" aria-controls="shortcuts">
+  <svg aria-hidden="true" viewBox="0 0 32 25"><g transform="rotate(-8 16 12)"><path fill="#ff4826" d="M1 3h30v7a3 3 0 0 0 0 6v6H1v-6a3 3 0 0 0 0-6Z"/><path stroke="#181714" stroke-dasharray="2 2" stroke-width="1.5" d="M22 4v18"/><path stroke="#181714" stroke-width="2" d="M7 10h10M7 15h7"/></g></svg>
+  Menu
+ </button>
+ <nav id="shortcuts" aria-label="Festival" hidden>
+  <button data-go="museum">Case studies<span>Museum</span></button>
+  <button data-go="studio">CV<span>Studio</span></button>
+  <button data-go="talks">Talks<span>Stage</span></button>
+  <button data-go="bench">Approach<span>The bench</span></button>
+  <button data-go="post">Contact<span>Post office</span></button>
+  <button data-go="info">Festival info<span>Island guide</span></button>
+  <button data-go="map">Map</button>
+  <button data-go="pass">Festival pass</button>
+ </nav>
+</header>
 <main tabindex="-1"></main>
-</div><script type="module" src="js/collage.js"></script></body></html>
+</div><script type="module" src="js/collage.js?v=10"></script></body></html>

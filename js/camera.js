@@ -3,6 +3,7 @@ export function camera(ocean,chart,bounds,wide,state,initial){
  const [x,y,w,h]=bounds
  const plus=ocean.querySelector('.plus'),minus=ocean.querySelector('.minus')
  let cx=initial[0],cy=initial[1]-182,z=1,levels=[],width,height
+ const controls=ocean.querySelector('.lenses')
  const zoomLabel=ocean.querySelector('.zoom-label')
  const key=wide?'wideScale':'phoneScale'
  let level=state[key]??(wide?0:2)
@@ -22,7 +23,9 @@ export function camera(ocean,chart,bounds,wide,state,initial){
   chart.dispatchEvent(new Event('project'))
  }
  function measure(){
-  width=ocean.clientWidth;height=ocean.clientHeight
+  width=ocean.clientWidth
+  // Use the visible water above the controls for both projection and picking.
+  height=Math.max(1,controls.offsetTop-8)
   const fit=Math.min(width/w,height/h)
   const base=wide?fit:Math.max(fit*1.4,.59,Math.min(width/580,height/890,1.22))
   levels=wide?[fit,base*1.32,base*1.72,base*2.12,base*2.65]:[fit,(fit+base)/2,base,base*1.35,base*1.78]

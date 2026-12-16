@@ -14,28 +14,15 @@ function shoe(c,n,left,floor,width){
 }
 const photo=()=>document.getElementById('cast')
 export const names=cast.map(a=>a.name)
-export function lineUp(){
- return '<section class="lineup"><h1>Shoes off.</h1><p>Choose a visitor to enter the museum.</p>'+
- '<div class="parade">'+cast.map((a,i)=>'<button data-walker="'+i+'"><canvas aria-label="'+a.feet+'" width="'+a.w+'" height="724"></canvas><strong>'+a.name+' ↗</strong><canvas class="detail-foot" width="204" height="185" aria-hidden="true"></canvas></button>').join('')+'</div></section>'
-}
-export function readyLineUp(main){
- photo().decode().then(()=>main.querySelectorAll('[data-walker]').forEach((el,i)=>{
-  const a=cast[i]
-  el.querySelector('canvas').getContext('2d').drawImage(photo(),a.x,0,a.w,724,0,0,a.w,724)
-  const detail=el.querySelector('.detail-foot').getContext('2d')
-  detail.drawImage(photo(),[616,1108,1641][i],562,184,162,10,5,184,162)
- }))
-}
-
 export function shoeroom(who,tickets){
  const a=cast[who]
  return '<section class="foyer"><div class="gallery-sky"><h1>Museum</h1><i class="disc"></i></div>'+
  '<canvas class="facade" data-building="museum" aria-hidden="true"></canvas>'+
  '<div class="forecourt"></div>'+
  '<div class="walker"><canvas width="620" height="830" aria-label="'+a.name+' · '+a.feet+'"></canvas></div>'+
- '<button class="shoe-tag" data-go="visitors" aria-label="Meet all three visitors"><span>'+['Mind the parquet.','Paws welcome.','Antlers stay.'][who]+'</span><small>Visitors ↗</small></button>'+
+ '<p class="shoe-tag">Shoes off, please.</p>'+
  '<button class="left-boots" aria-label="Replay shoe check"><canvas width="270" height="186"></canvas><canvas width="270" height="186"></canvas></button></section>'+
- '<section class="ticket-tray" aria-label="Museum tickets"><div class="tray-head"><strong>Case studies</strong><small>Tap a ticket or tear the stub</small></div><div class="fan">'+tickets+'</div></section>'
+ '<section class="ticket-tray" aria-label="Museum tickets"><div class="tray-head"><h2>Exhibitions on view</h2><span>Tap a ticket to enter.</span></div><div class="fan">'+tickets+'</div></section>'
 }
 
 export function shoeCheck(main,who,reduce){

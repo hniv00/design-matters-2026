@@ -1,9 +1,10 @@
-import {geography,buildingsIn} from './islands.js'
-import {curiosities} from './content.js'
-import {drawObject,printIcons,printWorld} from './print.js'
-import {camera} from './camera.js'
+import {station} from './stations.js?v=10'
+import {geography,buildingsIn} from './islands.js?v=10'
+import {curiosities} from './content.js?v=10'
+import {drawObject,printIcons,objects} from './print.js?v=10'
+import {camera} from './camera.js?v=10'
 import {pointInPoly} from './sketch.js'
-import {drawPassenger,crewReady} from './landing.js'
+import {drawPassenger,crewReady} from './landing.js?v=10'
 
 // All hit targets and coasts share the print's original pixel coordinates.
 export function createWorld(wide){
@@ -92,29 +93,22 @@ function waypoints(from,to,preferLand=true){
 }
 // x, ground line, width on the original sheet
 const layout={
- bikes:[700,647,88], 'yellow-pumpkin':[-179,97,76], 'red-pumpkin':[-166,102,69],
+ bikes:[700,647,88], 'yellow-pumpkin':[-179,97,76], 'brief':[-166,102,69],
  'heart-hut':[177,39,73],oni:[1117,337,45], 'ogi-cat':[1056,685,51],
  'port-cat':[850,748,55],vending:[181,56,56],lighthouse:[181,67,78],
  torii:[591,527,75],'old-olive':[-170,61,97],tea:[-179,79,80]
 }
 const stands={
- bikes:[801,674], 'yellow-pumpkin':[-112,119], 'red-pumpkin':[-93,115],
+ bikes:[801,674], 'yellow-pumpkin':[-112,119], 'brief':[-93,115],
  'heart-hut':[134,98],oni:[1048,338], 'ogi-cat':[983,678],
  'port-cat':[910,747],vending:[134,117],lighthouse:[135,104],
  torii:[657,562],'old-olive':[-113,107],tea:[-119,105]
 }
-const which={bikes:2,'yellow-pumpkin':1,'red-pumpkin':3,'heart-hut':0,oni:2,
+const which={bikes:2,'yellow-pumpkin':1,'brief':3,'heart-hut':0,oni:2,
  'ogi-cat':2,'port-cat':2,vending:3,lighthouse:4,torii:2,'old-olive':0,tea:4}
-const points=curiosities.map(q=>({...q,pos:shift(layout[q.id],which[q.id]),stand:shift(stands[q.id],which[q.id]),
- name:q.id==='yellow-pumpkin'?'Dotted pumpkin':q.name}))
+const points=curiosities.map(q=>({...q,pos:shift(layout[q.id],which[q.id]),stand:shift(stands[q.id],which[q.id])}))
 const position=([x,y])=>'left:'+(x-left)+'px;top:'+(y-top)+'px'
 const box=([x,y,w,h])=>position([x,y])+';width:'+w+'px;height:'+h+'px'
-function souvenirBook(state){
- const found=points.filter(q=>state.finds[q.id])
- if(!found.length)return ''
- return '<section class="keepsakes"><h2>Island finds</h2><small>'+found.length+' / '+points.length+' stamps</small><div>'+found.map(q=>'<figure><canvas data-art="'+q.id+'"></canvas><figcaption>'+q.name+'</figcaption></figure>').join('')+'</div></section>'
-}
-
 function worldHTML({state,venues}){
  const doorsHTML=Object.entries(buildings).map(([id,rect])=>{
   const label=labels[id]
@@ -122,13 +116,13 @@ function worldHTML({state,venues}){
  }).join('')
  const objects=points.map(q=>{
   const [x,y,w]=q.pos
-  return '<button data-find="'+q.id+'" class="find '+q.kind+'" style="'+position([x,y])+';--size:'+w+'px" title="'+q.name+'" aria-label="'+q.name+'"><canvas data-art="'+q.id+'"></canvas></button>'
+  return '<button data-find="'+q.id+'" class="find '+q.kind+(state.stamps[q.id]?' collected':'')+'" style="'+position([x,y])+';--size:'+w+'px" title="'+q.name+'" aria-label="'+q.name+'"><canvas data-art="'+q.id+'"></canvas></button>'
  }).join('')
  return '<div class="ocean" aria-label="Island map. Drag to explore. Tap to travel. Use arrow keys to move."><div class="chart" style="width:'+width+'px;height:'+height+'px">'+
  geography(coasts,offsets,bounds,wide)+doorsHTML+objects+
  '<div class="destination-mark" hidden></div><span class="pin" aria-hidden="true">You</span><canvas class="rider" width="300" height="390"></canvas></div>'+
- '<div class="lenses"><span class="instructions"><span>Drag to explore</span><span class="travel-hint">Tap to travel</span></span><span class="zoom-label">Zoom</span><button class="plus" aria-label="Zoom in">+</button><button class="minus" aria-label="Zoom out">−</button>'+
- '<button class="locate" aria-label="Find your character" title="Find your character"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="1.7" fill="none"><circle cx="12" cy="12" r="7"/><path d="M12 1V5 M12 19V23 M1 12H5 M19 12H23"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg> Find me</button></div>'+
+ '<div class="lenses" role="group" aria-label="Map controls"><span class="instructions"><span>Drag to explore</span><span class="travel-hint">Tap to travel</span></span><span class="zoom-label">Zoom</span><button class="plus" aria-label="Zoom in">+</button><button class="minus" aria-label="Zoom out">−</button>'+
+ '<button class="locate" aria-label="Find your character" title="Find your character"><svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="1.7" fill="none"><circle cx="12" cy="12" r="7"/><path d="M12 1V5 M12 19V23 M1 12H5 M19 12H23"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg></button></div>'+
  '<div class="bubble" role="status" hidden></div></div>'
 }
 function drawRider(ctx,who,mode,facing,step,hop){
@@ -153,10 +147,11 @@ function drawRider(ctx,who,mode,facing,step,hop){
  }else drawPassenger(ctx,who,0,-Math.abs(swing)*9,2*swing,.29*swing)
 }
 
-function startWorld({main,state,save,go,sheet,reduce}){
+function startWorld({main,state,save,go,reduce,findOnMap}){
  const $=s=>main.querySelector(s),chart=$('.chart'),ocean=$('.ocean'),rider=$('.rider'),ctx=rider.getContext('2d')
  const pin=$('.pin'),bubble=$('.bubble'),mark=$('.destination-mark')
- printIcons(main);buildingsIn(main)
+ const prints=Promise.all([printIcons(main),buildingsIn(main)])
+ prints.then(()=>{if(!stopped)chart.dispatchEvent(new Event('project'))})
  function relocate(){
   const old=createWorld(!wide)
   const i=old.island(state.location)
@@ -173,7 +168,6 @@ function startWorld({main,state,save,go,sheet,reduce}){
  let pos=legal(state.wasWide===wide?state.location:relocate()),face=1,travel=0,mode='',queue=[],task=null
  const cam=camera(ocean,chart,bounds,wide,state,pos)
  const lenses=$('.lenses')
- document.querySelector('header').append(lenses)
  let drag,frame,last=0,exposure=0,noticeTimer,hopTime=0,stopped=false,loaded=false
  lenses.addEventListener('click',hide)
  ocean.addEventListener('wheel',hide,{passive:true})
@@ -221,14 +215,18 @@ function startWorld({main,state,save,go,sheet,reduce}){
  }
  chart.addEventListener('project',placePin)
  const nearest=()=>points.filter(q=>dist(pos,q.pos)<43||dist(pos,q.stand)<7).sort((a,b)=>dist(pos,a.pos)-dist(pos,b.pos))[0]
- function hide(){clearTimeout(noticeTimer);bubble.hidden=true}
+ let anchorIcon
+ function hide(){$(".hinted")?.classList.remove("hinted");clearTimeout(noticeTimer);anchorIcon=null;bubble.hidden=true}
  function discover(q){
   face=q.pos[0]<pos[0]?-1:1
+  if(q.id==='brief')$('.mobileBrief').classList.toggle('revised')
   const count=state.finds[q.id]||0
   state.finds[q.id]=count+1
-  let text=q.lines?.[count%q.lines.length]
-  if(q.action){state.bike=!state.bike;text=state.bike?'The bike is yours. It floats. Technically, the boat floats.':'Bike returned. Both wheels accounted for.'}
-  if(q.id==='tea')text=count%2?'A second cup. Still warm.':'Veronika would pick tea over coffee. Every single time.'
+  let text=q.name
+  if(q.action){
+   state.bike=!state.bike
+   text=state.bike?'Bike rented. Tap the bike shop again to return it.':'Bike returned.'
+  }
   paint();persist()
   const icon=$('[data-find="'+q.id+'"]')
   if(!reduce.matches){
@@ -249,8 +247,22 @@ function startWorld({main,state,save,go,sheet,reduce}){
   }
   bubble.innerHTML='<p></p><button aria-label="Dismiss">×</button>'
   bubble.querySelector('p').textContent=text
+  if(q.motif){
+   const note=document.createElement('small')
+   note.textContent=q.fact
+   bubble.append(note)
+   station(bubble,q,state,save,()=>icon.classList.add('collected'))
+  }
   bubble.hidden=false
-  const frame=ocean.getBoundingClientRect(),at=icon.getBoundingClientRect()
+  anchorIcon=icon
+  alignBubble()
+  bubble.querySelector('[aria-label=Dismiss]').onclick=hide
+  if(!q.motif)noticeTimer=setTimeout(hide,6500)
+  if(icon.matches(':focus-visible'))(bubble.querySelector('.stamp-desk button')||bubble.querySelector('button')).focus({preventScroll:true})
+ }
+ function alignBubble(){
+  if(!anchorIcon||bubble.hidden)return
+  const frame=ocean.getBoundingClientRect(),at=anchorIcon.getBoundingClientRect()
   const anchor=at.left+at.width/2-frame.left
   const x=clamp(anchor-bubble.offsetWidth/2,12,frame.width-bubble.offsetWidth-12)
   const above=at.top-frame.top-bubble.offsetHeight-25
@@ -258,15 +270,14 @@ function startWorld({main,state,save,go,sheet,reduce}){
   const coversVisitor=body.right-body.width*.34>frame.left+x &&
     body.left+body.width*.34<frame.left+x+bubble.offsetWidth &&
     body.bottom-body.width*.81<at.top-23
-  const roomBelow=at.bottom-frame.top+22+bubble.offsetHeight < frame.height-10
+  const roomBelow=Math.max(at.bottom,body.bottom)-frame.top+22+bubble.offsetHeight < lenses.offsetTop-10
   const below=above<10 || (coversVisitor&&roomBelow)
   bubble.classList.toggle('below',below)
   bubble.style.setProperty('--tip',clamp(anchor-x,21,bubble.offsetWidth-21)+'px')
   bubble.style.left=(x+ocean.scrollLeft)+'px'
-  bubble.style.top=(ocean.scrollTop+(below?Math.min(frame.height-bubble.offsetHeight-12,Math.max(at.bottom,body.bottom)+20-frame.top):above))+'px'
-  bubble.querySelector('button').onclick=hide
-  noticeTimer=setTimeout(hide,6500)
+  bubble.style.top=(ocean.scrollTop+(below?Math.min(Math.max(8,lenses.offsetTop-bubble.offsetHeight-12),Math.max(at.bottom,body.bottom)+20-frame.top):Math.max(9,Math.min(above,lenses.offsetTop-bubble.offsetHeight-12))))+'px'
  }
+ chart.addEventListener('project',alignBubble)
  function done(){
   if(queue.length===0&&task)cam.track(pos)
   const target=task
@@ -365,9 +376,10 @@ function startWorld({main,state,save,go,sheet,reduce}){
  chart.onclick=e=>{if(e.detail===0)target(e.target)}
  lenses.querySelector('.locate').onclick=()=>{hide();cam.centre(pos)}
  const events=new AbortController(),listen=(key,fn)=>window.addEventListener(key,fn,{signal:events.signal})
- listen('resize',hide)
+ listen('resize',alignBubble)
  listen('keydown',e=>{
-  if(e.ctrlKey||e.altKey||e.metaKey)return
+  if(e.key==='Escape'&&!bubble.hidden){hide();return}
+  if(e.ctrlKey||e.altKey||e.metaKey||e.target.closest('.stamp-desk,header')||!document.querySelector('#shortcuts').hidden)return
   const k=e.key.toLowerCase()
   if(k==='+'||k==='-'||k==='='){hide();cam.zoom(k==='-'?-1:1);return}
   if(Object.hasOwn(control,k)){
@@ -380,11 +392,18 @@ function startWorld({main,state,save,go,sheet,reduce}){
  listen('keyup',e=>keys.delete(e.key.toLowerCase()))
  listen('blur',()=>{keys.clear();fingers.clear();drag=null})
  paint()
- crewReady(sheet).then(()=>{
-  if(!stopped){printWorld(sheet,ocean);loaded=true;paint()}
+ Promise.all([crewReady(),objects().decode()]).then(()=>{
+  if(!stopped){loaded=true;paint()}
  })
+ const hint=points.find(q=>q.id===findOnMap)
+ if(hint){
+  const icon=$('[data-find="'+hint.id+'"]')
+  cam.centre(hint.pos)
+  icon.classList.add('hinted')
+  icon.focus({preventScroll:true})
+ }
  return {stop(){stopped=true;cam.stop();lenses.remove();events.abort();clearTimeout(noticeTimer);cancelAnimationFrame(frame);persist()}}
 }
 
-return {doors,worldHTML,startWorld,souvenirBook,waypoints,points,clear,legal,dry,island,onLand}
+return {doors,worldHTML,startWorld,waypoints,points,clear,legal,dry,island,onLand}
 }

@@ -18,7 +18,7 @@ const KIND = (code) =>
 
 const LABEL = { clear: 'Clear sky', cloudy: 'Cloudy', fog: 'Foggy', rain: 'Rain', snow: 'Snow' };
 
-export const sky = { kind: 'clear', phase: 'day', label: '', forced: false };
+export const sky = { available: false, kind: 'clear', phase: 'day', label: '', forced: false };
 
 function phaseOf(h) {
   if (h >= 21 || h < 5) return 'night';
@@ -57,18 +57,34 @@ export async function startSky(onChange) {
     onChange?.();
   });
   if (forced().kind) return;
-  const { lat, lon } = NAOSHIMA;
-  try {
+  async function weather() {
+    const { lat, lon } = NAOSHIMA;
     const ctrl = new AbortController();
-    setTimeout(() => ctrl.abort(), 6000);
-    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=weather_code`, { signal: ctrl.signal });
-    const j = await r.json();
-    sky.kind = KIND(j?.current?.weather_code);
-  } catch {
-    sky.kind = 'clear';
+    const timeout = setTimeout(() => ctrl.abort(), 6000);
+    try {
+      const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=weather_code`, { signal: ctrl.signal });
+      if (!r.ok) throw Error('Weather unavailable');
+      const j = await r.json();
+      if (!Number.isInteger(j.current?.weather_code)) throw Error('Missing observation');
+      sky.available = true;
+      sky.kind = KIND(j.current.weather_code);
+    } catch {
+      sky.available = false;
+      sky.kind = 'clear';
+    } finally {
+      clearTimeout(timeout);
+    }
+    tick();
+    onChange?.();
   }
-  tick();
-  onChange?.();
+  let last=0;
+  function refresh(){
+    if(document.hidden||Date.now()-last<900000)return
+    last=Date.now();weather()
+  }
+  refresh()
+  document.addEventListener('visibilitychange',refresh)
+  setInterval(refresh,900000)
 }
 
 export const isNight = () => sky.phase === 'night' || (sky.phase === 'dusk' && new Date().getHours() >= 19);

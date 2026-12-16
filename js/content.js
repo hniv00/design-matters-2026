@@ -247,6 +247,8 @@ export const studio = {
 export const caseStudies = [
   {
     id: 'adintelligence',
+    audio: '', // Optional URL for Veronika’s recording.
+    audioScript: '', // Optional matching transcript.
     short: 'Ad data', // on the passport stamp
     title: 'Advertisement data analytics platform',
     year: '2025 – 2026',
@@ -259,6 +261,8 @@ export const caseStudies = [
   },
   {
     id: 'nordic',
+    audio: '', // Optional URL for Veronika’s recording.
+    audioScript: '', // Optional matching transcript.
     short: 'Nordic bank', // on the passport stamp
     title: 'Nordic banking system',
     year: '2022 – 2024',
@@ -271,6 +275,8 @@ export const caseStudies = [
   },
   {
     id: 'egov',
+    audio: '', // Optional URL for Veronika’s recording.
+    audioScript: '', // Optional matching transcript.
     short: 'eGov', // on the passport stamp
     title: 'Online eGovernmental portal',
     year: '2024 – 2025',
@@ -283,6 +289,8 @@ export const caseStudies = [
   },
   {
     id: 'mingly',
+    audio: '', // Optional URL for Veronika’s recording.
+    audioScript: '', // Optional matching transcript.
     short: 'Mingly', // on the passport stamp
     title: 'Mingly: inclusive dating app',
     year: '2023',
@@ -350,69 +358,69 @@ export const curiosities = [
     returnText: 'Thanks for bringing it back! Come ride again soon.',
   },
   {
-    id: 'yellow-pumpkin', kind: 'pumpkin', x: 575, y: 1040, name: 'Yellow pumpkin',
+    id: 'yellow-pumpkin', kind: 'pumpkin', x: 575, y: 1040, name: 'Dotted pumpkin',
     lines: ['A dotted pumpkin. No visible signs of a deadline.', 'You try to count the dots. You lose count at 43.'],
     motif: 'dots',
-    fact: '[A fun fact about you. Example: the thing you\'d happily count dots on for hours.]',
+    fact: 'Veronika studied three subjects at university. She went from applied informatics to web technology to digital design.',
   },
   {
-    id: 'red-pumpkin', kind: 'redPumpkin', x: 290, y: 965, name: 'Red pumpkin',
-    lines: ['You peer inside. The pumpkin is unfurnished.', 'Excellent acoustics, though.'],
-    motif: 'pumpkin',
-    fact: '[A fun fact about you]',
+    id: 'brief', kind: 'mobileBrief', x: 290, y: 965, name: 'Moving brief',
+    lines: ['The brief has changed. Please admire its new position.', 'It was signed off in the previous position.'],
+    motif: 'brief',
+    fact: 'Veronika has seen a design brief from both sides. Before she designed products, she built interfaces in React.',
   },
   {
     id: 'heart-hut', kind: 'heartHut', x: 1240, y: 570, name: 'Heartbeat hut', burst: 'hearts',
-    lines: ['Ba-dum. Ba-dum. Thousands of recorded heartbeats echo inside.', 'You could leave yours here too, someday.'],
+    lines: ['A heartbeat. Someone just sent the prototype to a real user.', 'They found the button.'],
     motif: 'heart',
-    fact: '[Something that makes your heart beat faster, outside of work]',
+    fact: 'For her master’s thesis, Veronika designed Mingly, a dating app. She tested it with people with disabilities.',
   },
   {
     id: 'oni', kind: 'oni', x: 900, y: 1098, name: 'Friendly ogre',
-    lines: ['This island is said to be the ogre island from an old tale.', 'This ogre just waves. You wave back.'],
+    lines: ['The ogre has one small piece of feedback.', 'It has prepared 38 slides.'],
     motif: 'ogre',
-    fact: '[Something people find scary that you love, or the other way round]',
+    fact: 'Veronika teaches design students at VŠE how to work with developers. She’s worked on both sides.',
   },
   {
     id: 'ogi-cat', kind: 'cat', x: 1300, y: 1080, color: '#F04A23', name: 'Island cat', burst: 'hearts',
     lines: ['The cat has approved one pat.', 'Your request for a second pat is under review.'],
     motif: 'cat',
-    fact: '[Cats or dogs? And why]',
+    fact: 'Veronika hosts design evenings in Prague. They give designers a place to meet after work.',
   },
   {
     id: 'port-cat', kind: 'cat', x: 770, y: 1430, color: '#8A8479', name: 'Port cat', burst: 'hearts',
     lines: ['The harbour master is waiting for lunch.', 'You get a slow blink. That counts as a reference.'],
     motif: 'cat',
-    fact: 'I led the team behind a student film festival for over 200 people. I designed its visual identity, too.',
+    fact: 'This isn’t Veronika’s first festival. She led the team behind MULTIFEST, a student film festival for over 200 people, and designed its look.',
   },
   {
     id: 'vending', kind: 'vending', x: 880, y: 1395, name: 'Vending machine',
-    lines: ['Peach soda. The machine accepts compliments.', 'Hot milk tea. Yes, in a can.', 'Barley tea. The machine remembers you.'],
+    lines: ['Vending machine'],
     motif: 'can',
-    fact: '[Your go-to drink or snack]',
+    fact: 'Wrong change? Easy to spot. An error in a large data set? Veronika designed a tool that uses AI to help people find it.',
   },
   {
     id: 'lighthouse', kind: 'lighthouse', x: 1130, y: 1352, name: 'Red lighthouse',
     lines: ['The little red lighthouse. Its glass glows like a lantern at dusk.'],
     motif: 'lighthouse',
-    fact: '[A fun fact about you]',
+    fact: 'Veronika leads a team of eight people in Czechia and Slovakia. They work in design, research, business analysis and product management.',
   },
   {
     id: 'torii', kind: 'torii', x: 1530, y: 990, name: 'Seaside gate',
-    lines: ['You bow at the gate. A breeze rustles the olive groves.'],
+    lines: ['A gate with no sign-up form. Walk right through.'],
     motif: 'gate',
-    fact: '[A place you\'d like to travel to next]',
+    fact: 'Veronika spent a semester in Portugal studying communication design at the University of Algarve.',
   },
   {
     id: 'old-olive', kind: 'bigOlive', x: 1810, y: 880, name: 'Old olive tree',
     lines: ['This olive tree must be ancient.', 'You find a heart-shaped leaf. Lucky!'],
     motif: 'olive',
-    fact: '[A fun fact about you]',
+    fact: 'Before Mingly, Veronika redesigned a mobile app called Booxy. She tested the prototype with users.',
   },
   {
     id: 'tea', kind: 'tea', x: 1590, y: 880, name: 'Tea stall',
     lines: ['“Tea? Veronika says tea beats coffee. Every single time.”', 'A second cup. Still warm, still better than coffee.'],
     motif: 'cup',
-    fact: 'I\'d pick tea over coffee. Every single time.',
+    fact: 'Veronika prefers tea to coffee.',
   },
 ];

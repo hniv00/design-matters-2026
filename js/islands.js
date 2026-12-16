@@ -1,10 +1,12 @@
+import {loadPlate} from './print.js?v=10'
 // High-resolution plate coordinates. Each crop is drawn at source resolution.
 const plates={
  museum:[22,0,1498,425],studio:[58,438,687,286],talks:[786,435,688,289],
  post:[50,744,635,271],info:[762,735,755,281]
 }
-export const placesImage=()=>document.getElementById('places')
+export const placesImage=()=>loadPlate('places')
 export function buildingsIn(root){
+ if(!root.querySelector('[data-building]'))return
  const paint=()=>{
   root.querySelectorAll('[data-building]').forEach(el=>{
    const r=plates[el.dataset.building]
@@ -12,8 +14,12 @@ export function buildingsIn(root){
    el.getContext('2d').drawImage(placesImage(),...r,0,0,r[2],r[3])
   })
  }
- if(placesImage().naturalWidth)paint()
- else placesImage().addEventListener('load',paint,{once:true})
+ const img=placesImage()
+ return img.decode().then(()=>{
+  if(root.isConnected)paint()
+ }).catch(()=>{
+  if(img.complete&&img.naturalWidth&&root.isConnected)paint()
+ })
 }
 const ground={
  studio:[-153,2,305,127],talks:[-162,4,326,137],museum:[636,481,544,155],
@@ -39,7 +45,7 @@ const routes=[
 ]
 function harbour(){
  return '<g fill="#282521"><path d="M845 745L918 744 920 752 846 754Z M849 752h4v11h-4z M911 750h5v14h-5z M891 714h5v50h-5z M887 711h13v5h-13Z"/><path stroke="#b09b85" d="M846 747h71 M894 716v47"/></g>'+
- '<g class="tender" fill="#faf0dc" stroke="#181716" stroke-width="1"><path d="M714 736L825 735 814 749 725 751Z M728 725H804L810 735H726Z M750 717H796L800 725H743Z M770 716V704"/><path d="M731 730H804 M750 721H795" stroke-width="5" stroke-dasharray="4 2"/><path fill="#f7401b" stroke="none" d="M720 741L820 740 817 744 723 746Z M770 706L781 710H770Z"/><path stroke="#fff4e3" d="M703 752L830 751 M726 756H811"/></g>'
+ '<g class="tender"><image href="'+document.getElementById('ferry-print').src+'" x="701" y="706" width="130" height="44"/><path stroke="#fff4e3" d="M703 752L830 751 M726 756H811"/></g>'
 }
 export function geography(coasts,offsets,bounds,wide){
  const [x,y,w,h]=bounds

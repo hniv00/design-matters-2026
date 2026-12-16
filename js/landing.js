@@ -1,8 +1,9 @@
-import {cast,wardrobe} from './feet.js'
-import {objects} from './print.js'
+import {loadPlate} from './print.js?v=10'
+import {cast,wardrobe} from './feet.js?v=10'
+import {stock,redInk,blueInk,mountains} from './paper.js'
 
 const crew=()=>document.getElementById('cast')
-export const crewReady=photo=>Promise.all([photo.decode(),crew().decode(),wardrobe().decode(),objects().decode()])
+export const crewReady=()=>Promise.all([crew().decode(),wardrobe().decode()])
 const paper='#f8eddb',black='#161619',red='#ff3816',blue='#092fbd'
 const clamp=x=>Math.min(1,Math.max(0,x))
 const rad=a=>a*Math.PI/180
@@ -79,35 +80,24 @@ export function drawPassenger(c,n,x,y,lean,step){
  printVisitor(c,n,rad(lean),step)
  c.restore()
 }
-export function runLanding(canvas,photo,n,onEnd,display){
+export function runLanding(canvas,n,onEnd,display){
  const c=canvas.getContext('2d')
  const fill=(d,color)=>{c.fillStyle=color;c.fill(new Path2D(d))}
  const rect=(x,y,w,h,color)=>{c.fillStyle=color;c.fillRect(x,y,w,h)}
  const stroke=(d,color,width=2)=>{c.lineWidth=width;c.strokeStyle=color;c.stroke(new Path2D(d))}
  const disc=(x,y,r,color)=>{c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fillStyle=color;c.fill()}
- function print(d,sx,sy,sw,sh,x,y,w,h){
-  c.save();c.clip(new Path2D(d));c.drawImage(photo,sx,sy,sw,sh,x,y,w,h);c.restore()
- }
  function flag(x,y,size,f){
   rect(x-2,y,4,size,black)
   let flap=[0,-5,-9,-3,3,6,2][f%7]
   fill('M'+x+' '+y+'l-34 '+(4+flap)+' -42 '+(16-flap*1.35)+' 45 '+(3+flap)+' 31 '+(6-flap)+'Z',red)
  }
- let left=0,span=600,edge=600,stock,sea
+ let left=0,span=600,edge=600,sun,sea
  function horizon(f){
   rect(left-1,0,span+2,860,paper)
-  if(!stock){
-   const pattern=(x,y,w,h)=>{
-    const swatch=document.createElement('canvas')
-    swatch.width=w;swatch.height=h
-    swatch.getContext('2d').drawImage(photo,x,y,w,h,0,0,w,h)
-    return c.createPattern(swatch,'repeat')
-   }
-   stock=pattern(410,124,148,148);sea=pattern(649,1096,75,36)
-  }
+  if(!sun){sun=c.createPattern(stock(redInk),'repeat');sea=c.createPattern(stock(blueInk),'repeat')}
   c.save();c.beginPath();c.arc(457,193,Math.min(270,span*.29),0,7);c.clip()
-  rect(left-1,0,span+2,390,stock);c.restore()
-  mountains(c,photo,edge+3,355,Math.min(span*1.1,1290))
+  rect(left-1,0,span+2,390,sun);c.restore()
+  mountains(c,edge+3,355,Math.min(span*1.1,1290))
   for(let i=0;i<3;i++){
    let bx=(span>970?260:100)+f*5+i*53,by=173+i*22-Math.round(18*Math.sin(f*.14+i)),tilt=[-7,-3,0,5,0,-3][(f+i)%6]
    fill('M'+bx+' '+by+'l-18 '+tilt+' 16 '+(tilt*-1+6)+' 22 '+(tilt-7)+' -21 '+(2-tilt)+'Z',black)
@@ -136,47 +126,30 @@ export function runLanding(canvas,photo,n,onEnd,display){
   for(let i=0;i<3;i++){
    let x=412+i*82
    rect(x,599,28,144,black)
-   c.drawImage(photo,1310,434,18,185,x,604,8,133)
+   rect(x,604,8,133,'#756859')
    stroke('M'+(x-12)+' 741h48m-26 8h29',paper,3)
   }
   stroke('M420 707l146 -88M511 715l95 -62',black,14)
   flag(574,span>900?274:310,span>900?332:296,f)
   rect(568,510,12,95,black)
   fill('M389 603L619 580 618 650 389 645Z',black)
-  print('M389 603L449 574 620 576 610 608 390 616Z',1530,704,190,42,389,571,235,48)
+  fill('M389 603L449 574 620 576 610 608 390 616Z',c.createPattern(stock('#cabca7'),'repeat'))
   stroke('M392 605L609 598M390 624L616 618','#ada798',3)
   for(let i=0;i<6;i++)stroke('M'+(392+44*i)+' 605l39 -30',black,1.4)
   rect(554,558,15,37,black);rect(546,557,31,9,black)
  }
+ // Register the deck at the passenger’s feet. The plate rolls as a single print.
+ const vessel=loadPlate('ferry-print')
  function ferry(f,x,y,roll){
+  const width=Math.min(1000,Math.max(690,span*.61)),height=width/3
+  const deck=height*.74
   c.save();c.translate(x,y);c.rotate(rad(roll))
-  // Continue the print to the edge of wide windows. Keep the texture,
-  // portholes and deck railing registered as the vessel rolls.
-  const stern=Math.min(-665,Math.floor(left-410))
-  const run=-stern
-  // Upper deck, wheelhouse, windows and a moving pennant.
-  flag(-264,-284,111,f)
-  rect(-294,-221,5,48,black)
-  print('M'+stern+' 6V-168L-208 -170 -172 -35 -166 0Z',1328,678,210,61,stern,-172,run-158,189)
-  fill('M'+stern+' -160H-205L-192 -102 '+stern+' -93Z',paper)
-  for(let i=-249;i>stern-61;i-=64)fill('M'+i+' -149l49 -2 6 46 -54 1Z',black)
-  fill('M'+stern+' -185L-192 -180 -201 -164 '+stern+' -162Z',black)
-  stroke('M-200 -107Q-121 -85 -79 -50M-201 -134L-74 -133',black,5)
-  rect(stern,-24,run-165,28,paper);rect(-79,-135,6,137,black)
-  fill('M'+stern+' 0L-3 -3 -46 117 '+stern+' 123Z',paper)
-  print('M'+stern+' 54L-15 44 -42 112 '+stern+' 121Z',1293,445,86,118,stern,43,run,91)
-  stroke('M'+stern+' 4L-2 0',black,8)
-  for(let i=-224;i>stern;i-=61)disc(i,27,11,black)
-  c.font='900 30px Work, sans-serif';c.fillStyle=black;c.fillText('01',-88,34)
-  stroke('M'+stern+' -64L-168 -64 -168 3M'+stern+' -31H-168',paper,7)
-  for(let i=-224;i>stern;i-=58)rect(i,-66,5,68,paper)
-  disc(-195,-36,35,red);disc(-195,-36,18,black)
-  for(let i=0;i<4;i++){c.save();c.translate(-195,-36);c.rotate(i*Math.PI/2+.63);rect(-6,18,13,16,paper);c.restore()}
-  c.restore()
-  for(let i=0;i<run/48;i++){
-   const wx=x-50-i*48-((f*9+i*3)%31)
-   fill('M'+wx+' '+(y+109+i%3*6)+'l-20 -7 -54 8 41 2Z',paper)
+  c.drawImage(vessel,-width,-deck,width,height)
+  for(let i=0;i<width/31;i++){
+   const wx=-52-i*31-((f*8+i*3)%26),wy=height*.235+i%4*3
+   fill('M'+wx+' '+wy+'l-20 -3 -44 5 31 1Z',i%3?paper:'#9abbf0')
   }
+  c.restore()
  }
  // Twelve exposures per second. Hold poses instead of tweening the print.
  function expose(f){
@@ -229,7 +202,12 @@ export function runLanding(canvas,photo,n,onEnd,display){
  }
  function resume(){clearTimeout(timer);advance()}
  document.addEventListener('visibilitychange',resume)
- crewReady(photo).then(()=>{ready=true;if(!stopped){if(paused)expose(Math.max(0,frame-1));else advance()}}).catch(()=>{if(!stopped)onEnd()})
+ Promise.all([crewReady(),vessel.decode()]).then(()=>{
+  ready=true
+  if(stopped)return
+  if(paused)expose(Math.max(0,frame-1))
+  else advance()
+ },()=>{if(!stopped)onEnd()})
  return {
   seek(f){paused=true;clearTimeout(timer);frame=f+1;if(ready&&!stopped)expose(f)},
   pause(){paused=!paused;if(!paused&&frame>52)frame=0;resume();return paused},
@@ -237,126 +215,28 @@ export function runLanding(canvas,photo,n,onEnd,display){
  }
 }
 
-// The mountain and the waterline stay in world space. Only the rail,
-// shadows and passengers share the movement of the deck.
-function mountains(c,photo,right,base,width){
- c.save()
- c.translate(right-width,base)
- c.scale(width/400,width/400)
- c.clip(new Path2D('M0 0L42 -19 61 -21 71 -16 102 -30 116 -27 148 -40 171 -38 211 -65 236 -74 254 -72 276 -63 330 -39 348 -40 389 -32 400 -14 400 1H0Z'))
- c.drawImage(photo,218,450,397,76,0,-76,400,77)
- c.restore()
-}
-// All dimensions are local to the deck. Build the print once per resize.
-// The deck, cabin, rail, passengers and contact shadows share one transform.
-function shipPrint(photo,w,h,wide,scale,rise){
+// The boarding shot is a close-up of the same photograph used in the film.
+// Extend only the empty stretch of railing so all three visitors fit on deck.
+function deckPrint(w,base,water,wide,scale,vessel){
  const sheet=document.createElement('canvas'),g=sheet.getContext('2d')
- const k=h/720,unit=k*scale
- const edge=w/k+(wide?0:60),stern=wide?130:0
- sheet.width=Math.ceil((edge+12+stern)*unit);sheet.height=Math.ceil(1080*unit)
- g.scale(unit,unit);g.translate(6+stern,960)
- const cut=(d,x,y,a,b,l,t,r,s)=>{
-  g.save();g.clip(new Path2D(d));g.drawImage(photo,x,y,a,b,l,t,r,s);g.restore()
- }
- const area=(d,ink)=>{g.fillStyle=ink;g.fill(new Path2D(d))}
- const rule=(x,y,a,b,ink,weight)=>{
-  g.beginPath();g.moveTo(x,y);g.lineTo(a,b);g.strokeStyle=ink;g.lineWidth=weight;g.stroke()
- }
- const R=String(edge)
- if(wide){
-  // A continuous stern and bow with room for water beyond both ends.
-  for(const x of [-108,-53]){
-   rule(x,-258,x,-51,black,13)
-   rule(x,-258,x,-51,paper,8)
-  }
-  for(const y of [-254,-181,-122]){
-   rule(-114,y,20,y,black,14)
-   rule(-114,y,20,y,paper,9)
-  }
-  area('M-114 -94H6V44H-90Z','#f1e4d1')
-  const ring=(x,y,r)=>{
-   g.save();g.translate(x,y);g.rotate(-.43)
-   g.beginPath();g.arc(0,0,r,0,Math.PI*2);g.strokeStyle=black;g.lineWidth=r*.54;g.stroke()
-   g.strokeStyle=red;g.lineWidth=r*.46;g.stroke()
-   g.setLineDash([.38*r,(Math.PI*.5-.38)*r]);g.strokeStyle=paper;g.stroke();g.restore()
-  }
-  ring(-56,-160,48)
-  g.save()
-  g.clip(new Path2D('M-10 -410H'+(edge-79)+'L'+(edge-45)+' -82 '+edge+' 42H-10Z'))
- }
- // Weathered rail. The top cap, uprights and sill are separate printed strips.
- const rail=-365,far=-90
- for(let x=112;x<=edge+12;x+=230){
-  g.drawImage(photo,587,777,21,198,x,rail,26,287)
- }
- for(let i=0;i<4;i++){
-  const y=rail+i*68,t=i?8:17
-  rule(95,y+2,edge,y+2,'#262127',t+2)
-  rule(95,y,edge,y,'#ded4c6',t)
-  for(let x=95;x<edge;x+=103)g.drawImage(photo,216,770,42,12,x,y-t*.51,104,t*.85)
- }
- rule(100,far-15,edge,far-15,black,44)
- for(let x=86;x<edge;x+=183)g.drawImage(photo,105,976,135,31,x,far-36,184,39)
- // Scuffed planks and the dark edge of the hull.
- if(wide)rule(edge-85,-374,edge-54,-90,paper,17)
- const apron='M0 39L0 -66 109 -95H'+R+'V55H0Z'
- area(apron,'#c7bdad')
- g.save();g.clip(new Path2D(apron))
- g.globalAlpha=.72
- for(let x=0;x<edge;x+=245)g.drawImage(photo,1252,667,125,87,x,-95,246,150)
- g.globalAlpha=1
- for(let x=0;x<=edge+350;x+=165){
-  rule(x,-95,x-146,52,'#635d5399',2)
-  rule(x+3,-95,x-143,52,'#fff6df99',1.8)
- }
- for(const y of [-81,-56,-21,23])rule(0,y,edge,y,'#322b2355',1.4)
- g.restore()
- if(wide)g.restore()
- const aft=wide?-94:0
- area('M'+aft+' 37H'+R+'l-52 60H'+(aft+38)+'Z',black)
- area('M'+(aft+2)+' 42H'+(edge-4)+'l-26 30H'+(aft+22)+'Z','#efe6d6')
- area('M'+(aft+21)+' 69H'+(edge-28)+'l-14 17H'+(aft+33)+'Z',red)
- if(wide){
-  area('M'+(edge-57)+' -95L'+(edge-9)+' 32H'+(edge-29)+'Z',black)
-  rule(edge-55,-107,edge-12,31,paper,13)
-  for(let i=0;i<3;i++){g.beginPath();g.arc(edge-60-i*32,55,8,0,7);g.fillStyle=black;g.fill()}
- }
- // Bridge side, original window and loudhailer from the ferry photograph.
- g.save()
- const cabinWidth=wide?193:167
- g.translate(cabinWidth,-49);g.scale(wide?1.26:1.43,rise);g.translate(-73,-997)
- const left=73-cabinWidth/(wide?1.26:1.43)
- const side='M'+left+' 503L69 550 74 606 73 997 '+left+' 1030Z'
- area(side,'#d7cdbf')
- cut(side,6,799,59,162,left,500,-left+75,540)
- cut('M5 554L116 592 118 618 93 626 80 640 74 677 70 994 5 1024Z',5,548,116,481,5,548,116,481)
- if(wide){
-  cut('M-65 546H6V1014L-65 1030Z',7,813,52,148,-67,546,74,493)
-  rule(-19,586,-19,1015,'#88837b',1.6)
-  for(let y=628;y<=975;y+=53){g.fillStyle='#504b46';g.beginPath();g.arc(-23,y,1.8,0,7);g.fill()}
- }
- area('M'+left+' 470L92 529 108 576 '+left+' 529Z','#19181b')
- cut('M'+left+' 486L91 523 111 579 110 597 '+left+' 544Z',7,584,66,34,left,481,118-left,127)
- area('M'+left+' 492L92 540 94 561 '+left+' 515Z','#161619')
- cut('M'+left+' 499L118 572 118 617 '+left+' 552Z',5,527,110,86,left,494,120-left,126)
- rule(left,496,119,571,paper,4)
- rule(left,553,118,618,black,3)
- // Foremast, guard wire, signal lantern and bell of the horn.
- rule(22,524,22,400,black,5)
- rule(26,525,26,401,paper,2)
- rule(left,427,101,485,black,3)
- rule(left,455,101,510,black,2)
- rule(99,484,99,562,black,3)
- rule(102,486,102,564,paper,2)
- g.drawImage(objects(),94,630,131,144,-5,344,63,72)
- rule(left+1,428,left+1,503,black,4)
- cut('M34 494L69 489 85 502 113 497 132 486 143 478 150 480 156 492 157 515 152 531 145 537 138 537 128 530 107 523 85 524 71 538 37 529Z',30,475,132,70,30,475,132,70)
- rule(45,527,49,538,black,4)
- g.restore()
- return {sheet,k,stern}
+ const bow=w*(wide?.986:1.04),cabin=w*(wide?.466:.191)
+ const fullHeight=wide?Math.min(base/1590,.41):Math.min((base-water+18)/532,.32)
+ const unit=Math.max(.16,Math.min(fullHeight,wide?.41:w/1000))
+ const join=1438,tip=2038,srcW=vessel.naturalWidth,srcH=vessel.naturalHeight
+ const sx=wide?Math.min(unit,cabin/1480):Math.max(w/1110,unit)
+ const height=srcH*unit
+ const top=-535*unit
+ const end=bow-(srcW-tip)*unit
+ sheet.width=Math.ceil(w*scale);sheet.height=Math.ceil(height*scale)
+ g.scale(scale,scale)
+ g.drawImage(vessel,0,0,join,srcH,cabin-join*sx,0,join*sx+1,height)
+ // Stretch the straight railing once. The rising bow must stay at the tip.
+ g.drawImage(vessel,join,0,tip-join,srcH,cabin,0,end-cabin+1,height)
+ g.drawImage(vessel,tip,0,srcW-tip,srcH,end,0,bow-end,height)
+ return {sheet,top,bottom:height+top}
 }
 
-export function runDeck(canvas,photo,reduce){
+export function runDeck(canvas,reduce){
  const c=canvas.getContext('2d'),root=canvas.parentElement,targets=[...root.querySelectorAll('.guest')]
  const scene=document.createElement('canvas'),s=scene.getContext('2d')
  const emphasis=[0,0,0]
@@ -387,7 +267,8 @@ export function runDeck(canvas,photo,reduce){
   }
  }
  let w,h,wide,scale,timer,f=0,stopped=false,focus=-1,ready=false
- let start,base,stature,water,ship,centres
+ const vessel=loadPlate('ferry-print')
+ let base,stature,water,ship,centres
  function size(){
   if(!ready||stopped)return
   w=root.clientWidth;h=root.clientHeight
@@ -400,23 +281,19 @@ export function runDeck(canvas,photo,reduce){
   s.fillStyle='#f8eddd';s.fillRect(0,0,w,h)
   const r=wide?Math.min(w*.224,h*.39):Math.min(w*.373,h*.205)
   s.save();s.beginPath();s.arc(w*(wide?.809:.887),h*(wide?.273:.258),r,0,7);s.clip()
-  const ink=document.createElement('canvas')
-  ink.width=ink.height=148
-  ink.getContext('2d').drawImage(photo,410,124,148,148,0,0,148,148)
-  s.fillStyle=s.createPattern(ink,'repeat');s.fillRect(0,0,w,h)
+  s.fillStyle=s.createPattern(stock(redInk),'repeat');s.fillRect(0,0,w,h)
   s.restore()
-  mountains(s,photo,w+1,water,wide?w*.546:w*.65)
-  const tile=document.createElement('canvas');tile.width=146;tile.height=36
-  tile.getContext('2d').drawImage(photo,650,1096,146,36,0,0,146,36)
-  s.fillStyle=s.createPattern(tile,'repeat');s.fillRect(0,water,w,h)
+  mountains(s,w+1,water,wide?w*.546:w*.65)
+  s.fillStyle=s.createPattern(stock(blueInk),'repeat');s.fillRect(0,water,w,h)
   const origin=wide?w*.459:w*.087,gap=((wide?.932:.981)*w-origin)/3
   centres=targets.map((_,i)=>origin+(i+.5)*gap)
-  base=h-(wide?Math.max(207,Math.min(w*.152,239)):172)
+  // Reserve room for the captions, the depth of the hull and the waterline.
+  const captions=targets[0].querySelector('span').offsetHeight
+  const bottom=parseFloat(getComputedStyle(targets[0].parentNode).bottom)||0
+  const clearance=captions+bottom+Math.min(74,w*.19)
+  base=h-(wide?Math.max(198,Math.min(w*.152,239)):Math.max(h<560?161:h<660?172:202,clearance))
   stature=Math.min(gap*2.02,base-h*(wide?.095:.465),538)
-  start=wide?origin-stature*.296:-stature*.085
-  const limit=wide?22:water-14
-  const rise=Math.min(1.43,((base-limit)*720/stature-49)/653)
-  ship=shipPrint(photo,(wide?w*.979:w)-start,stature,wide,scale,rise)
+  ship=deckPrint(w,base,water,wide,scale,vessel)
   paint()
  }
  function paint(){
@@ -432,16 +309,13 @@ export function runDeck(canvas,photo,reduce){
   c.save()
   const pitch=f*.135,bob=reduce.matches?0:Math.round(Math.sin(pitch)*stature*.009),roll=reduce.matches?0:.47*Math.sin(pitch*.56)
   c.translate(w*.65,base+bob);c.rotate(rad(roll));c.translate(-w*.65,0)
-  const {sheet,k,stern}=ship
-  c.drawImage(sheet,start-(6+stern)*k,-960*k,sheet.width/scale,sheet.height/scale)
-  if(wide){
-   // A narrow wake follows the waterline in the wide shot.
-   c.fillStyle=paper
-   for(let j=0;j<20;j++){
-    const x=start-85*k+j*(w-start)/21-(f*(j%3+1)*1.6)%27
-    const y=k*(94+(j*47)%24)
-    c.fill(new Path2D('M'+x+' '+y+'l'+(18+j%4*11)+' -1 -9 3 -32 0Z'))
-   }
+  const k=stature/720
+  c.drawImage(ship.sheet,0,ship.top,ship.sheet.width/scale,ship.sheet.height/scale)
+  c.fillStyle=paper
+  for(let j=0;j<20;j++){
+   const x=(j+1)*w/21-(f*(j%3+1)*1.6)%27
+   const y=ship.bottom-8+(j*47)%6
+   c.fill(new Path2D('M'+x+' '+y+'l'+(14+j%4*11)+' -1 -9 3 -32 0Z'))
   }
   // Separate held beats keep balance shifts independent from the ship's roll.
   const beat=(period,offset,duration)=>{
@@ -485,6 +359,6 @@ export function runDeck(canvas,photo,reduce){
  const observer=new ResizeObserver(size)
  observer.observe(root)
  document.addEventListener('visibilitychange',loop);reduce.addEventListener('change',loop)
- crewReady(photo).then(()=>{if(!stopped){ready=true;size();loop()}})
+ Promise.all([crewReady(),vessel.decode()]).then(()=>{if(!stopped){ready=true;size();loop()}})
  return {stop(){stopped=true;clearTimeout(timer);observer.disconnect();document.removeEventListener('visibilitychange',loop);reduce.removeEventListener('change',loop)}}
 }
