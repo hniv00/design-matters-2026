@@ -1,62 +1,71 @@
-import {cast,shoe} from './feet.js'
+import {cast,wardrobe} from './feet.js'
 import {objects} from './print.js'
 
 const crew=()=>document.getElementById('cast')
-export const crewReady=photo=>Promise.all([photo.decode(),crew().decode(),objects().decode()])
+export const crewReady=photo=>Promise.all([photo.decode(),crew().decode(),wardrobe().decode(),objects().decode()])
 const paper='#f8eddb',black='#161619',red='#ff3816',blue='#092fbd'
 const clamp=x=>Math.min(1,Math.max(0,x))
 const rad=a=>a*Math.PI/180
 
-// A single cut from the crown to the hem. All hinges are hidden by fabric.
-// The standing pose and walking pose share the same registration points.
+// Coordinates are in the two original prints. Each trouser leg includes
+// its sock and shoe. Only the inner seam moves when the visitor steps.
 const outfits=[
- {hip:511,centre:565,hem:'M355 491H790V575L690 576 621 585 508 570 425 553 355 540Z',
-  cloth:[151,777,54,164],legs:[[-56,-87,33],[42,49,32]],boot:106},
- {hip:434,centre:1081,hem:'M880 365H1296V452L1185 435 1134 442 1114 416 1083 450 1030 432 979 496 950 479 880 460Z',
-  cloth:[282,850,73,102],legs:[[-44,-75,34],[36,64,34]],boot:116},
- {hip:493,centre:1613,hem:'M1425 455H1837V519L1748 538 1670 564 1560 548 1462 520 1425 520Z',
-  cloth:[465,923,69,101],legs:[[-44,-10,35],[42,75,32]],boot:111}
+ {hip:511,centre:565,hem:'M355 490H790V572L653 579 540 568 453 554 408 543H355Z',
+  crop:[22,503],axis:263,ground:753,scale:.645,
+  seam:'M314 205L307 268 260 400 225 555 235 776',
+  contacts:[[-74,-1,22],[85,-5,56]]},
+ {hip:424,centre:1081,hem:'M880 365H1296V416L1175 422 1140 436 1124 377 1113 439 1062 419 1041 402 1014 435 975 500 934 485 880 460Z',
+  crop:[522,1028],axis:765,ground:756,scale:.625,
+  seam:'M780 186L775 317 760 438 758 776',
+  contacts:[[-84,-4,50],[97,-5,56]]},
+ {hip:493,centre:1613,hem:'M1425 455H1837V522L1746 536 1713 543 1661 554 1599 550 1501 526 1464 513H1425Z',
+  crop:[1120,1440],axis:1273,ground:763,scale:.65,
+  backHeel:true,seam:'M1284 180L1260 296 1250 405 1226 533 1221 652Q1230 684 1279 709L1326 734 1348 776',
+  contacts:[[-25,-3,55],[46,-22,27]]}
 ]
-const heel=(n,j)=>outfits[n].legs[j][1]
+function trousers(c,b,step,tap){
+ const [left,right]=b.crop
+ const top=b.ground-(718-b.hip+55)/b.scale
+ const print=()=>c.drawImage(wardrobe(),left,top,right-left,775-top,left,top,right-left,775-top)
+ c.save()
+ c.translate(b.centre,718)
+ c.scale(b.scale,b.scale)
+ c.translate(-b.axis,-b.ground)
+ if(!step&&!tap)print()
+ else{
+  // Pivot behind the coat when walking, or on Bird's toe on deck.
+  const pivot=b.ground-(718-b.hip)/b.scale
+  for(const side of [1,-1]){
+   c.save()
+   const x=tap?157:b.axis+side*57,y=tap?b.ground:pivot
+   c.translate(x,y)
+   c.rotate(tap?(side<0?tap:0):-step*side)
+   c.translate(-x,-y)
+   const edge=side>0?right:left
+   // In the crossed pose the front boot hides part of the back heel.
+   // Extend the heel behind it only while the legs swing apart.
+   if(side>0&&b.backHeel){
+    c.save()
+    c.translate(1222,659);c.rotate(.41)
+    c.beginPath();c.rect(-12,-38,92,72);c.clip()
+    c.drawImage(wardrobe(),1125,790,316,208,-12,-103,177,117)
+    c.restore()
+   }
+   if(side>0)c.translate(-2,0)
+   c.clip(new Path2D(b.seam+'H'+edge+'V150Z'))
+   if(side>0)c.translate(2,0)
+   print()
+   c.restore()
+  }
+ }
+ c.restore()
+}
 function printVisitor(c,n,lean,step,pose=null){
  const a=cast[n],b=outfits[n],cx=b.centre
  c.save()
  c.translate(-cx,-718)
- for(let j=1;j>=0;j--){
-  const [hip,ankle,width]=b.legs[j]
-  const side=j?1:-1
-  const lift=pose&&!j?pose.lift:0
-  const x=cx+(pose?ankle:side*46),floor=(j?718:707)-lift*35
-  c.save()
-  const pivot=cx+hip
-  c.translate(pivot,b.hip);c.rotate(-side*step);c.translate(-pivot,-b.hip)
-  // Place the heel first, then print the trouser cuff over the boot.
-  const cuff=floor-[65,55,43][n]
-  c.fillStyle=['#fff2dc','#2c292b','#16161c'][n]
-  c.fillRect(x-18,cuff-11,36, floor-cuff-6)
-  shoe(c,n,x,floor+lift*35,b.boot,lift,!!pose&&n===1&&!j)
-  const weight=pose?pose.shift:0
-  const pants=new Path2D()
-  pants.moveTo(pivot+weight+side*47,b.hip-45)
-  if(n===1){
-   pants.bezierCurveTo(pivot+side*61,486,pivot+side*55,559,x+side*36,589)
-   pants.lineTo(x+side*27,601)
-  }else{
-   pants.lineTo(pivot+weight+side*46,b.hip+45)
-   pants.lineTo(x+side*(width+5),cuff-33)
-  }
-  pants.lineTo(x+side*width,cuff-2)
-  pants.lineTo(x-side*width,cuff+1)
-  pants.lineTo(cx+side*6,b.hip+78)
-  pants.lineTo(cx-side*19,b.hip+42)
-  pants.lineTo(cx-side*16,b.hip-40)
-  pants.closePath()
-  c.clip(pants)
-  c.fillStyle='#211f20';c.fillRect(cx-152,360,305,340)
-  c.drawImage(document.getElementById('artwork'),...b.cloth,pivot-78,b.hip-35,156,cuff-b.hip+45)
-  c.fillStyle=j?'#0c090985':'#17151a48';c.fillRect(cx-152,370,305,316)
-  c.restore()
- }
+ trousers(c,b,step,pose?.tap)
+
  // The coat overlaps the hips. Its complete silhouette turns as a unit.
  c.translate(cx+(pose?.shift||0),b.hip+(pose?.dip||0));c.rotate(lean);c.translate(-cx,-b.hip)
  const upper=new Path2D(b.hem)
@@ -351,6 +360,32 @@ export function runDeck(canvas,photo,reduce){
  const c=canvas.getContext('2d'),root=canvas.parentElement,targets=[...root.querySelectorAll('.guest')]
  const scene=document.createElement('canvas'),s=scene.getContext('2d')
  const emphasis=[0,0,0]
+ // A low-resolution ink silhouette is enough for the foreshortened shadows.
+ const shade=document.createElement('canvas'),ink=shade.getContext('2d')
+ shade.width=250;shade.height=376
+ function castShadow(i,pose){
+  ink.setTransform(.5,0,0,.5,125,370)
+  ink.clearRect(-250,-740,500,752)
+  printVisitor(ink,i,pose.lean,0,pose)
+  ink.globalCompositeOperation='source-in'
+  ink.fillStyle='#191421'
+  ink.fillRect(-250,-740,500,752)
+  ink.globalCompositeOperation='source-over'
+  c.save()
+  c.globalAlpha=.26
+  c.transform(1,0,.29,-.055,0,-2)
+  c.drawImage(shade,-250,-740,500,752)
+  c.restore()
+  for(const [x,y,r] of outfits[i].contacts){
+   c.save();c.translate(x,y)
+   c.scale(r,5)
+   const soft=c.createRadialGradient(0,0,.1,0,0,1.12)
+   soft.addColorStop(0,'#1c1521d9');soft.addColorStop(1,'#1c152100')
+   c.fillStyle=soft
+   c.fillRect(-1.15,-1.15,2.3,2.3)
+   c.restore()
+  }
+ }
  let w,h,wide,scale,timer,f=0,stopped=false,focus=-1,ready=false
  let start,base,stature,water,ship,centres
  function size(){
@@ -418,22 +453,14 @@ export function runDeck(canvas,photo,reduce){
   const tap=beat(49,4,7)+beat(49,43,6)
   const sway=beat(91,40,52),look=beat(78,57,22)
   const poses=[
-   {lean:.083+.035*tap+.052*hover(0),lift:.14+.19*tap,shift:7+3*tap,dip:-3*tap},
-   {lean:-.06+.052*sway+.083*hover(1),lift:0,shift:-10+17*sway,dip:5*sway},
-   {lean:.017-.052*look-.039*hover(2),lift:0,shift:10-7*look,dip:-3*look}
+   {lean:.083+.035*tap+.052*hover(0),tap:.045*tap,shift:7+3*tap,dip:-3*tap},
+   {lean:-.06+.052*sway+.083*hover(1),shift:-10+17*sway,dip:5*sway},
+   {lean:.017-.052*look-.039*hover(2),shift:10-7*look,dip:-3*look}
   ]
   // Two points of contact per passenger, plus the long afternoon shadow.
   for(let i=0;i<3;i++){
    c.save();c.translate(centres[i],0);c.scale(k,k)
-
-   for(let j=0;j<2;j++){
-    const dx=heel(i,j)+(i===1&&!j?-1:1)*outfits[i].boot*.155
-    c.save();c.translate(dx,j?0:-11)
-    c.fillStyle='#1b1721b5'
-    c.beginPath();c.ellipse(0,0,58,5,0,0,Math.PI*2);c.fill()
-    c.fillStyle='#16141d66';c.fill(new Path2D('M-55 -3H53L-62 23 -193 23Z'))
-    c.restore()
-   }
+   castShadow(i,poses[i])
    c.restore()
   }
   for(let i=0;i<3;i++){
