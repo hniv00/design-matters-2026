@@ -84,7 +84,7 @@ export const places = [
         <li data-interests="speaking ai accessibility"><span class="tag">Talk</span><strong>Designing for Everyone, Especially the Bots</strong><small>Design Matters Tokyo 2026 · main stage · Nov 2026</small><p>Agent Experience, and why accessibility is the foundation for designing for AI agents.</p></li>
         <li data-interests="facilitation speaking"><span class="tag">Evenings</span><strong>Design community evenings</strong><small>Prague · organiser &amp; host · Aug 2026 – now</small><p>A series of open knowledge-sharing evenings for designers and product people, on topics from the world of product and experience.</p></li>
         <li data-interests="facilitation ai speaking"><span class="tag">Session</span><strong>Agent Experience (AX)</strong><small>UXcamp Europe, Berlin · session host · May 2026</small><p>Veronika led a discussion in which the group drafted a set of AX principles.</p></li>
-        <li data-interests="mentoring speaking accessibility"><span class="tag">Lectures</span><strong>Digital accessibility · Designer–developer collaboration</strong><small>Prague University of Economics and Business (VŠE) · external lecturer · Mar – May 2025</small><p>Two lessons for students.</p></li>
+        <li data-interests="teaching speaking accessibility"><span class="tag">Lectures</span><strong>Digital accessibility · Designer–developer collaboration</strong><small>Prague University of Economics and Business (VŠE) · external lecturer · Mar – May 2025</small><p>Two lessons for students.</p></li>
       </ul>
       <p>Interested in a talk or a workshop for your team?</p>`,
   },
@@ -141,10 +141,10 @@ export const studio = {
         role: 'Experience Lead CZ/SK',
         where: 'Ciklum',
         line: 'Leading the Experience service line (design, product management, business analysis, research) in the Czech and Slovak delivery centre, a team of 8.',
-        interests: 'leadership mentoring',
+        interests: 'leadership teaching',
         points: [
           'She sets the centre’s strategy and shapes its Experience services.',
-          'She mentors senior colleagues, leads hiring and onboarding, and organises public events and internal workshops.',
+          'She leads hiring and onboarding, organises public events and runs workshops for colleagues.',
         ],
       },
       {
@@ -202,12 +202,12 @@ export const studio = {
   },
   sketchbook: {
     title: 'The team sketchbook',
-    note: 'Leading and mentoring',
+    note: 'Leadership and teaching',
     items: [
       { text: 'Leading a team of 8 across design, product management, business analysis and research', interests: 'leadership' },
-      { text: 'Line-managing senior team members: hiring, growth plans and onboarding new talents', interests: 'leadership mentoring' },
-      { text: 'Knowledge sharing: public events and company workshops', interests: 'mentoring facilitation' },
-      { text: 'Lectures at VŠE on digital accessibility and designer–developer collaboration', interests: 'mentoring speaking accessibility' },
+      { text: 'Line-managing senior team members: hiring, growth plans and onboarding new talents', interests: 'leadership teaching' },
+      { text: 'Knowledge sharing: public events and company workshops', interests: 'teaching facilitation' },
+      { text: 'Lectures at VŠE on digital accessibility and designer–developer collaboration', interests: 'teaching speaking accessibility' },
     ],
   },
   wall: {
@@ -315,7 +315,7 @@ export const interests = [
   { id: 'accessibility', group: 'Craft', label: 'Accessibility', at: ['mingly', 'nordic', 'talks'] },
   { id: 'ai', group: 'How I work', label: 'Working with AI', at: ['talks', 'adintelligence', 'cv'] }, // TODO: a hands-on project example
   { id: 'facilitation', group: 'How I work', label: 'Facilitation', at: ['talks', 'egov', 'nordic', 'cv'] }, // TODO: client workshops
-  { id: 'mentoring', group: 'How I work', label: 'Mentoring', at: ['cv', 'talks'] },
+  { id: 'teaching', group: 'How I work', label: 'Teaching', at: ['cv', 'talks'] },
   { id: 'leadership', group: 'How I work', label: 'Leading teams & strategy', at: ['cv', 'adintelligence', 'nordic'] },
   { id: 'speaking', group: 'How I work', label: 'Talks', at: ['talks'] },
   { id: 'fintech', group: 'Industry', label: 'Fintech', at: ['nordic'] },
@@ -346,11 +346,10 @@ export const looks = {
 };
 
 // ── Curiosities ──────────────────────────────────────────────
-//   Walk up and press E (or tap): a line in a speech bubble, then a card with
-//   a fact about Veronika and a rubber stamp for the festival pass.
+//   The map and pass share a headline and one or two short paragraphs.
 //     motif   the drawing on the rubber stamp: cat | pumpkin | dots | heart
 //             | ogre | can | lighthouse | gate | olive | cup
-//     fact    ✏️ a fact about you that doesn't belong in a CV. Make these yours.
+//     fact    the first paragraph. An optional ending carries the last line.
 export const curiosities = [
   {
     id: 'bikes', kind: 'bikes', x: 690, y: 960, name: 'Bike rental', action: 'bike',
@@ -359,9 +358,10 @@ export const curiosities = [
   },
   {
     id: 'yellow-pumpkin', kind: 'pumpkin', x: 575, y: 1040, name: 'Dotted pumpkin',
-    lines: ['A dotted pumpkin. No visible signs of a deadline.', 'You try to count the dots. You lose count at 43.'],
+    lines: ['You are here. Your tram isn’t.'],
     motif: 'dots',
-    fact: 'Three dots on Veronika’s timeline. She studied applied informatics, then web technologies, then digital design.',
+    fact: 'When a tram stop moves in Prague, people often ask Veronika for directions.',
+    ending: 'They’re standing right next to the directions.',
   },
   {
     id: 'brief', kind: 'mobileBrief', x: 290, y: 965, name: 'Moving brief',
@@ -371,9 +371,10 @@ export const curiosities = [
   },
   {
     id: 'heart-hut', kind: 'heartHut', x: 1240, y: 570, name: 'Heartbeat Hut', burst: 'hearts',
-    lines: ['A heartbeat. Someone just sent the prototype to a real user.', 'They found the button.'],
+    lines: ['Oh. It opens.'],
     motif: 'heart',
-    fact: 'Even senior designers need a second opinion. Veronika mentors senior colleagues at Ciklum.',
+    fact: 'Veronika works on digital accessibility. One of her favourite little surprises happens away from a screen.',
+    ending: 'She’s got one hand full, tries to open something with the other and… it opens.',
   },
   {
     id: 'oni', kind: 'oni', x: 900, y: 1098, name: 'Friendly ogre',
@@ -383,9 +384,10 @@ export const curiosities = [
   },
   {
     id: 'ogi-cat', kind: 'cat', x: 1300, y: 1080, color: '#F04A23', name: 'Island Cat', burst: 'hearts',
-    lines: ['The cat has approved one pat.', 'Your request for a second pat is under review.'],
+    lines: ['Quiet, with opinions.'],
     motif: 'cat',
-    fact: 'The cat is here for the company. In Prague, Veronika hosts evenings where designers meet after work.',
+    fact: 'Veronika likes to hear people out before she speaks up in a meeting.',
+    ending: 'If you’re wondering whether she has opinions, ask her to critique her own work.',
   },
   {
     id: 'port-cat', kind: 'cat', x: 770, y: 1430, color: '#8A8479', name: 'Port cat', burst: 'hearts',
@@ -395,21 +397,24 @@ export const curiosities = [
   },
   {
     id: 'vending', kind: 'vending', x: 880, y: 1395, name: 'Vending machine',
-    lines: ['Vending machine'],
+    lines: ['Would you like to upgrade your plan?'],
     motif: 'can',
-    fact: 'Someone has to make the buttons work. Before she became a designer, Veronika built web apps in React.',
+    fact: 'Veronika rebuilt her portfolio twice in six months. Both times, she ran out of AI credits long before she ran out of ideas.',
+    ending: 'She upgraded. Several times.',
   },
   {
     id: 'lighthouse', kind: 'lighthouse', x: 1130, y: 1352, name: 'Red lighthouse',
-    lines: ['The little red lighthouse. Its glass glows like a lantern at dusk.'],
+    lines: ['So much for trade secrets.'],
     motif: 'lighthouse',
-    fact: 'Veronika leads a team of eight across Czechia and Slovakia. It includes designers, researchers, business analysts and product managers.',
+    fact: 'Veronika learned a lot from people who took the time to show her how they did things. Now she does the same for university students and colleagues.',
+    ending: 'The colleagues get a calendar invite.',
   },
   {
     id: 'torii', kind: 'torii', x: 1530, y: 990, name: 'Seaside Gate',
-    lines: ['A gate with no sign-up form. Walk right through.'],
+    lines: ['What do you mean, normal?'],
     motif: 'gate',
-    fact: 'Veronika spent a semester in Portugal studying communication design at the University of Algarve.',
+    fact: 'In Copenhagen, Veronika watched how people got around by bike. In Vietnam, she noticed how many families ran businesses together.',
+    ending: 'She likes coming home a little less sure of what’s normal.',
   },
   {
     id: 'old-olive', kind: 'bigOlive', x: 1810, y: 880, name: 'Old olive tree',
@@ -419,8 +424,10 @@ export const curiosities = [
   },
   {
     id: 'tea', kind: 'tea', x: 1590, y: 880, name: 'Tea stall',
-    lines: ['“Tea? Veronika says tea beats coffee. Every single time.”', 'A second cup. Still warm, still better than coffee.'],
+    lines: ['What if it rains?'],
     motif: 'cup',
-    fact: 'Veronika prefers tea to coffee.',
+    fact: 'Veronika’s perfect day? Good tea, a walk outdoors and a long chat with someone close.',
+    ending: 'Same plan. It takes some truly awful weather to keep her indoors with a board game or at the piano.',
+    rainyEnding: 'Yes, even in this weather.',
   },
 ];

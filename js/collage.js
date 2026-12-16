@@ -1,16 +1,16 @@
-import {quickMenu,passPrint,portrait,issuePass,directory} from './welcome.js?v=12'
-import {businessCard,bindCard} from './card.js?v=12'
-import {exhibition,titles,bindGallery} from './exhibition.js?v=10'
+import {quickMenu,passPrint,portrait,issuePass,directory} from './welcome.js?v=14'
+import {businessCard,bindCard} from './card.js?v=15'
+import {exhibition,titles,bindGallery} from './exhibition.js?v=15'
 import {paper} from './paper.js'
-import {tide,weatherLayer,bulletin} from './tide.js?v=10'
+import {tide,weatherLayer,bulletin} from './tide.js?v=14'
 import {bindGuide} from './guides.js?v=10'
-import {bindPostcard,postcard} from './postcard.js?v=12'
-import {passport,bindPass} from './stations.js?v=12'
-import {createWorld} from './explore.js?v=12'
-import {buildingsIn} from './islands.js?v=12'
+import {bindPostcard,postcard} from './postcard.js?v=15'
+import {passport,bindPass} from './stations.js?v=16'
+import {createWorld} from './explore.js?v=16'
+import {buildingsIn} from './islands.js?v=14'
 import {shoeCheck,shoeroom,names} from './feet.js?v=10'
-import {runLanding,runDeck} from './landing.js?v=12'
-import {site,studio,caseStudies as cases,places} from './content.js?v=12'
+import {runLanding,runDeck} from './landing.js?v=14'
+import {site,studio,caseStudies as cases,places} from './content.js?v=15'
 
 const wide=matchMedia('(min-width: 820px) and (min-aspect-ratio: 6/5)')
 let world=createWorld(wide.matches)
@@ -32,7 +32,7 @@ const closeMenu=quickMenu(open=>{
 let arriving=false,clearPass
 const venues={museum:['Museum','Case studies'],studio:['Studio','CV'],talks:['Stage','Talks & workshops'],bench:['Philosophical Bench','Design approach'],post:['Post office','Contact'],info:['Festival info','Island guide']}
 const guests=[
- 'I’m hiring. Two minutes, twelve tabs.',
+ 'I’m hiring. Is Veronika the one I’m looking for?',
  'I design products too. How does she work?',
  'I have a project. Is she a good fit?'
 ]

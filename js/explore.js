@@ -1,9 +1,9 @@
-import {station,islandStops} from './stations.js?v=12'
-import {geography,buildingsIn} from './islands.js?v=12'
+import {station,islandStops,tellStory,drinkCan} from './stations.js?v=16'
+import {geography,buildingsIn} from './islands.js?v=14'
 import {drawObject,printIcons,objects} from './print.js?v=12'
 import {camera} from './camera.js?v=10'
 import {pointInPoly} from './sketch.js'
-import {drawPassenger,crewReady} from './landing.js?v=12'
+import {drawPassenger,crewReady} from './landing.js?v=14'
 
 // All hit targets and coasts share the print's original pixel coordinates.
 export function createWorld(wide){
@@ -100,7 +100,7 @@ function worldHTML({state,venues}){
  }).join('')
  const objects=points.map(q=>{
   const [x,y,w]=q.pos
-  const sign=q.action==='bike'?'<span class="rental-sign" aria-hidden="true"></span>':''
+  const sign=q.id==='lighthouse'?'<span class="beacon-light" aria-hidden="true"></span>':q.action==='bike'?'<span class="rental-sign" aria-hidden="true"></span>':''
   return '<button data-find="'+q.id+'" class="find '+q.kind+(state.stamps[q.id]?' collected':'')+'" style="'+position([x,y])+';--size:'+w+'px" title="'+q.name+'" aria-label="'+q.name+'"><canvas data-art="'+q.id+'"></canvas>'+sign+'</button>'
  }).join('')
  return '<div class="ocean" aria-label="Island map. Drag to explore. Tap to travel. Use arrow keys to move."><div class="chart" style="width:'+width+'px;height:'+height+'px">'+
@@ -131,6 +131,75 @@ function drawRider(ctx,who,mode,facing,step,hop){
   drawObject(ctx,'bike',-117,-154,225,156)
  }else drawPassenger(ctx,who,0,-Math.abs(swing)*9,2*swing,.29*swing)
 }
+
+// One gesture per stop. Keep the button's hit area and bubble anchor still.
+function greet(icon,q,flavour){
+ const print=icon.querySelector('[data-art]')
+ const play=(el,frames,duration,delay=0)=>el.animate(frames,{duration,delay,easing:'steps(9)',fill:'backwards'})
+ const move=(frames,time)=>play(print,frames.map(transform=>({transform})),time)
+ function scrap(className,html){
+  const piece=document.createElement('span')
+  piece.className='scrap '+className
+  piece.setAttribute('aria-hidden','true')
+  piece.innerHTML=html
+  icon.append(piece)
+  return piece
+ }
+ function fly(piece,poses,duration,delay=0){
+  const animation=play(piece,poses.map((transform,i)=>({transform,opacity:i===poses.length-1?0:1})),duration,delay)
+  animation.onfinish=animation.oncancel=()=>piece.remove()
+ }
+ switch(q.kind){
+  case 'pumpkin':
+   move(['rotate(0)','rotate(-13deg)','rotate(9deg)','rotate(-3deg)','rotate(0)'],690)
+   break
+  case 'heartHut':{
+   // Swing out the printed door on its right hinge.
+   const door=scrap('hut-door','<canvas width="73" height="149"></canvas>')
+   door.firstChild.getContext('2d').drawImage(print,181,87,73,149,0,0,73,149)
+   const swing=play(door.firstChild,[{transform:'perspective(65px) rotateY(0)'},{transform:'perspective(65px) rotateY(113deg)',offset:.34},{transform:'perspective(65px) rotateY(115deg)',offset:.71},{transform:'perspective(65px) rotateY(0)'}],1550)
+   swing.onfinish=swing.oncancel=()=>door.remove()
+   break
+  }
+  case 'cat':{
+   // A slow blink. The cat stays put.
+   const eyes=scrap('cat-blink','')
+   const blink=play(eyes,[{opacity:0},{opacity:1,offset:.36},{opacity:1,offset:.76},{opacity:0}],680,210)
+   blink.onfinish=blink.oncancel=()=>eyes.remove()
+   break
+  }
+  case 'vending':{
+   if(!flavour)break
+   move(['translateX(0)','translateX(-3px)','translateX(4px)','translateX(-2px)','translateX(0)'],340)
+   const tin=scrap('dispense','')
+   tin.append(drinkCan(flavour))
+   fly(tin,['translateY(0)','translateY(11px)','translate(-8px,6px) rotate(-35deg)','translate(-20px,12px) rotate(-80deg)','translate(-29px,12px) rotate(-96deg)'],760,170)
+   break
+  }
+  case 'lighthouse':{
+   const light=scrap('signal','')
+   fly(light,['scale(.3)','scale(1.05)','scale(.65)','scale(1.22)','scale(1.45)'],1380)
+   break
+  }
+  case 'torii':
+   for(let i=0;i<3;i++){
+    const gull=scrap('gate-gull','<i></i>')
+    fly(gull,['translate(0,0) scale(.5)','translate(21px,-12px)','translate(56px,-18px)','translate(89px,-25px) scale(.7)'],1260,i*180)
+   }
+   break
+  case 'tea':
+   for(let i=0;i<3;i++){
+    const steam=scrap('brew','<svg viewBox="0 0 12 33"><path d="M5 32Q14 24 6 17T7 1" stroke="currentColor" fill="none" stroke-width="3"/></svg>')
+    steam.style.left=(29+i*16)+'%'
+    fly(steam,['scale(.4)','translate(-2px,-6px)','translate(2px,-17px)','translate(-5px,-26px)'],1500,i*210)
+   }
+   break
+  default:
+   move(['rotate(0)','rotate(-9deg)','rotate(5deg)','rotate(0)'],410)
+   fly(scrap('bike-bell','♪'),['scale(.6)','translate(-3px,-12px)','translateY(-21px)'],900)
+ }
+}
+
 
 function startWorld({main,state,save,go,reduce,findOnMap}){
  const $=s=>main.querySelector(s),chart=$('.chart'),ocean=$('.ocean'),rider=$('.rider'),ctx=rider.getContext('2d')
@@ -163,6 +232,7 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
  const lenses=$('.lenses')
  let drag,frame,last=0,exposure=0,noticeTimer,hopTime=0,stopped=false,loaded=false
  lenses.addEventListener('click',hide)
+ bubble.addEventListener('wheel',e=>e.stopPropagation(),{passive:true})
  ocean.addEventListener('wheel',hide,{passive:true})
  const keys=new Set(),control={w:[0,-1],a:[-1,0],s:[0,1],d:[1,0],arrowup:[0,-1],arrowdown:[0,1],arrowleft:[-1,0],arrowright:[1,0]}
  function persist(){state.wasWide=wide;state.location=pos.slice();save()}
@@ -206,7 +276,17 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
  chart.addEventListener('project',placePin)
  const nearest=()=>points.filter(q=>dist(pos,q.pos)<43||dist(pos,q.stand)<7).sort((a,b)=>dist(pos,a.pos)-dist(pos,b.pos))[0]
  let anchorIcon
- function hide(){$(".hinted")?.classList.remove("hinted");clearTimeout(noticeTimer);anchorIcon=null;bubble.hidden=true}
+ function hide(){
+  $(".hinted")?.classList.remove("hinted")
+  clearTimeout(noticeTimer)
+  anchorIcon?.querySelectorAll('.scrap').forEach(el=>el.remove())
+  anchorIcon=null;bubble.hidden=true
+ }
+ function dismiss(){
+  const target=anchorIcon,restore=bubble.contains(document.activeElement)
+  hide()
+  if(restore)target?.focus({preventScroll:true})
+ }
  function discover(q){
   face=q.pos[0]<pos[0]?-1:1
   const count=state.finds[q.id]||0
@@ -219,36 +299,34 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
   }
   paint();persist()
   const icon=$('[data-find="'+q.id+'"]')
-  if(!reduce.matches){
-   const shake=q.kind==='vending'
-   icon.animate(shake?[{translate:'0'},{translate:'-3px'},{translate:'3px'},{translate:'-2px'},{translate:'0'}]:
-    [{rotate:'0deg'},{rotate:'-12deg',translate:'0 -8px'},{rotate:'5deg'},{rotate:'0deg'}],{duration:420,easing:'steps(6)'})
-   if(shake||q.burst||q.action||q.motif==='cup'||q.motif==='pumpkin'||q.motif==='dots'){
-    const piece=document.createElement(shake?'canvas':'i')
-    if(shake){piece.width=80;piece.height=120;drawObject(piece.getContext('2d'),'can',0,0,80,120)}
-    piece.className='pop'+(shake?' can':'')
-    piece.textContent=shake?'':q.action?'♪':q.motif==='cup'?'♨':q.motif==='dots'?'3':q.motif==='pumpkin'?'…':'♥'
-    icon.append(piece)
-    const frames=shake?['translateY(0)','translateY(9px)','translate(-10px,4px) rotate(-35deg)','translate(-16px,11px) rotate(-70deg)']:
-     ['translateY(0) scale(.45)','translate(-3px,-12px)','translate(3px,-17px)','translateY(-21px)']
-    const pop=piece.animate(frames.map((transform,i)=>({transform,opacity:i===3?0:1})),{duration:1100,delay:150,easing:'steps(10)',fill:'both'})
-    pop.onfinish=()=>piece.remove()
-   }
-  }
-  bubble.innerHTML='<p></p><button aria-label="Dismiss">×</button>'
-  bubble.querySelector('p').textContent=text
+  if(!reduce.matches&&loaded)greet(icon,q)
+  bubble.innerHTML='<button aria-label="Dismiss">×</button>'
   if(q.motif){
-   const note=document.createElement('small')
-   note.textContent=q.fact
-   bubble.append(note)
+   tellStory(bubble,q,flavour=>{if(!reduce.matches&&anchorIcon===icon)greet(icon,q,flavour)})
    station(bubble,q,state,save,()=>icon.classList.add('collected'))
+  }else{
+   const status=document.createElement('p')
+   status.textContent=text
+   bubble.append(status)
   }
   bubble.hidden=false
+  bubble.scrollTop=0
   anchorIcon=icon
+  makeRoom()
   alignBubble()
-  bubble.querySelector('[aria-label=Dismiss]').onclick=hide
+  bubble.querySelector('[aria-label=Dismiss]').onclick=dismiss
   if(!q.motif)noticeTimer=setTimeout(hide,6500)
-  if(icon.matches(':focus-visible'))(bubble.querySelector('.stamp-desk button')||bubble.querySelector('button')).focus({preventScroll:true})
+  if(icon.matches(':focus-visible'))(bubble.querySelector('.vend,.stamp-desk button')||bubble.querySelector('button')).focus({preventScroll:true})
+ }
+ // Make room for the story on the closer side, keeping the stop in view.
+ function makeRoom(){
+  const frame=ocean.getBoundingClientRect(),at=anchorIcon.getBoundingClientRect()
+  const above=at.top-frame.top-36,below=lenses.offsetTop-(Math.max(at.bottom,rider.getBoundingClientRect().bottom)-frame.top)-34
+  const gap=bubble.offsetHeight-Math.max(above,below)
+  // Some objects are further out than the visitor's stopping point.
+  const pad=Math.min(46,frame.width*.11)
+  const dx=Math.min(0,at.left-frame.left-pad)+Math.max(0,at.right-frame.right+pad)
+  if(gap>0||dx)cam.pan(dx,gap>0?(above>=below?-gap:gap):0)
  }
  function alignBubble(){
   if(!anchorIcon||bubble.hidden)return
@@ -261,7 +339,7 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
     body.left+body.width*.34<frame.left+x+bubble.offsetWidth &&
     body.bottom-body.width*.81<at.top-23
   const roomBelow=Math.max(at.bottom,body.bottom)-frame.top+22+bubble.offsetHeight < lenses.offsetTop-10
-  const below=above<10 || (coversVisitor&&roomBelow)
+  const below=(above<10 && (roomBelow||at.top-frame.top<lenses.offsetTop/2)) || (coversVisitor&&roomBelow)
   bubble.classList.toggle('below',below)
   bubble.style.setProperty('--tip',clamp(anchor-x,21,bubble.offsetWidth-21)+'px')
   bubble.style.left=(x+ocean.scrollLeft)+'px'
@@ -366,10 +444,14 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
  chart.onclick=e=>{if(e.detail===0)target(e.target)}
  lenses.querySelector('.locate').onclick=()=>{hide();cam.centre(pos)}
  const events=new AbortController(),listen=(key,fn)=>window.addEventListener(key,fn,{signal:events.signal})
+ const fitStory=new ResizeObserver(()=>{
+  if(!bubble.hidden&&anchorIcon){makeRoom();alignBubble()}
+ })
+ fitStory.observe(bubble)
  listen('resize',alignBubble)
  listen('keydown',e=>{
-  if(e.key==='Escape'&&!bubble.hidden){hide();return}
-  if(e.ctrlKey||e.altKey||e.metaKey||e.target.closest('.stamp-desk,header')||!document.querySelector('#shortcuts').hidden)return
+  if(e.key==='Escape'&&!bubble.hidden){dismiss();return}
+  if(e.ctrlKey||e.altKey||e.metaKey||e.target.closest('.stamp-desk,.dispenser,header')||!document.querySelector('#shortcuts').hidden)return
   const k=e.key.toLowerCase()
   if(k==='+'||k==='-'||k==='='){hide();cam.zoom(k==='-'?-1:1);return}
   if(Object.hasOwn(control,k)){
@@ -392,7 +474,7 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
   icon.classList.add('hinted')
   icon.focus({preventScroll:true})
  }
- return {stop(){stopped=true;cam.stop();lenses.remove();events.abort();clearTimeout(noticeTimer);cancelAnimationFrame(frame);persist()}}
+ return {stop(){stopped=true;fitStory.disconnect();cam.stop();lenses.remove();events.abort();clearTimeout(noticeTimer);cancelAnimationFrame(frame);persist()}}
 }
 
 return {doors,worldHTML,startWorld,waypoints,points,clear,legal,dry,island,onLand}

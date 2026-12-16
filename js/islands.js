@@ -21,6 +21,13 @@ export function buildingsIn(root){
   if(img.complete&&img.naturalWidth&&root.isConnected)paint()
  })
 }
+// Lanterns follow the original plate coordinates through zoom and pan.
+const panes={
+ museum:'M607 343L625 341V394H607Z M629 340L646 339V394H629Z M652 338L668 337V393H652Z M699 309L719 307V392H699Z M722 306L744 304V392H722Z',
+ studio:'M242 626L298 611V705L242 707Z M304 609L358 594V703L304 705Z M425 639L438 637V700H425Z M465 632L480 630V698H465Z',
+ post:'M462 913L482 917V988H462Z M254 899L271 895V912L254 916Z M275 894L291 891V907L275 911Z',
+ info:'M1149 943L1166 942V964L1149 966Z M1170 942H1189V965H1170Z M1214 943H1239V965H1214Z'
+}
 const ground={
  studio:[-153,2,305,127],talks:[-162,4,326,137],museum:[636,481,544,155],
  post:[-149,1,295,126],info:[-158,4,316,118]
@@ -56,7 +63,12 @@ export function geography(coasts,offsets,bounds,wide){
  }
  const buildings=Object.entries(ground).map(([id,[a,b,d,e]],i)=>{
   const left=a-x+offsets[i][0],top=b-e-y+offsets[i][1]
-  return '<canvas class="local-photo" data-building="'+id+'" style="left:'+left+'px;top:'+top+'px;width:'+d+'px;height:'+e+'px"></canvas>'
+  const style='left:'+left+'px;top:'+top+'px;width:'+d+'px;height:'+e+'px'
+  const lamps=panes[id]?'<svg aria-hidden="true" class="window-light" style="'+style+'" viewBox="'+plates[id].join(' ')+'"><path d="'+panes[id]+'"/></svg>':''
+  return '<canvas class="local-photo" data-building="'+id+'" style="'+style+'"></canvas>'+lamps
  })
- return '<svg class="sea" aria-hidden="true" viewBox="'+bounds.join(' ')+'"><path stroke="#fff2dc" stroke-width="3.7" fill="none" stroke-dasharray="14 10" d="'+routes[+wide]+'"/><g fill="#f8eddd">'+land+'</g>'+harbour()+'<g transform="translate(1147 510) skewY(-4)" fill="#291e19"><path d="M4 3H92L90 10H6ZM5 13H90L89 20H6ZM0 25H95V33H0ZM8 29H15L12 48H5ZM79 30H86L90 48H83Z"/><path stroke="#271e16" stroke-width="4" d="M11 3L13 28M83 3L81 28"/></g></svg>'+buildings.join('')
+ return '<svg class="sea" aria-hidden="true" viewBox="'+bounds.join(' ')+'"><g class="sea-rain" fill="none" stroke="#fff7df" stroke-width="1.7">'+
+  Array.from({length:110},(_,i)=>'<ellipse cx="'+(x+(i*311)%w)+'" cy="'+(y+(i*1297)%h)+'" rx="14" ry="3.7" style="animation-delay:-'+((i*37)%140)/100+'s"/>').join('')+
+  '</g><g class="sea-fog" fill="#fff3db">'+Array.from({length:20},(_,i)=>'<path transform="translate('+(x+((i*421)%w)-94)+' '+(y+((i*277)%h))+') scale('+(1+i%3*.55)+')" d="M0 4L32 1 36 -2 73 -4 96 -9 114 -7 129 -1 174 1 192 3 127 4 120 6 62 5 41 7Z"/>').join('')+
+  '</g><path stroke="#fff2dc" stroke-width="3.7" fill="none" stroke-dasharray="14 10" d="'+routes[+wide]+'"/><g fill="#f8eddd">'+land+'</g>'+harbour()+'<g transform="translate(1147 510) skewY(-4)" fill="#291e19"><path d="M4 3H92L90 10H6ZM5 13H90L89 20H6ZM0 25H95V33H0ZM8 29H15L12 48H5ZM79 30H86L90 48H83Z"/><path stroke="#271e16" stroke-width="4" d="M11 3L13 28M83 3L81 28"/></g></svg>'+buildings.join('')
 }

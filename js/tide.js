@@ -1,9 +1,16 @@
-import {sky,startSky,drawSky} from './sky.js?v=10'
+import {sky,startSky,precipitation} from './sky.js?v=14'
+import {stock} from './paper.js'
 
 const motion=matchMedia('(prefers-reduced-motion: reduce)')
 let repaint=()=>{}
 function report(){
- document.documentElement.dataset.phase=sky.phase
+ const root=document.documentElement
+ if(root.dataset.phase!==sky.phase){
+  root.dataset.phase=sky.phase
+  // Only the sea changes ink at night. Keep printed passes and controls cobalt.
+  root.style.setProperty('--ocean',sky.phase==='night'?'url('+stock('#102080').toDataURL()+')':'var(--sea-ink)')
+ }
+ root.dataset.weather=sky.kind
  document.querySelectorAll('[data-forecast]').forEach(label=>{
   const kind=sky.available||sky.forced?sky.kind:'unknown'
   label.querySelector('span').textContent=kind==='unknown'?'Weather unavailable':sky.label.split(' · ')[0]
@@ -36,50 +43,32 @@ export function weatherLayer(main){
  veil.className='air';veil.setAttribute('aria-hidden','true')
  if(map)map.append(veil)
  else scene.after(veil)
- let timer,lights=[],dirty=true,raf
- const chart=main.querySelector('.chart')
- const buildings=Array.from(main.querySelectorAll('.local-photo,.find.lighthouse,.rider'))
- function position(){dirty=true}
+ let timer
  function paint(){
   clearTimeout(timer)
   if(document.hidden)return
   const w=veil.width,h=veil.height
   c.clearRect(0,0,w,h)
-  if(dirty){
-   const b=veil.getBoundingClientRect()
-   lights=map?buildings.map(el=>{
-    const rect=el.getBoundingClientRect()
-    return {x:rect.left-b.left+rect.width*.5,y:rect.top-b.top+rect.height*.56,r:Math.max(rect.width*.83,62)}
-   }):[{x:w*.72,y:h*.59,r:w*.5}]
-   dirty=false
-  }
-  c.save()
+  if(!['rain','snow'].includes(sky.kind))return
   c.globalAlpha=map?.54:.41
-  drawSky(c,w,h,.075,lights,motion.matches)
-  c.restore()
-  if(!motion.matches&&['rain','snow'].includes(sky.kind))timer=setTimeout(paint,85)
- }
- function update(){
-  dirty=true
-  if(sky.phase==='night'&&!raf)raf=requestAnimationFrame(()=>{raf=null;paint()})
+  precipitation(c,w,h,.075,motion.matches)
+  if(!motion.matches)timer=setTimeout(paint,85)
  }
  function resize(){
   veil.width=scene.clientWidth;veil.height=scene.clientHeight
-  dirty=true;paint()
+  paint()
  }
  const observer=new ResizeObserver(resize)
  observer.observe(scene)
- chart?.addEventListener('project',update)
  motion.addEventListener('change',paint)
  document.addEventListener('visibilitychange',paint)
- repaint=()=>{position();paint()}
+ repaint=paint
  resize();report()
  return ()=>{
   repaint=()=>{}
-  clearTimeout(timer);cancelAnimationFrame(raf);observer.disconnect()
+  clearTimeout(timer);observer.disconnect()
   motion.removeEventListener('change',paint)
   document.removeEventListener('visibilitychange',paint)
-  chart?.removeEventListener('project',update)
   veil.remove()
  }
 }

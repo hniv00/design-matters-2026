@@ -1,7 +1,7 @@
 // The same pass is handed over at the pier and tucked away in Menu.
 export function passPrint(name,who){
  const front=who===undefined
- const notes=['Hiring. Twelve tabs open.','Curious about the process.','Looking for a designer.']
+ const notes=['Hiring for my team.','Curious about the process.','Looking for a designer.']
  return `<div class="pass-print">
    <div><strong>${front?'Festival pass':name}</strong><span>${front?name:notes[who]}</span></div>
    <div class="idphoto"><canvas width="288" height="288" aria-hidden="true"></canvas></div>

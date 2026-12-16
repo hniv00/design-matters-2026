@@ -1,4 +1,4 @@
-import {site} from './content.js?v=12'
+import {site} from './content.js?v=15'
 
 // Deliberately keep the unsent note in memory only.
 let draft='',reply='',sending=false,notice=''

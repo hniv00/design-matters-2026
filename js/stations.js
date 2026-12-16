@@ -1,4 +1,5 @@
-import {curiosities} from './content.js?v=12'
+import {objects,drawObject} from './print.js?v=12'
+import {curiosities} from './content.js?v=15'
 import {stampSVG} from './imprint.js?v=12'
 
 // The same stops drive the chart, keyboard travel, hints and stamp count.
@@ -27,6 +28,93 @@ function impression(q,date){
  const n=stations.indexOf(q)
  return stampSVG(q,date,{ink:date?(n%2?'#b32c13':'#0d37ad'):'#554b40',tilt:date?(n*7%17)-8:0,o:date ? .95 : .33})
 }
+// One complimentary festival token per drink. No balance or stamp required.
+const drinks={peach:'Peach Juice',pocari:'POCARI SWEAT'}
+export function drinkCan(flavour){
+ const can=document.createElement('span')
+ can.className='drink-can '+flavour
+ can.setAttribute('aria-hidden','true')
+ can.innerHTML='<canvas width="170" height="260"></canvas><b>'+drinks[flavour].split(' ').join('<br>')+'</b>'
+ const draw=()=>drawObject(can.firstChild.getContext('2d'),'can',0,0,170,260)
+ const sheet=objects()
+ if(sheet.complete&&sheet.naturalWidth)draw()
+ else sheet.decode().then(draw).catch(()=>{})
+ return can
+}
+
+function vending(story,onVend){
+ const unit=document.createElement('div')
+ unit.className='dispenser'
+ unit.setAttribute('role','group')
+ unit.setAttribute('aria-label','Pick a drink. One festival token each.')
+ unit.innerHTML='<div class="chute" aria-hidden="true"></div><div class="vending-status" role="status"></div>'
+ const tray=unit.firstChild,status=unit.lastChild
+ function coin(){
+  const token=document.createElement('span')
+  token.className='coin'
+  token.innerHTML='1<b>Token</b>'
+  tray.replaceChildren(token)
+  return token
+ }
+ coin()
+ for(const [flavour,name] of Object.entries(drinks)){
+  const pick=document.createElement('button')
+  pick.className='vend '+flavour
+  pick.setAttribute('aria-label','Get '+name+' for one token')
+  pick.textContent=name
+  pick.onclick=()=>{
+   if(unit.hasAttribute('aria-busy'))return
+   const token=coin()
+   status.textContent=''
+   function release(){
+    if(!unit.isConnected)return
+    unit.removeAttribute('aria-busy')
+    const drink=drinkCan(flavour)
+    tray.replaceChildren(drink)
+    setTimeout(()=>{if(drink.isConnected)coin()},3200)
+    status.textContent=name+' dispensed. One token used.'
+    onVend?.(flavour)
+   }
+   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return release()
+   unit.setAttribute('aria-busy','true')
+   const pay=token.animate([
+    {transform:'translateY(0)'},{transform:'translateY(-4px) rotate(12deg)',offset:.28},
+    {transform:'translateY(2px) scaleX(.24)',offset:.6},{transform:'translateY(64px) scaleX(.24)'}
+   ],{duration:470,easing:'steps(8)',fill:'forwards'})
+   pay.onfinish=pay.oncancel=release
+  }
+  unit.insertBefore(pick,status)
+ }
+ story.append(unit)
+}
+
+// On the map and in the pass, print the same story from the same copy.
+export function tellStory(root,q,onVend){
+ const story=document.createElement('article')
+ story.className='island-story'
+ const title=document.createElement('h3')
+ title.textContent=q.lines[0]
+ story.append(title)
+ function paragraph(copy,kind=''){
+  const p=document.createElement('p')
+  p.className=kind
+  p.textContent=copy
+  story.append(p)
+ }
+ paragraph(q.fact)
+ paragraph(q.ending,q.rainyEnding?'fair-weather':'')
+ if(q.motif==='can')vending(story,onVend)
+ if(q.rainyEnding){
+  paragraph(q.rainyEnding,'wet-weather')
+  const menu=document.createElement('div')
+  menu.className='tea-order'
+  menu.innerHTML='<b>Matcha latte</b><span>No syrup. No sugar.<br>Absolutely no coffee.</span>'
+  story.append(menu)
+ }
+ root.append(story)
+}
+
+
 function slot(q,state){
  const seen=state.finds[q.id]||state.stamps[q.id]
  const date=state.stamps[q.id]
@@ -57,7 +145,8 @@ export function bindPass(root,state,save){
   book.querySelectorAll('[data-print]').forEach(el=>el.setAttribute('aria-expanded',String(!was&&el===button)))
   note.remove()
   if(was)return
-  note.innerHTML='<strong>'+q.name+'</strong><p>'+q.fact+'</p>'
+  note.replaceChildren()
+  tellStory(note,q)
   if(!state.stamps[q.id])station(note,q,state,save,()=>{
    button.querySelector('svg').outerHTML=impression(q,state.stamps[q.id])
    button.classList.add('printed')

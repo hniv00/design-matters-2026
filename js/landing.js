@@ -1,6 +1,42 @@
 import {loadPlate} from './print.js?v=12'
 import {cast,wardrobe} from './feet.js?v=10'
-import {stock,redInk,blueInk,mountains} from './paper.js'
+import {stock,redInk,mountains} from './paper.js'
+import {sky} from './sky.js?v=14'
+
+// Wind speed is in km/h. Keep the ferry's timing independent of the gusts.
+const breezy=()=>sky.wind>=19||sky.kind==='rain'
+function discPrint(c,x,y,r){
+ c.save()
+ c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.clip()
+ c.fillStyle=c.createPattern(stock(sky.phase==='night'?'#ffdfaa':redInk),'repeat')
+ c.fillRect(x-r,y-r,2*r,2*r);c.restore()
+}
+function seaMarks(c,f,x,y,w,h){
+ if(!w||!h)return
+ c.save()
+ if(sky.kind==='rain'){
+  c.strokeStyle='#fff4dd';c.lineWidth=Math.max(.85,h/180)
+  for(let i=0;i<Math.ceil(w/40);i++){
+   const tick=f+i*7,t=tick%11/11,k=Math.floor(tick/11)
+   const rx=x+((i*173+97*k)%w),ry=y+((i*53+23*k)%h)
+   c.globalAlpha=.72*(1-t)
+   c.beginPath();c.ellipse(rx,ry,2+t*13,1+t*2.6,-.05,.1,5.7);c.stroke()
+  }
+ }
+ if(sky.kind==='fog'||sky.kind==='cloudy'){
+  const fog=sky.kind==='fog'
+  c.fillStyle=fog?'#fff5df':'#8c8987'
+  for(let i=0;i<(fog?5:3);i++){
+   const u=x+((i*283+f*(1+i%2))%(w+210))-140
+   c.globalAlpha=fog?.68:.45
+   c.save();c.translate(u,y+(fog?i*11:-23-i*17))
+   c.scale(.75+(i%3)*.36,fog?.84:1.25)
+   c.fill(new Path2D('M0 4L32 1 36 -2 73 -4 96 -9 114 -7 129 -1 174 1 192 3 127 4 120 6 62 5 41 7Z'))
+   c.restore()
+  }
+ }
+ c.restore()
+}
 
 const crew=()=>document.getElementById('cast')
 export const crewReady=()=>Promise.all([crew().decode(),wardrobe().decode()])
@@ -88,23 +124,23 @@ export function runLanding(canvas,n,onEnd,display){
  const disc=(x,y,r,color)=>{c.beginPath();c.arc(x,y,r,0,2*Math.PI);c.fillStyle=color;c.fill()}
  function flag(x,y,size,f){
   rect(x-2,y,4,size,black)
-  let flap=[0,-5,-9,-3,3,6,2][f%7]
+  let flap=[0,-5,-9,-3,3,6,2][(breezy()?2*f:f)%7]*(breezy()?1.35:1)
   fill('M'+x+' '+y+'l-34 '+(4+flap)+' -42 '+(16-flap*1.35)+' 45 '+(3+flap)+' 31 '+(6-flap)+'Z',red)
  }
- let left=0,span=600,edge=600,sun,sea
+ let left=0,span=600,edge=600
  function horizon(f){
   rect(left-1,0,span+2,860,paper)
-  if(!sun){sun=c.createPattern(stock(redInk),'repeat');sea=c.createPattern(stock(blueInk),'repeat')}
-  c.save();c.beginPath();c.arc(457,193,Math.min(270,span*.29),0,7);c.clip()
-  rect(left-1,0,span+2,390,sun);c.restore()
+  discPrint(c,457,sky.phase==='dusk'?319:193,sky.phase==='night'?71:Math.min(270,span*.29))
   mountains(c,edge+3,355,Math.min(span*1.1,1290))
   for(let i=0;i<3;i++){
    let bx=(span>970?260:100)+f*5+i*53,by=173+i*22-Math.round(18*Math.sin(f*.14+i)),tilt=[-7,-3,0,5,0,-3][(f+i)%6]
    fill('M'+bx+' '+by+'l-18 '+tilt+' 16 '+(tilt*-1+6)+' 22 '+(tilt-7)+' -21 '+(2-tilt)+'Z',black)
   }
-  rect(left-1,354,span+2,510,sea)
+  // The page's single sheet of blue ink continues beneath the controls.
+  c.clearRect(left-1,354,span+2,510)
+  seaMarks(c,f,left,354,span,395)
   for(let i=0;i<span/13;i++){
-   let x=left+(i*117+span+100-(f*(1+i%3))%span)%(span+100)-55,y=369+i*37%392
+   let x=left+(i*117+span+100-(f*(1+i%3)*(breezy()?2:1))%span)%(span+100)-55,y=369+i*37%392
    c.globalAlpha=i%3?.55:.85
    fill('M'+x+' '+y+'l'+(15+i%5*12)+' -2 -5 3 -22 1Z',i%3?'#97b4ef':paper)
   }
@@ -136,6 +172,10 @@ export function runLanding(canvas,n,onEnd,display){
   fill('M389 603L449 574 620 576 610 608 390 616Z',c.createPattern(stock('#cabca7'),'repeat'))
   stroke('M392 605L609 598M390 624L616 618','#ada798',3)
   for(let i=0;i<6;i++)stroke('M'+(392+44*i)+' 605l39 -30',black,1.4)
+  if(sky.kind==='rain'){
+   fill('M417 597L482 585 523 586 475 596Z M511 601L573 588 592 589 555 599Z','#fdf7e396')
+   stroke('M469 587l11 -2 M522 594l15 -2 M424 595l12 -1',paper,2)
+  }
   rect(554,558,15,37,black);rect(546,557,31,9,black)
  }
  // Register the deck at the passenger’s feet. The plate rolls as a single print.
@@ -272,7 +312,7 @@ export function runDeck(canvas,reduce){
  }
  let w,h,wide,scale,timer,f=0,stopped=false,focus=-1,ready=false
  const vessel=loadPlate('ferry-print')
- let base,stature,water,ship,centres
+ let base,stature,water,ship,centres,phase
  function size(){
   if(!ready||stopped)return
   w=root.clientWidth;h=root.clientHeight
@@ -284,11 +324,10 @@ export function runDeck(canvas,reduce){
   water=Math.round(h*(wide?.375:.409))
   s.fillStyle='#f8eddd';s.fillRect(0,0,w,h)
   const r=wide?Math.min(w*.224,h*.39):Math.min(w*.373,h*.205)
-  s.save();s.beginPath();s.arc(w*(wide?.809:.887),h*(wide?.273:.258),r,0,7);s.clip()
-  s.fillStyle=s.createPattern(stock(redInk),'repeat');s.fillRect(0,0,w,h)
-  s.restore()
+  phase=sky.phase
+  discPrint(s,w*(wide?.809:.887),phase==='dusk'?water-r*.17:h*(wide?.273:.258),phase==='night'?r*.5:r)
   mountains(s,w+1,water,wide?Math.min(w*.411,h*.72):w*.65)
-  s.fillStyle=s.createPattern(stock(blueInk),'repeat');s.fillRect(0,water,w,h)
+  s.clearRect(0,water,w+1,h)
   // The cutouts share their centres with their clickable captions.
   const row=targets[0].parentElement
   centres=targets.map(b=>row.offsetLeft+b.offsetLeft+b.offsetWidth/2)
@@ -302,11 +341,14 @@ export function runDeck(canvas,reduce){
  }
  function paint(){
   if(!w||stopped)return
-  c.setTransform(1,0,0,1,0,0);c.drawImage(scene,0,0)
+  if(phase!==sky.phase)return size()
+  c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,canvas.width,canvas.height);c.drawImage(scene,0,0)
   c.setTransform(scale,0,0,scale,0,0)
+  const gust=!reduce.matches&&breezy()?Math.sin(f*.19)*.013:0
+  seaMarks(c,f,0,water,w,Math.max(1,base-water))
   c.fillStyle='#fff9ea99'
   for(let i=0;i<(stature<185?9:19);i++){
-   const x=(wide?w*.38:0)+(((i*97-f*(1+i%3)*1.6)%(w*.99)+w*.99)%(w*.99))
+   const x=(wide?w*.38:0)+(((i*97-f*(1+i%3)*(breezy()?2.65:1.6))%(w*.99)+w*.99)%(w*.99))
    const y=water+(wide?19:50)+(i*37.67)%Math.max(4,base-water-53)
    c.fillRect(x,y,9+i*19%29,i%2?1:1.6)
   }
@@ -331,9 +373,9 @@ export function runDeck(canvas,reduce){
   const tap=beat(49,4,7)+beat(49,43,6)
   const sway=beat(91,40,52),look=beat(78,57,22)
   const poses=[
-   {lean:.083+.035*tap+.052*hover(0),tap:.045*tap,shift:7+3*tap,dip:-3*tap},
-   {lean:-.06+.052*sway+.083*hover(1),shift:-10+17*sway,dip:5*sway},
-   {lean:.017-.052*look-.039*hover(2),shift:10-7*look,dip:-3*look}
+   {lean:.083+gust+.035*tap+.052*hover(0),tap:.045*tap,shift:7+3*tap,dip:-3*tap},
+   {lean:-.06+gust*.76+.052*sway+.083*hover(1),shift:-10+17*sway,dip:5*sway},
+   {lean:.017+gust*.62-.052*look-.039*hover(2),shift:10-7*look,dip:-3*look}
   ]
   // The deck rises towards the bow. Anchor each shadow at the same
   // height as its shoes, before applying the common pitch and roll.
@@ -364,9 +406,11 @@ export function runDeck(canvas,reduce){
   paint()
   if(!reduce.matches){f++;timer=setTimeout(loop,100)}
  }
+ const light=new MutationObserver(()=>{if(ready&&reduce.matches)size()})
+ light.observe(document.documentElement,{attributes:true,attributeFilter:['data-phase','data-weather']})
  const observer=new ResizeObserver(size)
  observer.observe(root)
  document.addEventListener('visibilitychange',loop);reduce.addEventListener('change',loop)
  Promise.all([crewReady(),vessel.decode()]).then(()=>{if(!stopped){ready=true;size();loop()}})
- return {stop(){stopped=true;clearTimeout(timer);observer.disconnect();document.removeEventListener('visibilitychange',loop);reduce.removeEventListener('change',loop)}}
+ return {stop(){stopped=true;clearTimeout(timer);observer.disconnect();light.disconnect();document.removeEventListener('visibilitychange',loop);reduce.removeEventListener('change',loop)}}
 }

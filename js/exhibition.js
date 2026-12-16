@@ -1,5 +1,5 @@
 import {guide} from './guides.js?v=9'
-import {caseStudies} from './content.js?v=9'
+import {caseStudies} from './content.js?v=15'
 import {caseDetails} from './cases.js'
 
 export const titles=['AdIntelligence','Nordic bank','eGov justice','Mingly']

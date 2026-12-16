@@ -18,7 +18,7 @@ const KIND = (code) =>
 
 const LABEL = { clear: 'Clear sky', cloudy: 'Cloudy', fog: 'Foggy', rain: 'Rain', snow: 'Snow' };
 
-export const sky = { available: false, kind: 'clear', phase: 'day', label: '', forced: false };
+export const sky = { available: false, wind: 0, kind: 'clear', phase: 'day', label: '', forced: false };
 
 function phaseOf(h) {
   if (h >= 21 || h < 5) return 'night';
@@ -62,14 +62,16 @@ export async function startSky(onChange) {
     const ctrl = new AbortController();
     const timeout = setTimeout(() => ctrl.abort(), 6000);
     try {
-      const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=weather_code`, { signal: ctrl.signal });
+      const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=weather_code,wind_speed_10m`, { signal: ctrl.signal });
       if (!r.ok) throw Error('Weather unavailable');
       const j = await r.json();
       if (!Number.isInteger(j.current?.weather_code)) throw Error('Missing observation');
       sky.available = true;
       sky.kind = KIND(j.current.weather_code);
+      sky.wind = j.current.wind_speed_10m || 0;
     } catch {
       sky.available = false;
+      sky.wind = 0;
       sky.kind = 'clear';
     } finally {
       clearTimeout(timeout);
@@ -146,7 +148,14 @@ export function drawSky(c, w, h, dt, lights, reduced) {
       c.fillRect(0, 0, w, h);
     }
   }
-  // rain and snow
+  c.restore();
+  precipitation(c,w,h,dt,reduced);
+}
+
+// The collage uses the same drops as the original game on unfiltered paper.
+export function precipitation(c,w,h,dt,reduced) {
+  const {kind}=sky;
+  c.save();
   if ((kind === 'rain' || kind === 'snow') && !reduced) {
     const want = Math.round((w * h) / (kind === 'rain' ? 5000 : 9000));
     while (drops.length < want) drops.push({ x: Math.random() * w, y: Math.random() * h, v: 0.6 + Math.random() * 0.6, p: Math.random() * 6 });
@@ -166,7 +175,7 @@ export function drawSky(c, w, h, dt, lights, reduced) {
         d.p += dt;
         d.x += Math.sin(d.p) * 20 * dt;
       }
-      if (d.y > h + 20) {
+      if (d.y > h + 20 || d.x > w + 110) {
         d.y = -20;
         d.x = Math.random() * (w + 100);
       }
