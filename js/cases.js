@@ -234,10 +234,11 @@ export const caseDetails = {
     reflection: "One more useful thing Veronika learned was how easily a service problem can be mistaken for a design problem. A customer might leave a poor rating in an online banking portal because nobody has called them back about their mortgage application, even if the portal itself is well designed. And that’s a different problem to tackle.",
   },
   egov: {
-    headline: "Architecting the UX for a national justice system's <em>digital</em> transformation.",
-    intro: "A <strong>Middle Eastern government ministry</strong> set out to bring its entire justice system online — end-to-end digital courts with national digital-identity integration. With a programme already in flight, Veronika’s team was brought in to lead the UX design and architecture — working alongside another vendor to shape a complex public-serving product.",
-    facts: [["Sector", "Public sector · GovTech · LegalTech"], ["Platform", "eGov portal · internal + citizen-facing"], ["Surface", "Service blueprints · RTL system · IA"], ["Duration", "Oct 2024 – Sep 2025"], ["Type", "Client project"]],
-    heroCaption: "Presented heavily anonymised; all visuals abstracted.",
+    headline: "Designing digital court services for a national justice system.",
+    intro: "A <strong>Middle Eastern government ministry</strong> set out to bring its entire justice system online. Citizens would be able to handle legal matters remotely using their national digital identity. They could even get married online.",
+    introMore: "Veronika’s team joined an ongoing programme to lead the UX design and architecture of the portal, working alongside another vendor. Veronika took responsibility for several of its most complex services.",
+    facts: [["Sector", "Public sector · GovTech · LegalTech"], ["Platform", "Government web portal for citizens and government staff"], ["Scope", "Service design · Information architecture · Right-to-left design system"], ["Duration", "Oct 2024 – Sep 2025"], ["Type", "Client project"]],
+    heroCaption: "Project details have been anonymised.",
     parts: [
       {
         title: "The challenge",
@@ -245,47 +246,54 @@ export const caseDetails = {
           {
             type: 'cards',
             cards: [
-              { title: "A multi-vendor programme", html: "More than one vendor was building the portal. Much of the job was aligning on direction, communicating design decisions clearly across teams, and keeping the experience consistent." },
-              { title: "Genuinely zero-to-one", html: "Not digitising PDFs: executing complex, multi-party life events using national digital identity, with no precedent to borrow from." },
-              { title: "Deep systemic complexity", html: "One module spanned intersecting roles — a translator with a clerk, a citizen, a family member and a judge inside one digital court case. The system logic had to be mapped exactly first." },
-              { title: "A full Right-to-Left shift", html: "Every workflow designed in Arabic. This required a complete mirroring of standard LTR interaction patterns, not just a cosmetic flip." },
+              { title: "A multi-vendor programme", html: "Different teams were responsible for different parts of the portal. They had to agree on how the services would work together and make sure citizens could move between them without having to learn a new interface each time." },
+              { title: "Getting married online", html: "How do you take a legally binding process that traditionally requires people to be physically present and make it possible to complete entirely online? This work was not simply about digitising PDFs. And there was no precedent to borrow from." },
+              { title: "Deep systemic complexity", html: "A single court case could involve a citizen, a family member, a translator, a clerk and a judge. Each had different permissions and responsibilities. What one person could do often depended on what someone else had already done." },
+              { title: "Designing for Arabic", html: "The entire portal was designed in Arabic. Working with a right-to-left interface meant reconsidering familiar interaction patterns, from navigation and layouts to the way people progressed through a form." },
             ],
           },
+          { type: 'pull', html: "Who can do what, in which order, and what happens if someone can’t complete their part?" },
         ],
       },
       {
-        title: "Selected work",
+        title: "Some of what Veronika worked on",
         blocks: [
           {
             type: 'work',
-            kicker: "Foundations",
-            title: "UX mapping &amp; RTL design system",
-            interests: ["service-design", "design-system", "govtech"],
-            paras: [
-              "Discovery was heavy service mapping, role modelling and edge-case analysis before any UI. She worked with her team’s <em>business analysts</em>, in constant communication with another design team and analysts from the other vendor and product owners on the client side. In parallel, the team built a scalable <em>Right-to-Left design system</em> to modern enterprise standards: Arabic typography, grid and fully mirrored interactive components.",
-            ],
-            image: { src: "assets/projects/gov-work1.webp", alt: "LTR-vs-RTL component comparison (abstracted)" },
-          },
-          {
-            type: 'work',
-            kicker: "Systems",
-            title: "Complex judicial-services workflows",
+            title: "Mapping judicial services",
             interests: ["service-design", "govtech"],
             paras: [
-              "Her team owned several judicial-services modules built on complex, multi-role workflows, where legal professionals, citizens and court staff all act together. They produced <em>hybrid system-and-journey maps</em> that made the logic legible to stakeholders.",
-              "An example module is the <em>“online marriage”</em>. Such a flow requires digital-identity verification, secure document submission and asynchronous judicial approvals, turning a paper-heavy, in-person process into a coherent remote service while preserving its legal weight.",
+              "Veronika worked closely with business analysts to map out the services she was responsible for. She combined user journeys with system logic in a single diagram, showing what each person could do, what the system needed to check and how the different journeys intersected.",
             ],
-            image: { src: "assets/projects/gov-work2.webp", alt: "Hybrid system-and-journey map — branching across roles (abstracted)" },
+            image: { src: "assets/projects/gov-work2.webp", alt: "Mapping user journeys and system logic across roles" },
           },
           {
             type: 'work',
-            kicker: "Collaboration",
-            title: "Cross-cultural &amp; cross-vendor diplomacy",
+            interests: ["service-design", "govtech"],
+            paras: [
+              "Take the online marriage service, for example. Both partners had to verify their identities and submit documents securely. A judge could review and approve the application at a later point.",
+              "The design had to account for what each person could see and do at every stage, including the time they spent waiting for someone else to act. The aim was to turn an in-person process into a remote service while preserving its legal weight.",
+            ],
+            image: { src: "assets/projects/gov-work3.webp", alt: "An online marriage ceremony conducted through the portal" },
+          },
+          {
+            type: 'work',
+            title: "A right-to-left design system",
+            interests: ["design-system", "govtech"],
+            paras: [
+              "Together with the other design team, Veronika worked on the portal’s right-to-left design system, including Arabic typography, grids and interactive components.",
+              "She also helped define reusable patterns for entire pages and sections so that teams designing new services could build on decisions already made elsewhere in the portal.",
+            ],
+            image: { src: "assets/projects/gov-work1.webp", alt: "The portal’s right-to-left interface" },
+          },
+          {
+            type: 'work',
+            title: "Working across teams and cultures",
             interests: ["facilitation"],
             paras: [
-              "A programme like this is as much soft skill as craft: coordinating with the other vendor on the build, <em>translating UX rationale into plain business value</em>, adapting to distinct business etiquettes, and consistently advocating for the end user.",
+              "Veronika worked with designers, business analysts and product owners from both vendors. The teams came from different cultural backgrounds, so the work called for soft skills as much as design craft. She had to adapt to different communication styles and expectations around business etiquette.",
+              "Part of her job was explaining the business value of UX decisions in plain language. What would each decision mean for citizens using the service? How would it affect the work of government staff?",
             ],
-            image: { src: "assets/projects/gov-work3.webp", alt: "Cross-vendor alignment — stakeholder map (abstracted)" },
           },
         ],
       },
@@ -295,16 +303,17 @@ export const caseDetails = {
           {
             type: 'list',
             items: [
-              "<strong>Brought UX maturity to a high-stakes national programme</strong> — established rigorous service mapping and user-centred design on a system the public would depend on.",
-              "<strong>Architected the ministry's flagship services</strong> — delivered the foundational UX for its most ambitious goals, including the fully remote, digital-identity-based online marriage module.",
-              "<strong>Untangled complex operational workflows</strong> — turned intricate, multi-role judicial-services journeys into predictable UI flows designed to cut manual processing for government staff.",
-              "<strong>Enhanced the RTL design system</strong> — extended its components and established reusable page- and section-level patterns that gave the portal a consistent foundation for future modules.",
+              "<strong>Brought UX maturity to a high-stakes national programme</strong>. Established rigorous service mapping and user-centred design on a system the public would depend on.",
+              "<strong>The team designed several fully remote judicial services</strong>, including a way for couples to get married online using their national digital identities.",
+              "<strong>The team designed workflows intended to reduce manual processing</strong> for government staff, accounting for the different roles and permissions involved in each case.",
+              "<strong>The design system grew beyond individual components.</strong> Teams could reuse entire page layouts and sections when designing new services.",
             ],
           },
         ],
       },
     ],
-    learned: "Designing complex systems is one challenge; doing it inside a politically sensitive, <em>multi-vendor national programme</em> is another one.",
+    learned: "Designing complex systems for an Arabic-speaking audience is one challenge. Doing it inside a politically sensitive, <em>multi-vendor national programme</em> is another one.",
+    reflection: "She learned how much the quality of a design can depend on the relationships between the people working on it, especially when they come from different companies and cultural backgrounds.",
   },
   mingly: {
     headline: "Connection for everyone — a dating app that's <em>accessible</em> by default.",

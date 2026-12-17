@@ -1,7 +1,7 @@
-import {guide,bindGuide} from './guides.js?v=23'
+import {guide,bindGuide} from './guides.js?v=24'
 export {bindGuide}
 import {caseStudies} from './content.js?v=23'
-import {caseDetails} from './cases.js?v=23'
+import {caseDetails} from './cases.js?v=24'
 
 export const titles=['AdIntelligence','Nordic bank','eGov justice','Mingly']
 const number=n=>String(n+1).padStart(2,'0')
@@ -52,13 +52,14 @@ export function exhibition(i){
   if(b.type==='pull')return '<blockquote>'+b.html+'</blockquote>'
   if(b.type==='list')return list(b.items)
   const art=b.image?mounted(b.image.src,b.image.alt,++n,b.image.alt):''
-  return '<div class="piece"><h3>'+b.title+'</h3>'+b.paras.map(p=>'<p>'+p+'</p>').join('')+art+'</div>'
+  const heading=b.title?'<h3>'+b.title+'</h3>':''
+  return '<div class="piece">'+heading+b.paras.map(p=>'<p>'+p+'</p>').join('')+art+'</div>'
  }
  const walls=d.parts.map((part,k)=>`<section class="wall" tabindex="-1">
   <h2>${part.title}</h2>${part.blocks.map(block).join('')}</section>`).join('')
  return `<div class="exhibition" data-show="${i}">
   <div class="show-poster">
-   <div class="show-intro"><h1>${titles[i]}</h1><p>${d.intro}</p></div>
+   <div class="show-intro"><h1>${titles[i]}</h1><p>${d.intro}</p>${d.introMore?'<p>'+d.introMore+'</p>':''}</div>
    ${mounted(item.image,item.imageAlt,0,d.heroCaption,true)}
   </div>
   <div class="on-view">
