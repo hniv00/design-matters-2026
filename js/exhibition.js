@@ -1,7 +1,7 @@
-import {guide,bindGuide} from './guides.js?v=22'
+import {guide,bindGuide} from './guides.js?v=23'
 export {bindGuide}
-import {caseStudies} from './content.js?v=22'
-import {caseDetails} from './cases.js?v=21'
+import {caseStudies} from './content.js?v=23'
+import {caseDetails} from './cases.js?v=23'
 
 export const titles=['AdIntelligence','Nordic bank','eGov justice','Mingly']
 const number=n=>String(n+1).padStart(2,'0')
@@ -70,7 +70,7 @@ export function exhibition(i){
     ${guide(item)}
    </aside>
    <article>${walls}
-    <h2>What she learned</h2><p>${d.learned}</p>
+    <h2>What she learned</h2><p>${d.learned}</p>${d.reflection?'<p>'+d.reflection+'</p>':''}
    </article>
   </div>
   <footer class="exit"><button data-go="museum">← All exhibitions</button>

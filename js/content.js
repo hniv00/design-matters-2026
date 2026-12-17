@@ -260,7 +260,7 @@ export const caseStudies = [
     short: 'Nordic bank', // on the passport stamp
     title: 'Nordic banking system',
     year: '2022 – 2024',
-    role: 'Lead UX Designer (sole designer)',
+    role: 'Lead UX Designer (sole designer on the project)',
     tags: ['Fintech', 'A/B testing', 'Accessibility'],
     color: '#A9B6EE',
     image: 'assets/projects/nb-hero.webp',

@@ -103,10 +103,10 @@ export const caseDetails = {
     learned: "The core challenge here was the tension between massive data volume and immediate discoverability. Taking one enormous dataset and deciding how much information to show at once was tricky.",
   },
   nordic: {
-    headline: "Building the design function and the design <em>culture</em> for a bank that lacked both.",
-    intro: "A digital-first <strong>Scandinavian challenger bank</strong> across three Nordic markets. Mortgages at its core, savings alongside, and a unique product for the elderly. Veronika joined as its first dedicated web UX designer. She owned the work end-to-end, from public marketing sites to the online-banking portals.",
-    facts: [["Sector", "Fintech · Mortgage & savings bank"], ["Platform", "Responsive web · mobile-first"], ["Scope", "Public sites + banking portals"], ["Duration", "2022–2024 · 2.5 yrs"], ["Type", "Client project"]],
-    heroCaption: "Presented anonymised; no real data, all visuals are abstracted.",
+    headline: "Building a UX design practice and a culture of experimentation at a Scandinavian bank.",
+    intro: "A digital-first <strong>Scandinavian challenger bank</strong> operating across three Nordic markets. Its main products are mortgages and savings accounts, with a dedicated sub-brand offering financing for customers over 60. Veronika joined as the bank’s first dedicated web UX designer. For the next two and a half years, she was responsible for the user experience across its public websites and online banking portals.",
+    facts: [["Sector", "Fintech · Mortgage & savings bank"], ["Platform", "Responsive web · Mobile-first"], ["Scope", "Public websites · Online banking portals"], ["Duration", "Jan 2022 – Jul 2024 · 2.5 years"], ["Type", "Client project"]],
+    heroCaption: "The visuals have been adapted to protect client confidentiality. All data shown is illustrative.",
     parts: [
       {
         title: "The challenge",
@@ -114,26 +114,37 @@ export const caseDetails = {
           {
             type: 'cards',
             cards: [
-              { title: "No design foundations", html: "Colours and fonts lived only in front-end code — nothing in Figma, no web brand system to design against." },
-              { title: "No sense of one product", html: "Moving from the marketing site to online banking felt like entering a completely different company." },
-              { title: "A misunderstood proposition", html: "Many potential clients arrived expecting personal loans the bank no longer offered. The public website had to say plainly what the bank does and doesn't." },
+              { title: "No shared design system", html: "The bank had an established visual identity, but no design system for its digital products. Existing components lived in the front-end code, with no shared design library to work from." },
+              { title: "One bank with several different experiences", html: "The public websites and customer portals looked and behaved so differently that logging into online banking felt like switching to another bank." },
+              { title: "What exactly does the bank offer?", html: "The bank had stopped offering personal loans, yet many visitors still came to the website looking for them. The way the bank described its products left people unsure about what they could actually apply for." },
             ],
           },
-          { type: 'pull', html: "As the only designer, she owned the work end-to-end and had to advocate for a human-centred approach." },
+          { type: 'pull', html: "How do you introduce user research and experimentation into an established organisation as its only UX designer?" },
         ],
       },
       {
-        title: "Selected work",
+        title: "Some of what Veronika worked on",
         blocks: [
           {
             type: 'work',
+            title: "Making the bank’s offer clearer",
+            interests: ["research", "fintech"],
+            paras: [
+              "The bank wanted to reach people who might struggle to get financing through traditional banks. Many visitors were still looking for personal loans it no longer offered.",
+              "Veronika restructured information-heavy pages and made the distinction between financial products clearer. She worked with content editors, marketing and customer support to keep the messaging consistent.",
+            ],
+          },
+          {
+            type: 'work',
             kicker: "Conversion & experimentation",
-            title: "Made test-before-ship the norm",
+            title: "Introducing experimentation to the bank",
             interests: ["experiments", "data"],
             paras: [
-              "Turned forms and calculators into a conversion focus. Running the company's first-ever A/B tests, actively working with behavioural analytics, and prototype-testing redesigned features <em>before they shipped</em>.",
+              "Veronika introduced behavioural analytics and ran the bank’s first A/B tests (starting with the wording on product pages).",
+              "She used Microsoft Clarity to understand how people interacted with the website and where they struggled with forms and calculators.",
+              "When redesigning the mortgage calculator, she tested an interactive prototype in Useberry before handing it over to development.",
             ],
-            image: { src: "assets/projects/nb-work1.webp", alt: "Mortgage-calculator redesign + its prototype test" },
+            image: { src: "assets/projects/nb-work1.webp", alt: "Identifying confusion after submitting an application" },
           },
           {
             type: 'work',
@@ -141,9 +152,10 @@ export const caseDetails = {
             title: "From filing cabinet to live dashboard",
             interests: ["fintech"],
             paras: [
-              "Two disconnected portals (savings transactions and mortgage document-storage) became one online-banking experience. She made the mortgage part genuinely interactive, with a clear dashboard and motivating elements like repayment bonuses.",
+              "Customers used two separate portals. One allowed them to manage their savings, while the other was essentially a filing cabinet for mortgage documents.",
+              "Veronika led the redesign that brought both products into a single online banking portal. Mortgage customers could now see their outstanding balance, review past and upcoming payments and keep track of their repayment bonuses.",
             ],
-            image: { src: "assets/projects/nb-work2.webp", alt: "Unified online-banking dashboard (abstracted)" },
+            image: { src: "assets/projects/nb-work2.webp", alt: "Mortgage overview in the unified banking portal" },
           },
           {
             type: 'work',
@@ -153,7 +165,7 @@ export const caseDetails = {
             paras: [
               "To relieve the call centres and give clients control, Veronika designed self-service access to the mortgage application: customers could see <em>current status</em>, upcoming steps, the reasons behind a potential rejection, and exactly which documents the banker still needed to proceed.",
             ],
-            image: { src: "assets/projects/nb-work3.webp", alt: "Mortgage self-service status flow (abstracted)" },
+            image: { src: "assets/projects/nb-work3.webp", alt: "Tracking an application and uploading missing documents" },
           },
           {
             type: 'work',
@@ -163,47 +175,63 @@ export const caseDetails = {
             paras: [
               "Nordic summers slowed the roadmap, which freed two months to pursue a project of her choice. She ran a <em>full accessibility audit</em> of the public sites, structured and prioritised the issues with the team into a backlog, and set developers up to clear them gradually over the following six months alongside their main work.",
             ],
-            image: { src: "assets/projects/nb-work4.webp", alt: "Accessibility-audit backlog (abstracted)" },
+            image: { src: "assets/projects/nb-work4.webp", alt: "A prioritised roadmap for accessibility improvements" },
           },
           {
             type: 'work',
             kicker: "Inclusive design",
-            title: "Designing for the 60+ audience",
+            title: "Designing for customers over 60",
             interests: ["accessibility", "research"],
             paras: [
-              "A dedicated <em>product for the elderly</em> took her past contrast ratios into the psychology of how older adults experience digital services: their mental models, confidence and trust issues, and the surprising facts about their digital habits. This understanding drove the information architecture, content and interaction patterns.",
+              "One of the bank’s sub-brands offered financing specifically for people over 60. Designing its website gave Veronika an opportunity to explore how older adults use digital services.",
+              "What makes someone comfortable applying for a financial product online? When do they hesitate? What helps them trust the service?",
+              "Her research into digital habits, confidence and mental models informed how she organised the information, wrote the content and designed the interactions.",
             ],
-            image: { src: "assets/projects/nb-work5.webp", alt: "60+ sub-brand — research-led IA (abstracted)" },
+            image: { src: "assets/projects/nb-work5.webp", alt: "Application page for customers over 60" },
+          },
+          {
+            type: 'work',
+            title: "A design system put to the test",
+            interests: ["design-system"],
+            paras: [
+              "Veronika built the bank’s first web design system and later led its migration from Adobe XD to Figma. She defined reusable components, visual guidelines and mobile-first page layouts.",
+              "When the bank acquired another Scandinavian bank, the team needed to adapt the system to a different brand. The way Veronika had structured the component library made that surprisingly straightforward.",
+            ],
           },
           {
             type: 'work',
             kicker: "Closing the loop",
-            title: "Every stakeholder gets to read the same data",
+            title: "What customers were actually unhappy about",
             interests: ["research", "facilitation", "leadership"],
             paras: [
-              "She ran ongoing usability tests and multi-month satisfaction surveys, then set up a shared cloud folder where every stakeholder could access the data — both raw and in a summarised, simplified version. It surfaced something that changed the conversation with leadership: the real dissatisfaction wasn't with the interface, it was with <em>service and communication</em>.",
+              "Veronika regularly tested individual features and collected customer feedback through satisfaction surveys over several months.",
+              "She noticed that different departments rarely shared their findings. She created a central place where stakeholders could access both the original responses and a summary of the key findings.",
+              "When she presented the results to leadership, a pattern stood out. Much of the frustration customers expressed came from their interactions with bankers and customer support.",
+              "Her recommendations extended beyond the website to how the bank communicated with its customers.",
             ],
-            image: { src: "assets/projects/nb-work6.webp", alt: "Survey-insights summary (abstracted)" },
+            image: { src: "assets/projects/nb-work6.webp", alt: "Customer satisfaction survey findings · Illustrative data only" },
           },
         ],
       },
       {
-        title: "Outcomes — a string of firsts",
+        title: "Outcomes & impact",
         blocks: [
           {
             type: 'list',
             items: [
-              "Built the bank's <strong>first web design system</strong> — later cloned to launch an acquired brand with minimal effort.",
-              "Introduced <strong>UX analytics and experimentation from zero</strong> and established test-before-ship as a practice.",
-              "Unified two portals into <strong>one dashboard-led online bank</strong>, and launched self-service mortgage onboarding to lift load off call centres.",
-              "Made <strong>accessibility a standing priority</strong> — a structured audit turned into a backlog worked through over months, with the 60+ experience grounded in real research on how older adults use digital products.",
-              "<strong>Reframed the proposition</strong> so the public presence finally communicates what the bank does and doesn't offer.",
+              "Customers could <strong>manage their savings and mortgages in one place</strong> and track their mortgage applications online.",
+              "Customer feedback helped leadership identify service and communication issues that extended beyond the digital product.",
+              "Behavioural analytics, A/B testing and prototype testing became part of the team’s product development process.",
+              "The development team incorporated accessibility improvements into its regular work over the following six months.",
+              "The bank’s first web design system was later adapted for another brand following an acquisition.",
+              "The public websites made it clearer which financial products the bank offered and who they were for.",
             ],
           },
         ],
       },
     ],
     learned: "Much of the pushback came from stakeholders without a design background — choosing a colour for taste over contrast, or requesting to fill the negative space because it “looked empty.” She learned to argue from <em>clear, data-driven evidence</em>. She also learned to translate UX insight into business language, showing not just <em>what the problem was, but why it mattered</em>.",
+    reflection: "One more useful thing Veronika learned was how easily a service problem can be mistaken for a design problem. A customer might leave a poor rating in an online banking portal because nobody has called them back about their mortgage application, even if the portal itself is well designed. And that’s a different problem to tackle.",
   },
   egov: {
     headline: "Architecting the UX for a national justice system's <em>digital</em> transformation.",

@@ -422,7 +422,7 @@ main.landing{padding:0;display:flex;flex-direction:column;background:var(--blue)
 .shoe-tag{left:5%;bottom:15%;background:var(--paper);padding:7px 10px 6px;rotate:-6deg;z-index:2;font-size:clamp(12px,3.55cqw,19px);line-height:1.04;text-align:left;box-shadow:1px 2px #15121159;clip-path:polygon(0 2%,98% 0,100% 97%,1% 99%)}
 .ticket-tray{position:relative;z-index:3;padding:1.5vw 4vw max(6vw,env(safe-area-inset-bottom));background:linear-gradient(#e9ddcc,#f8eddd 65%);container-type:inline-size}
 .tray-head{display:flex;justify-content:space-between;align-items:center;margin:1.5% 0 4%}
-.fan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4.2cqw 2cqw}
+.fan{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(18px,5cqw,30px)}
 main.museum .fan .ticket{margin:0;width:100%;transform:rotate(var(--tilt));filter:drop-shadow(1px 3px 1px #27180945);min-width:0;animation:deal .45s steps(6) var(--delay) backwards;transition:translate .18s steps(3)}
 .fan .ticket:nth-child(1){--tilt:-4deg;--delay:.12s}
 .fan .ticket:nth-child(2){--tilt:2deg;--delay:.18s}
@@ -443,8 +443,6 @@ main.museum .fan .ticket{margin:0;width:100%;transform:rotate(var(--tilt));filte
 .fan .ticket.used i:after{background-color:var(--blue)}
 .ticket.rip b{animation:rip .43s steps(7) forwards}
 /* Cast call. Same cutouts and common baseline as the foyer. */
-@media(max-width:819px){
-}
 @media(min-width:820px){
  #app main.museum{min-height:calc(100svh - 76px)}
  .foyer{min-height:32vw}
@@ -499,6 +497,17 @@ main.museum .fan .ticket{margin:0;width:100%;transform:rotate(var(--tilt));filte
 @media(min-width:820px){.fan .ticket em{font-size:clamp(13px,1.25cqw,19px)}}
 .fan .ticket strong{font-size:5.72cqw;line-height:1.13}
 .fan .ticket b{flex:none}
+@media(width < 820px){
+ .fan{max-width:520px;margin:0 auto}
+ .fan .ticket:nth-child(odd){--tilt:-1.6deg}
+ .fan .ticket:nth-child(even){--tilt:1.35deg}
+ .fan .ticket span{padding:4% 5%;gap:clamp(5px,1.4cqw,9px)}
+ .fan .ticket small{font-size:clamp(11px,3cqw,14px)}
+ .fan .ticket strong{font-size:clamp(29px,8.5cqw,43px)}
+ .fan .ticket em{font-size:clamp(15px,4.35cqw,19px);font-weight:480;line-height:1.2}
+ .fan .ticket i{font-size:clamp(13px,3.8cqw,18px)}
+ .fan .ticket b{font-size:clamp(17px,4.8cqw,22px);width:18%}
+}
 @media(min-width:820px){
  .foyer .facade{width:100%;height:61%;max-width:100%;bottom:21.7%}
  .foyer .disc{top:5%;right:9%;width:min(30vw,40svh)}

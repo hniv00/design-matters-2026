@@ -1,7 +1,7 @@
 import {benchConversation,bindBench,leaveBench,islandOrigin} from './bench.js?v=20'
 import {quickMenu,passPrint,portrait,issuePass,directory} from './welcome.js?v=18'
 import {businessCard,bindCard} from './card.js?v=22'
-import {exhibition,titles,bindGallery,bindGuide} from './exhibition.js?v=22'
+import {exhibition,titles,bindGallery,bindGuide} from './exhibition.js?v=23'
 import {paper} from './paper.js'
 import {tide,weatherLayer,bulletin} from './tide.js?v=14'
 import {passport,bindPass} from './stations.js?v=17'
@@ -9,7 +9,7 @@ import {createWorld} from './explore.js?v=20'
 import {buildingsIn} from './islands.js?v=20'
 import {shoeCheck,shoeroom,names} from './feet.js?v=10'
 import {runLanding,runDeck} from './landing.js?v=20'
-import {studio,caseStudies as cases,places} from './content.js?v=22'
+import {studio,caseStudies as cases,places} from './content.js?v=23'
 
 const wide=matchMedia('(min-width: 820px) and (min-aspect-ratio: 6/5)')
 let world=createWorld(wide.matches)
