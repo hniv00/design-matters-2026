@@ -316,10 +316,11 @@ export const caseDetails = {
     reflection: "She learned how much the quality of a design can depend on the relationships between the people working on it, especially when they come from different companies and cultural backgrounds.",
   },
   mingly: {
-    headline: "Connection for everyone — a dating app that's <em>accessible</em> by default.",
-    intro: "A research-led rebrand and redesign of <strong>TvojeLáska → Mingly</strong>, an online dating platform built primarily for people with disabilities while staying open to everyone. Veronika owned it end-to-end: from primary research, through branding, to a prototype validated with disabled users.",
-    facts: [["Sector", "Non-profit · Online dating"], ["Platform", "Responsive web · mobile-first"], ["Scope", "Redesign · Rebrand · Accessibility"], ["Duration", "Mar – Nov 2023"], ["Type", "Non-profit · master's thesis"]],
-    heroCaption: "Public non-profit project; real brand and screens. Full methodology documented in her master’s thesis.",
+    headline: "Redesigning a dating platform for people with and without disabilities.",
+    intro: "TvojeLáska was a Czech non-profit dating platform with around 3,000 registered users. Two thirds of them had some form of disability. Yet the website itself had a number of accessibility issues.",
+    introMore: "Veronika spent nine months working with the founders to rethink the service, give it a new identity and redesign the entire experience. The project became her master’s thesis.<br><br>And TvojeLáska became <strong>Mingly</strong>.",
+    facts: [["Sector", "Non-profit · Online dating"], ["Platform", "Responsive web app · Mobile-first"], ["Scope", "User research · Product design · Brand identity · Accessibility · Usability testing"], ["Duration", "Mar – Nov 2023 · 9 months"], ["Type", "Non-profit project · Master’s thesis"]],
+    heroCaption: "The research and design process are documented in Veronika’s master’s thesis.",
     parts: [
       {
         title: "The challenge",
@@ -327,67 +328,117 @@ export const caseDetails = {
           {
             type: 'cards',
             cards: [
-              { title: "An inaccessible product", html: "A current-state audit found poor contrast, small type and broad WCAG non-compliance — hard to use for the very people it served." },
-              { title: "Inclusion, not segregation", html: "Serve both disabled (immobile, visual or hearing impairments, mental issues) and non-disabled users in one product, rather than walling anyone off." },
-              { title: "Trust &amp; safety", html: "Protect a vulnerable community from fake accounts and fraud — a heightened concern here." },
-              { title: "Sustainability", html: "A non-profit funding model that keeps the platform running without compromising its mission." },
+              { title: "An accessibility problem", html: "Small text, insufficient colour contrast and a number of other accessibility issues made the website difficult to use for the very people it was designed for." },
+              { title: "Inclusion, not segregation", html: "Many dating platforms designed for people with disabilities limit the pool of potential partners to other people with disabilities. But having a disability says very little about whom someone would like to date.<br><br>Mingly needed to be a place where anyone could meet anyone." },
+              { title: "Trust &amp; safety", html: "How can someone tell whether the person they’re talking to is who they say they are? Fake profiles and online fraud were a particular concern for the community." },
+              { title: "Keeping a non-profit running", html: "The organisation needed a way to cover the costs of running the platform while keeping it accessible to people who couldn’t afford a paid membership." },
             ],
           },
-          { type: 'pull', html: "Accessibility isn't a layer added at the end – it shapes the research, the brand, the service design and its every flow from the start." },
+          { type: 'pull', html: "How do you design a dating app around the needs of people with disabilities without making disability the defining feature of the experience?" },
         ],
       },
       {
-        title: "Selected work",
+        title: "Veronika’s role",
         blocks: [
           {
             type: 'work',
-            kicker: "Discover",
+            paras: [
+              "Veronika worked directly with the founders and product owners of the non-profit, alongside developers and the marketing team. She also guided a junior designer, deciding which parts of the project they could take on and supporting them along the way.",
+              "With considerable freedom over how to approach the project, she was responsible for deciding what to investigate, what to prioritise and how to move the work forward.",
+            ],
+          },
+        ],
+      },
+      {
+        title: "Some of what Veronika worked on",
+        blocks: [
+          {
+            type: 'work',
             title: "Research that reframed the goal",
             interests: ["research"],
             paras: [
-              "A current-state audit, user survey, behaviour analysis and competitor review. The findings: people came for a <em>serious relationship</em>, valued describing their disabilities and preferences, and 82% also used other apps. Not a niche \"disability app\" — a product people would <em>choose</em>.",
+              "Veronika audited the existing platform, surveyed its users, studied online dating behaviour and looked at how other dating services approached accessibility.",
+              "Most respondents were looking for a serious relationship. They appreciated being able to describe their disability and their preferences in their own profile.",
+              "<strong>82% also used other dating apps</strong> to increase their chances of meeting someone.",
+              "What would make people choose Mingly when they already had several other dating apps on their phones?",
             ],
-            image: { src: "assets/projects/mg-work1.webp", alt: "Survey & disability-distribution chart" },
+            image: { src: "assets/projects/mg-work1.webp", alt: "Registration and profile creation" },
           },
           {
             type: 'work',
-            kicker: "Brand",
-            title: "TvojeLáska becomes Mingly",
-            interests: [],
+            title: "From TvojeLáska to Mingly",
             paras: [
-              "A full rebrand to match renewed values — a new name symbolising connection and support, ready for international usage, an accessible colour and typography system, and an empathetic tone of voice positioned for an international, accessibility-aware audience.",
+              "With plans to expand beyond the Czech market, the platform needed a name that would work in other languages too.",
+              "<em>“Mingle and don’t be single.”</em> That’s where the name Mingly came from. The logo plays with the idea of people crossing paths and growing closer. Sometimes they become friends. Sometimes they fall in love.",
+              "There’s another reason the word <em>mingle</em> felt right to Veronika. She wanted people with and without disabilities to meet in the same place.",
+              "Veronika developed a new visual identity for Mingly, from the logo and colour palette to typography and tone of voice. Accessibility influenced even the smallest decisions, including which colours could be used together and how easy the typefaces were to read.",
             ],
-            image: { src: "assets/projects/mg-work2.webp", alt: "Rebrand — logo, palette & type (Roc Grotesk + Lato)" },
           },
           {
             type: 'work',
-            kicker: "Define",
-            title: "Structuring a feature-rich product",
+            title: "Deciding what belonged in Mingly",
             interests: ["research"],
             paras: [
-              "Veronika started with the structure. She used <em>How-Might-We</em> questions, personas, sitemaps and user workflows. She prioritised scope with <em>MoSCoW</em> and prioritisation matrices before moving into wireframes. That kept an ambitious, feature-rich product disciplined and grounded in real user needs.",
+              "There were plenty of ideas for what Mingly could become. Veronika used the research findings to develop personas, formulate <em>How Might We</em> questions and explore different ways of meeting people’s needs.",
+              "She used MoSCoW and prioritisation matrices to decide which features to focus on, then mapped out the information architecture and individual user flows.",
             ],
-            image: { src: "assets/projects/mg-work3.webp", alt: "Sitemap, personas & MoSCoW prioritisation" },
           },
           {
             type: 'work',
-            kicker: "Develop",
-            title: "An accessible system &amp; new pillars",
+            title: "An accessible design system",
             interests: ["accessibility", "design-system"],
             paras: [
-              "A complete component library in Figma built to <em>WCAG 2.2</em> — contrast, type scale, touch targets — mobile-first and friendly. On it, new pillars turned a basic site into a supportive ecosystem: <em>values-based matching</em>, community Rooms, self-development e-courses, safety (fake-account reporting &amp; ID verification), and a sustainable membership.",
+              "Veronika built a component library in Figma with WCAG 2.2 as her reference for accessibility.",
+              "She paid particular attention to colour contrast, text legibility and the size of interactive elements, especially on smaller screens. The issues she’d found in the original website helped inform these decisions.",
             ],
-            image: { src: "assets/projects/mg-work4.webp", alt: "WCAG 2.2 component library + new product pillars" },
           },
           {
             type: 'work',
-            kicker: "Deliver",
-            title: "Tested and iterated",
+            title: "More ways to get to know someone",
+            paras: [
+              "<strong>Compatibility.</strong> People could explore how much they had in common with a potential partner based on their values and preferences.",
+            ],
+            image: { src: "assets/projects/mg-work5.webp", alt: "Exploring compatibility with a potential partner" },
+          },
+          {
+            type: 'work',
+            paras: [
+              "<strong>Community Rooms.</strong> People with shared interests could join group conversations, make friends and get to know each other outside the usual dating format.",
+            ],
+            image: { src: "assets/projects/mg-work2.webp", alt: "Community Rooms and group conversations" },
+          },
+          {
+            type: 'work',
+            paras: [
+              "People could also chat privately and send each other voice messages.",
+            ],
+            image: { src: "assets/projects/mg-work3.webp", alt: "Private messages and voice recordings" },
+          },
+          {
+            type: 'work',
+            paras: [
+              "<strong>Trust &amp; safety.</strong> Veronika designed ways to verify an identity and report suspicious accounts.",
+              "<strong>Personal development.</strong> The platform also offered space for online courses, a podcast and individual coaching.",
+            ],
+          },
+          {
+            type: 'work',
+            title: "What changed after usability testing?",
             interests: ["research", "accessibility"],
             paras: [
-              "An interactive prototype tested qualitatively with <em>eight users across a range of mental and physical disabilities</em>. Feedback reshaped the design: membership simplified from three packages to two clear tiers, the home dashboard moved from cards to a faster tile system, and the match profile swapped a gallery for familiar swipe-through photos. After this iteration, she produced the finalised desktop layouts.",
+              "Veronika tested an interactive Figma prototype with <strong>eight people with a range of physical and mental disabilities.</strong>",
+              "Some of their feedback led her to reconsider decisions she’d made earlier in the project.",
+              "<strong>Membership.</strong> Three different packages became two straightforward options. Basic was free and Premium cost CZK 99 a month. Individual coaching became a separate service that people could pay for whenever they needed it.",
+              "<strong>Home page.</strong> Veronika replaced the original card layout with a set of tiles, making it easier to scan the available features at a glance.",
             ],
-            image: { src: "assets/projects/mg-work5.webp", alt: "Membership comparison table · home tiles · desktop layouts" },
+            image: { src: "assets/projects/mg-work4.webp", alt: "Personal dashboard and potential matches" },
+          },
+          {
+            type: 'work',
+            paras: [
+              "<strong>Profile photos.</strong> Instead of opening a separate gallery, people could swipe through photos directly on someone’s profile, an interaction they were already familiar with from other dating apps.",
+              "Once she’d incorporated the feedback into the mobile design, she adapted the experience for desktop.",
+            ],
           },
         ],
       },
@@ -397,15 +448,16 @@ export const caseDetails = {
           {
             type: 'list',
             items: [
-              "Validated with the people it's for — testers cited <strong>clearer navigation and a more intuitive experience</strong>, confirming the original usability problems were resolved.",
-              "<strong>Accessible by default</strong> — rebuilt to WCAG 2.2, fixing the contrast and legibility failings that previously excluded core users.",
-              "<strong>Inclusion without segregation</strong> — disabled and non-disabled users share one product, with disability framed as part of a profile, not a separate pool.",
-              "New pillars users welcomed — community, self-development and especially the <strong>safety features</strong> tested very positively. A simplified two-tier model funds the non-profit, and the operator plans to build the redesign.",
+              "<strong>Clearer navigation.</strong> Participants described the redesigned platform as easier to navigate and more intuitive to use.",
+              "<strong>Improved accessibility.</strong> The redesign addressed the contrast and legibility issues identified in the original accessibility audit.",
+              "<strong>A shared dating platform.</strong> People with and without disabilities could meet in the same community. A disability was something a person could describe in their profile without it determining whom they could meet.",
+              "<strong>Feeling safer online.</strong> Participants particularly appreciated the option to verify their identity and report fake profiles. They also welcomed the community features and personal development content.",
             ],
           },
         ],
       },
     ],
-    learned: "Accessibility isn't a checklist bolted on at the end, it's a complex mindset that makes the product better for <em>everyone</em>.",
+    learned: "Accessibility isn't a checklist, nor a layer added at the end – it's a complex mindset. It shapes the research, the brand, the service design and its every flow from the start.",
+    reflection: "For Veronika, this was also the first time working in a small non-profit team with few fixed deadlines. She had to set her own priorities, decide what needed her attention next and keep the project moving.",
   },
 };

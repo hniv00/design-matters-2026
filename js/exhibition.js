@@ -1,7 +1,7 @@
-import {guide,bindGuide} from './guides.js?v=24'
+import {guide,bindGuide} from './guides.js?v=25'
 export {bindGuide}
 import {caseStudies} from './content.js?v=23'
-import {caseDetails} from './cases.js?v=24'
+import {caseDetails} from './cases.js?v=25'
 
 export const titles=['AdIntelligence','Nordic bank','eGov justice','Mingly']
 const number=n=>String(n+1).padStart(2,'0')
