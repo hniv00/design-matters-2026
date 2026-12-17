@@ -22,16 +22,16 @@ const vcard=[
  'TITLE:'+site.tagline,'EMAIL;TYPE=INTERNET:'+site.email,'URL:'+site.linkedin,'END:VCARD',''
 ].join('\r\n')
 
-export function businessCard(){
+export function businessCard({compact=false}={}){
  const links=`<a href="mailto:${site.email}">${site.email}</a><a href="${site.linkedin}" target="_blank" rel="noopener">LinkedIn ↗</a>`
  return `<section class="meishi" aria-label="Veronika’s business card">
  <div class="exchange">
   <div class="calling-card"><strong>${site.name}</strong><span>${site.tagline}</span>${links}</div>
-  ${hand('left')+hand('right')}
+  ${compact?'':hand('left')+hand('right')}
  </div>
- <div class="card-actions">
+ ${!compact?`<div class="card-actions">
   <a download="Veronika-Hnilickova.vcf" href="data:text/vcard;charset=utf-8,${encodeURIComponent(vcard)}">Save contact ↓</a>
- </div></section>`
+ </div>`:''}</section>`
 }
 
 export function bindCard(main){

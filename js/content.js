@@ -117,17 +117,12 @@ export const places = [
 //   A working studio: each part of the CV is something lying around.
 //   data-interests highlights a line for visitors who came for that interest.
 export const studio = {
-  intro: 'Veronika Hniličková is a Senior Product Designer and Experience Lead at Ciklum. She leads a team of eight in Czechia and Slovakia and designs products from discovery through delivery.',
-  desk: {
-    title: 'On the desk',
-    note: 'What I\'m working on right now',
-    items: [
-      { text: 'Setting the strategy for the Experience service line in Ciklum\'s CZ/SK centre', interests: 'leadership' },
-      { text: 'Making the team\'s quality visible and shaping Ciklum’s Experience service offerings', interests: 'leadership' },
-      { text: 'Accessible, agent-ready products: designing for people and for AI agents', interests: 'ai accessibility' },
-      { text: 'Hosting design community evenings in Prague', interests: 'facilitation speaking' },
-    ],
-  },
+  intro: 'Veronika Hniličková is a Senior Product Designer and Experience Lead at Ciklum.',
+  bio: [
+    'She enjoys working on products where the problem hasn’t been solved yet, from discovery, research and strategy through early concepts to tested prototypes.',
+    'Before moving into design, she worked as a developer. She still enjoys getting into the technical details.',
+    'These days, she’s particularly interested in accessibility, agent experience and how AI can support her everyday work. She also leads a multidisciplinary team of eight, runs workshops and occasionally gets on stage to share what she’s passionate about.'
+  ],
   line: {
     title: 'On the line',
     note: 'Where I\'ve been, newest first',
@@ -137,10 +132,11 @@ export const studio = {
         role: 'Experience Lead CZ/SK',
         where: 'Ciklum',
         line: 'Leading the Experience service line (design, product management, business analysis, research) in the Czech and Slovak delivery centre, a team of 8.',
+        events: true,
         interests: 'leadership teaching',
         points: [
-          'She sets the centre’s strategy and shapes its Experience services.',
-          'She leads hiring and onboarding, organises public events and runs workshops for colleagues.',
+          'She sets the strategy for the Experience team in Czechia and Slovakia, shapes the services it offers and showcases the team’s work.',
+          'She leads hiring and onboarding.',
         ],
       },
       {
@@ -152,20 +148,20 @@ export const studio = {
         points: [
           'User research, product analysis and usability data analysis to find key friction points and drive data-driven, iterative design.',
           'Interactive and AI-assisted prototypes, validated through user and A/B testing.',
-          'Accessibility (WCAG) and agent-ready products.',
+          'Designing accessible products for people and AI agents, with WCAG as a foundation.',
           'Design sprint facilitation to define problems and prototype solutions fast.',
           'Pre-sales design assets and concepts for business development.',
         ],
         projectsTitle: 'Key projects',
         projects: [
           'Enterprise ad-intelligence platform for data tracking and analysis',
-          'Online portal for the Ministry of Justice UAE',
+          'Digital judicial services for a Middle Eastern government',
           'Public websites and customer portals for bank products (Scandinavian market)',
           'AI-driven platform for reducing errors in big data',
           'Mobile app for a home fall-detection system',
-          'IoT gamified solution of a good hygiene habit formation in children',
+          'A connected device that helps children build good hygiene habits through play',
           'IoT app supporting a personal smart device',
-          'Onboarding solution for dental practices platform',
+          'Onboarding for a platform used by dental practices',
           'Career page redesign (CN Group)',
         ],
       },
@@ -243,6 +239,7 @@ export const studio = {
 export const caseStudies = [
   {
     id: 'adintelligence',
+    ticket: 'Rethinking an analytics platform for different types of users',
     audio: '', // Optional URL for Veronika’s recording.
     audioScript: '', // Optional matching transcript.
     short: 'Ad data', // on the passport stamp
@@ -257,6 +254,7 @@ export const caseStudies = [
   },
   {
     id: 'nordic',
+    ticket: 'Helping customers manage their mortgages online',
     audio: '', // Optional URL for Veronika’s recording.
     audioScript: '', // Optional matching transcript.
     short: 'Nordic bank', // on the passport stamp
@@ -271,6 +269,7 @@ export const caseStudies = [
   },
   {
     id: 'egov',
+    ticket: 'Designing digital court services',
     audio: '', // Optional URL for Veronika’s recording.
     audioScript: '', // Optional matching transcript.
     short: 'eGov', // on the passport stamp
@@ -285,6 +284,7 @@ export const caseStudies = [
   },
   {
     id: 'mingly',
+    ticket: 'Making online dating accessible to people with disabilities',
     audio: '', // Optional URL for Veronika’s recording.
     audioScript: '', // Optional matching transcript.
     short: 'Mingly', // on the passport stamp

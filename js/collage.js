@@ -1,7 +1,7 @@
 import {benchConversation,bindBench,leaveBench,islandOrigin} from './bench.js?v=20'
 import {quickMenu,passPrint,portrait,issuePass,directory} from './welcome.js?v=18'
-import {businessCard,bindCard} from './card.js?v=17'
-import {exhibition,titles,bindGallery,bindGuide} from './exhibition.js?v=17'
+import {businessCard,bindCard} from './card.js?v=22'
+import {exhibition,titles,bindGallery,bindGuide} from './exhibition.js?v=22'
 import {paper} from './paper.js'
 import {tide,weatherLayer,bulletin} from './tide.js?v=14'
 import {passport,bindPass} from './stations.js?v=17'
@@ -9,7 +9,7 @@ import {createWorld} from './explore.js?v=20'
 import {buildingsIn} from './islands.js?v=20'
 import {shoeCheck,shoeroom,names} from './feet.js?v=10'
 import {runLanding,runDeck} from './landing.js?v=20'
-import {studio,caseStudies as cases,places} from './content.js?v=17'
+import {studio,caseStudies as cases,places} from './content.js?v=22'
 
 const wide=matchMedia('(min-width: 820px) and (min-aspect-ratio: 6/5)')
 let world=createWorld(wide.matches)
@@ -49,7 +49,7 @@ const index=i=>'0'+(i+1)
 const island=k=>'<canvas data-building="'+k+'" class="photo"></canvas>'
 function ferry(){
  return '<section class="boarding"><canvas class="viewfinder" aria-hidden="true"></canvas>'+
- '<div class="bill"><p>Welcome to <b>Design Islands</b>. This is <b>Veronika Hniličková’s</b> portfolio. She’s a Senior Product Designer at Ciklum.</p><h1>Who’s <br>arriving <br>today?</h1></div>'+
+ '<div class="bill"><p>Welcome to <b>Veronika Hniličková’s</b> portfolio. She’s a Senior Product Designer and Experience Lead at Ciklum.</p><h1>Who’s <br>arriving <br>today?</h1></div>'+
  '<h2 class="pick" id="pick">Choose your character</h2>'+
  '<div class="guests" role="group" aria-labelledby="pick">'+names.map((n,i)=>'<button data-go="pick'+i+'" class="guest"><span><strong>'+n+'</strong><em>'+guests[i]+'</em></span></button>').join('')+'</div></section>'
 }
@@ -76,18 +76,25 @@ function pass(){
 }
 function mapView(){return world.worldHTML({state,venues})}
 function tickets(){
-return cases.map((c,i)=>'<button class="ticket '+(state.torn.includes(i)?'used':'')+'" data-ticket="'+i+'"><span>'+label('№ '+index(i)+' / '+c.year)+'<strong>'+titles[i]+'</strong><i>ADMIT ONE</i></span><b>'+(state.torn.includes(i)?'View ↗':'Open ↗')+'</b></button>').join('')
+return cases.map((c,i)=>'<button class="ticket '+(state.torn.includes(i)?'used':'')+'" data-ticket="'+i+'"><span>'+label('№ '+index(i)+' / '+c.year)+'<strong>'+titles[i]+'</strong><em>'+c.ticket+'</em><i>ADMIT ONE</i></span><b>'+(state.torn.includes(i)?'View ↗':'Open ↗')+'</b></button>').join('')
 }
 function museum(){return shoeroom(state.who,tickets())}
-function heading(k,t){return backToMap()+'<div class="venue">'+island(k)+'</div>'+title(t)}
+function heading(k,t){return (k==='studio'?'':backToMap())+'<div class="venue">'+island(k)+'</div>'+title(t)}
 
 
 const list=items=>'<ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul>'
+function experience(r){
+ const events=r.events?'<p>She hosts design community evenings in Prague and runs workshops for colleagues. '+button('talks','Talks & workshops ↗','events-link')+'</p>':''
+ const projects=r.projects?'<h3>'+r.projectsTitle+'</h3>'+list(r.projects):''
+ return '<details><summary>'+r.role+label(r.where+' · '+r.when)+'</summary><p>'+r.line+'</p>'+
+   (r.points?list(r.points):'')+events+projects+'</details>'
+}
 function studioView(){
-return heading('studio','Veronika’s CV')+'<p class="lead">'+studio.intro+'</p>'+
-businessCard()+'<section class="paper"><h2>On her desk</h2>'+list(studio.desk.items.map(i=>i.text))+'</section><h2>Experience</h2>'+
-studio.line.roles.map(r=>'<details><summary>'+r.role+'<small>'+r.where+' · '+r.when+'</small></summary><p>'+r.line+'</p>'+(r.points?list(r.points):'')+'</details>').join('')+
-'<h2>Education</h2>'+studio.wall.items.map(i=>'<h3>'+i.text+'</h3>'+label(i.when)+'<p>'+i.where+'</p>').join('')+button('talks','Talks & workshops ↗','link')+button('post','Get in touch →')
+ return heading('studio','Veronika’s CV')+'<p class="lead">'+studio.intro+'</p>'+
+   studio.bio.map(text=>'<p>'+text+'</p>').join('')+
+   '<h2>Experience</h2>'+studio.line.roles.map(experience).join('')+
+   '<h2>Education</h2>'+studio.wall.items.map(i=>'<details><summary>'+i.text+label(i.when)+'</summary><p>'+i.where+'</p></details>').join('')+
+   businessCard({compact:true})
 }
 function bench(){
  return backToMap()+'<div class="bench-layout">'+benchConversation()+'</div>'
@@ -145,7 +152,7 @@ function render(){
    main.append(aside,detail);main.classList.add('spread')
   }
  }
- if(page==='studio'||page==='post')bindCard(main)
+ if(page==='post')bindCard(main)
  if(isCase){bindGallery(main);stopGuide=bindGuide(main,cases[+id.at(-1)])}
  document.querySelectorAll('[data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===(isCase?'museum':page)?'page':'false'))
  main.focus({preventScroll:true});window.scrollTo(0,0)

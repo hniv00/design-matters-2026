@@ -1,15 +1,9 @@
-import {guide,bindGuide} from './guides.js?v=10'
+import {guide,bindGuide} from './guides.js?v=22'
 export {bindGuide}
-import {caseStudies} from './content.js?v=17'
-import {caseDetails} from './cases.js'
+import {caseStudies} from './content.js?v=22'
+import {caseDetails} from './cases.js?v=21'
 
 export const titles=['AdIntelligence','Nordic bank','eGov justice','Mingly']
-const questions=[
- 'Who needs a quick answer, and who needs to dig deeper?',
- 'What happens after you apply for a mortgage?',
- 'How does one court case travel through an entire justice system?',
- 'Who gets left out of online dating?'
-]
 const number=n=>String(n+1).padStart(2,'0')
 const list=items=>'<ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul>'
 const caption=s=>s.replaceAll('"','&quot;')
@@ -63,29 +57,24 @@ export function exhibition(i){
  const walls=d.parts.map((part,k)=>`<section class="wall" tabindex="-1">
   <h2>${part.title}</h2>${part.blocks.map(block).join('')}</section>`).join('')
  return `<div class="exhibition" data-show="${i}">
-  <div class="wayfinding"><button data-go="museum">← All exhibitions</button>
-   <span>Gallery ${number(i)} / 04</span></div>
   <div class="show-poster">
-   <div class="show-intro"><h1>${titles[i]}</h1><p>${questions[i]}</p>
-    <div class="credit">Veronika Hniličková<br>${item.role} · ${item.year}</div>
-   </div>
+   <div class="show-intro"><h1>${titles[i]}</h1><p>${d.intro}</p></div>
    ${mounted(item.image,item.imageAlt,0,d.heroCaption,true)}
   </div>
   <div class="on-view">
    <aside>
-    <div class="directions"><button data-wall="1">View the work ↓</button><button data-wall="2">Outcomes ↓</button></div>
-    ${guide(item)}
     <details class="wall-card"><summary>Project details</summary>
      <p>${d.headline}</p>
-     <dl>${d.facts.map(([l,t])=>'<dt>'+l+'</dt><dd>'+t+'</dd>').join('')}</dl>
+     <dl><dt>Veronika’s role</dt><dd>${item.role}</dd>${d.facts.map(([l,t])=>'<dt>'+l+'</dt><dd>'+t+'</dd>').join('')}</dl>
     </details>
+    ${guide(item)}
    </aside>
-   <article><p class="opening">${d.intro}</p>${walls}
+   <article>${walls}
     <h2>What she learned</h2><p>${d.learned}</p>
    </article>
   </div>
   <footer class="exit"><button data-go="museum">← All exhibitions</button>
-   <button data-go="case${next}"><span>Next exhibition</span>${titles[next]} →</button></footer>
+   <button data-go="case${next}">Next exhibition →</button></footer>
   <dialog class="viewer" aria-label="Exhibition detail">
    <div class="viewer-head"><span>${titles[i]}</span><button data-close>Close ×</button></div>
    <div class="frame"><img alt=""></div>
@@ -97,12 +86,6 @@ export function bindGallery(main){
  const viewer=main.querySelector('.viewer'),frame=viewer.querySelector('.frame'),image=frame.querySelector('img')
  const prints=Array.from(main.querySelectorAll('.artwork img'))
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
- const walls=main.querySelectorAll('.wall')
- main.querySelectorAll('[data-wall]').forEach(button=>button.onclick=()=>{
-  const wall=walls[+button.dataset.wall]
-  wall.focus({preventScroll:true})
-  wall.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'})
- })
  let current=0
  function show(i){
   current=(i+prints.length)%prints.length

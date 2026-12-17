@@ -492,7 +492,11 @@ main.museum .fan .ticket{margin:0;width:100%;transform:rotate(var(--tilt));filte
 .walker{left:36%;height:69%;filter:drop-shadow(.8px 0 #f7ebd8)}
 .shoe-tag{font-size:clamp(12px,3.55vw,19px)}
 .fan .ticket small{font-size:clamp(9px,2.4cqw,14px)}
-.fan .ticket span{grid-template-columns:minmax(0,1fr)}
+.fan .ticket span{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto}
+.fan .ticket em{font:520 clamp(13px,3.55cqw,17px)/1.16 Work,sans-serif;letter-spacing:-.03em;padding-block:2px 6px;text-wrap:pretty}
+.fan .ticket i{display:flex;align-items:center;gap:8%}
+.fan .ticket i:after{position:static;width:38%;height:1em}
+@media(min-width:820px){.fan .ticket em{font-size:clamp(13px,1.25cqw,19px)}}
 .fan .ticket strong{font-size:5.72cqw;line-height:1.13}
 .fan .ticket b{flex:none}
 @media(min-width:820px){
@@ -842,10 +846,7 @@ main.landing{position:relative}
 .listening button{font:650 16px/1.1 Work,sans-serif;text-decoration:underline;color:var(--blue);text-align:left}
 .listening button:before{display:inline-block;content:'▶';font-size:.75em;margin-right:6px}
 .listening button[aria-pressed=true]:before{content:'■'}
-#app .listening details{border:0;margin:0;padding:0;grid-row:2;grid-column:1/-1}
-#app .listening details summary{display:flex;align-items:center;font:650 16px/1.15 Work,sans-serif;padding:0;letter-spacing:-.03em}
-#app .listening details p,.listening small{font:480 15px/1.4 Work,sans-serif;letter-spacing:-.015em;text-transform:none}
-.listening small{font-size:13px;text-align:right}
+.listening small{font:450 13px/1.35 Work,sans-serif;text-transform:none;text-align:right}
 @media(prefers-reduced-motion:reduce){
 }
 #app .ocean{background:var(--blue) var(--ocean)}
@@ -885,6 +886,19 @@ main.landing{position:relative}
  #app main.pass{overflow:visible}
 }
 
+/* CV and exhibition type */
+#app .studio .lead{font-weight:550;letter-spacing:-.035em;line-height:1.24}
+#app .studio h2,#app .exhibition article h2{font-weight:610;letter-spacing:-.05em}
+#app .studio summary{font-weight:555;letter-spacing:-.035em}
+#app .studio summary small{font-weight:475}
+#app .studio h3,#app .exhibition h3{font-weight:560;letter-spacing:-.035em}
+#app .studio strong,#app .exhibition strong{font-weight:600;letter-spacing:-.025em;line-height:inherit}
+#app .studio .events-link{display:inline;color:var(--blue);font-weight:530;min-height:0;letter-spacing:inherit;text-decoration:underline}
+#app .studio .exchange{padding:5% 0;animation:none}
+#app .studio .meishi{margin:34px auto 0}
+#app .studio .calling-card{width:93%}
+#app .studio .calling-card strong{letter-spacing:-.05em;line-height:1.12}
+
 /* Meishi */
 .meishi{container-type:inline-size;max-width:530px;margin:12px auto 28px;scroll-margin-top:106px}
 .exchange{position:relative;display:flex;justify-content:center;padding:3% 0 15%;overflow:hidden}
@@ -911,15 +925,11 @@ main.landing{position:relative}
 #app:has(.exhibition){width:100%}
 #app main:has(.exhibition){padding:0;overflow:visible}
 .exhibition{--gutter:5%;max-width:1480px;margin:auto;padding-bottom:30px}
-.wayfinding,.exit,.directions,.viewer-head,.viewer-foot{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.wayfinding,.exit,.on-view{margin-inline:var(--gutter)}
-.wayfinding{border-bottom:1px solid;font-size:clamp(15px,3.75vw,18px);letter-spacing:-.045em;padding:4px 0}
-.wayfinding span{font-weight:600}
-.wayfinding button,.directions button,.exit button{color:var(--blue);text-decoration:underline}
+.exit,.viewer-head,.viewer-foot{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.exit,.on-view{margin-inline:var(--gutter)}
 .show-intro{padding:24px var(--gutter) 18px}
 #app .exhibition .show-intro h1{margin:0;line-height:1.14;font:500 min(14.2vw,100px)/1.12 Anton,Impact,sans-serif;letter-spacing:-.024em}
-.show-intro p{font-size:clamp(21px,5.55vw,34px);line-height:1.1;max-width:31ch;font-weight:570;letter-spacing:-.05em;margin:12px 0 18px}
-.credit{font-size:clamp(14px,3.9vw,19px);line-height:1.25;letter-spacing:-.025em}
+.show-intro p{font-size:clamp(17px,2vw,21px);line-height:1.45;max-width:54ch;font-weight:430;letter-spacing:-.025em;margin:18px 0 6px}
 .mounted{margin:24px 0 42px}
 .mounted figcaption{font:500 15px/1.35 Work,sans-serif;letter-spacing:-.025em;margin-top:12px}
 .mounted figcaption b{margin-right:12px;color:var(--ink)}
@@ -939,27 +949,28 @@ main.landing{position:relative}
 .on-view{padding-top:14px;display:grid;gap:28px;align-items:start}
 .on-view aside,.on-view article{min-width:0}
 .on-view .listening{margin:0;padding-block:10px;border-bottom:0}
-.directions{border-top:1px solid;font-size:clamp(16px,4vw,20px);min-height:54px}
 #app .wall-card{border-block:1px solid;margin:0;padding:0}
 #app .wall-card summary{font:620 17px/1.1 Work,sans-serif;letter-spacing:-.04em;padding:12px 0}
 .wall-card p,.wall-card dl{font-size:16px;letter-spacing:-.022em;line-height:1.4}
 .wall-card dt{font-weight:650;margin-top:10px}
 .wall-card dd{margin:0}
 .on-view article{font-size:clamp(17px,2.2vw,20px)}
-.on-view article .opening,.on-view blockquote{margin:0 0 30px;font-size:clamp(21px,2.65vw,33px);letter-spacing:-.045em;line-height:1.28}
+.on-view blockquote{margin:0 0 30px;font-size:clamp(21px,2.65vw,33px);letter-spacing:-.045em;line-height:1.28}
 .on-view article blockquote{margin:32px 0}
 #app .on-view article h2{font-size:clamp(31px,5vw,51px);margin:42px 0 24px;line-height:1.05}
 .on-view h3{margin-top:30px;font-size:clamp(23px,3.4vw,30px);letter-spacing:-.048em}
 .wall:focus{outline:none}
 .wall{scroll-margin-top:10px}
-.exit{margin-top:52px;padding:24px 0;border-top:2px solid}
-.exit button:last-child{font-size:clamp(23px,5vw,42px);line-height:1.05;text-align:right;font-weight:720;letter-spacing:-.065em;text-decoration:none}
-.exit span{font-size:15px;display:block;margin-bottom:6px;letter-spacing:-.02em;color:var(--ink)}
+.exit{margin-top:40px;padding:14px 0;border-top:1px solid;gap:6px}
+.exit button{color:var(--blue);font:560 clamp(14px,4vw,18px)/1.25 Work,sans-serif;letter-spacing:-.035em;text-decoration:underline}
+.exit button:last-child{text-align:right}
+.exit button:first-child{text-align:left}
 @media(min-width:860px){
  .show-poster{margin:35px var(--gutter) 0;display:grid;grid-template-columns:47% 53%;align-items:stretch}
  .show-intro{align-self:center;padding:22px 6% 22px 0}
  #app .exhibition .show-intro h1{font-size:min(7.15vw,106px)}
- .show-intro p{font-size:clamp(24px,2.52vw,36px);margin:28px 0}
+ .show-poster .feature{align-self:center}
+ #app .on-view article .wall:first-child h2{margin-top:0}
  .on-view{grid-template-columns:31% 1fr;gap:8%;padding-top:55px}
  .on-view aside{position:sticky;top:100px;max-height:calc(100dvh - 116px);overflow:auto}
  .feature{padding:8% 10% 6%}

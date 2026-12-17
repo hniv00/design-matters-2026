@@ -18,8 +18,8 @@ export const caseDetails = {
   adintelligence: {
     headline: "Raising a data analytics platform's design and strategy <em>maturity</em>.",
     intro: "An <strong>enterprise ad-intelligence platform</strong>, where customers track competitor spend, analyse market allocation and monitor ad airings across very large datasets. A powerful product that had grown feature by feature, with direction set largely on assumption and feedback, with no shared design system underneath. Veronika was brought in to raise its product design and strategy maturity, first through a focused one-month diagnostic, then an ongoing transformation.",
-    facts: [["Sector", "Ad intelligence · Media monitoring · Analytics"], ["Platform", "Enterprise web app · desktop-first SaaS"], ["Scope", "Diagnostic · Research · Design system · Product strategy"], ["Duration", "Oct 2025 – July 2026"], ["Type", "Client project"]],
-    heroCaption: "Presented partially anonymised; no real data, abstracted view.",
+    facts: [["Sector", "Advertising · Media monitoring · Analytics"], ["Platform", "Enterprise SaaS · Desktop-first web application"], ["Scope", "Diagnostic · Research · Design system · Product strategy"], ["Duration", "Oct 2025 – Jul 2026"], ["Type", "Client project"]],
+    heroCaption: "The visuals have been adapted to protect client confidentiality. All data shown is illustrative.",
     parts: [
       {
         title: "The challenge",
@@ -27,26 +27,51 @@ export const caseDetails = {
           {
             type: 'cards',
             cards: [
-              { title: "Assumption-driven decisions", html: "Direction leaned on opinion and individual clients' feedback, with no steady practice for validating what users actually needed." },
+              { title: "From assumption-driven decisions to real validation", html: "Product decisions were often based on internal assumptions or feedback from individual clients. The team had no regular way of checking whether those needs were shared by a wider group of users." },
               { title: "No scalable design foundation", html: "The interface had grown without a unifying system, creating inconsistency, friction and slow development." },
-              { title: "Two very different user modes", html: "The same product had to serve deep-analysis users and quick-answer users — a hypothesis that needed testing, not assuming." },
+              { title: "Same data for different needs", html: "The same product had to serve two main personas: deep-analysis users and quick-answer users. This was a hypothesis that needed testing." },
             ],
           },
-          { type: 'pull', html: "The throughline across both phases: replace assumptions with evidence, and give the product the <em>systematic foundations</em> it didn't yet have." },
+          { type: 'pull', html: "How do you design a product for someone who needs an answer in thirty seconds and someone who spends the afternoon digging into the data?" },
         ],
       },
       {
-        title: "Selected work",
+        title: "Some of what Veronika worked on",
         blocks: [
           {
             type: 'work',
             kicker: "Phase 1 · Oct–Nov 2025",
-            title: "Product diagnostic",
+            title: "The first month",
             interests: ["leadership", "ai"],
             paras: [
-              "A focused assessment across product, design and intelligent automation. She contributed stakeholder and customer interviews, a UX/UI audit, proto-personas, journey maps and exploratory design visions — feeding a prioritised set of recommendations and a clear <em>product North Star</em> for the year ahead.",
+              "Veronika spent her first month getting to know the product, its users and the team behind it. The assessment covered product strategy, design and opportunities for automation.",
+              "She interviewed stakeholders and customers, audited the interface and mapped out user journeys. She also put together initial personas and explored different directions for the product.",
+              "Together with the team, she helped define a product North Star for the following year and prioritise the changes needed to get there.",
             ],
-            image: { src: "assets/projects/ai-work1.webp", alt: "Diagnostic — audit, journey maps, recommendations (abstracted)" },
+            image: { src: "assets/projects/ai-work1.webp", alt: "UX audit, user journeys and recommendations" },
+          },
+          {
+            type: 'work',
+            kicker: "Research insights → strategy",
+            title: "Understanding how people use the platform",
+            interests: ["research", "data"],
+            paras: [
+              "Veronika and a researcher interviewed customers from both market segments. They spoke to buyers, analysts, executives, sellers and researchers, ranging from people new to the platform to experienced users.",
+              "They followed up with a survey to see how common the patterns from the interviews were.",
+              "The research confirmed that some people needed to explore the data in depth, while others wanted an answer as quickly as possible. It also revealed users who didn’t quite fit either group.",
+              "The team added a new criterion to the way they scored features for the roadmap. <strong>How strongly did users want or need each feature?</strong> When the team rescored the backlog, the priorities for the next six months changed. Some items moved from the icebox onto the roadmap.",
+            ],
+            image: { src: "assets/projects/ai-work3.webp", alt: "Findings from interviews and the customer survey" },
+          },
+          {
+            type: 'work',
+            kicker: "Product design",
+            title: "Quick improvements &amp; exploration",
+            interests: ["ai", "research"],
+            paras: [
+              "Alongside the strategy work, she turned quick wins from the audit into concrete UX improvements and sent the tickets straight to development. She also explored next-generation features, including a <em>personalised homepage concept</em> with AI insights. To help users find relevant information sooner, she tested the concept with users before any code was written.",
+            ],
+            image: { src: "assets/projects/ai-work5.webp", alt: "A personalised homepage with AI-generated insights" },
           },
           {
             type: 'work',
@@ -56,28 +81,7 @@ export const caseDetails = {
             paras: [
               "In phase two, Veronika built the platform's first design system: foundations, tokens and a documented component library. She embedded design into the product development lifecycle with a lightweight <em>DesignOps workflow</em>. It's now in active use by engineering, making development faster and more consistent.",
             ],
-            image: { src: "assets/projects/ai-work2.webp", alt: "Design-system foundations, tokens & components (abstracted)" },
-          },
-          {
-            type: 'work',
-            kicker: "Research insights → strategy",
-            title: "Structured research for roadmap prioritisation",
-            interests: ["research", "data"],
-            paras: [
-              "To replace assumption-driven decisions with validated insight, Veronika and a researcher ran <em>in-depth interviews</em> across both customer segments: a deliberate mix of novice to advanced users spanning buyer, analyst, executive, seller and researcher roles. They launched a <em>quantitative survey</em> right after.",
-              "Synthesising that research into the roadmap: validating the core persona hypothesis (<em>deep-analysis users vs. quick-answer users</em>), identifying the outliers that don't fit the model, and using insights to shape and prioritise what features and initiatives come next.",
-            ],
-            image: { src: "assets/projects/ai-work3.webp", alt: "Research synthesis across segments (abstracted)" },
-          },
-          {
-            type: 'work',
-            kicker: "Product design",
-            title: "Quick improvements &amp; exploration",
-            interests: ["ai", "research"],
-            paras: [
-              "Alongside the strategy work, she turned audit quick wins into concrete UX improvements — tickets put directly in development. She also explored next-generation features, including a <em>personalised homepage concept</em> with AI insights — concept-tested with users before any code to cut time-to-value.",
-            ],
-            image: { src: "assets/projects/ai-work5.webp", alt: "Personalised homepage concept (abstracted)" },
+            image: { src: "assets/projects/ai-work2.webp", alt: "Design foundations, tokens and components" },
           },
         ],
       },
@@ -87,17 +91,16 @@ export const caseDetails = {
           {
             type: 'list',
             items: [
-              "Delivered a diagnostic that <strong>reframed the product's direction</strong> — a North Star and prioritised recommendations across product, design and automation.",
-              "Stood up the platform's <strong>first design system and DesignOps practice</strong>, now in active use by engineering.",
-              "Replaced assumption-driven decisions with <strong>validated research</strong> (interviews + a survey), now feeding the roadmap.",
-              "<strong>Validated the core persona model</strong> (deep analysis vs. quick answers) and surfaced outliers, sharpening upcoming priorities.",
-              "<strong>Shipped early UX improvements and concept-tested next-gen features before build</strong>, aimed at reducing time-to-value.",
+              "The team had a shared vision for the following year and a prioritised list of recommendations across product, design and automation.",
+              "The team used evidence of user demand to <strong>reprioritise the next six months of work</strong>, bringing previously shelved features onto the roadmap.",
+              "The first usability improvements went live, and the team received feedback on new concepts before investing in development.",
+              "Developers started using the platform’s first shared component library and design guidelines.",
             ],
           },
         ],
       },
     ],
-    learned: "The core challenge is the tension between massive data <em>volume</em> and immediate <em>discoverability</em>. Taking one enormous dataset and presenting it differently for people who want depth and people who want a quick answer can be a tricky challenge.",
+    learned: "The core challenge here was the tension between massive data volume and immediate discoverability. Taking one enormous dataset and deciding how much information to show at once was tricky.",
   },
   nordic: {
     headline: "Building the design function and the design <em>culture</em> for a bank that lacked both.",
