@@ -32,8 +32,8 @@ let arriving=false,clearPass
 const venues={museum:['Museum','Case studies'],studio:['Studio','CV'],talks:['Stage','Talks & workshops'],bench:['Philosophical Bench','Design approach'],post:['Post office','Contact'],info:['Festival info','Island guide']}
 const guests=[
  'I’m hiring. Is Veronika the one I’m looking for?',
- 'I design products too. How does she work?',
- 'I have a project. Is she a good fit?'
+ 'I design products too. Curious to see her work.',
+ 'I have a project (and hold the budget). Is she a good fit?'
 ]
 const store='vh-design-islands-festival'
 let state={stamps:{},who:1,visited:[],torn:[],spot:'museum',finds:{},bike:false,wasWide:wide.matches,location:[905,754]}
