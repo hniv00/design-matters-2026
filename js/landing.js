@@ -125,7 +125,7 @@ export function runLanding(canvas,n,onEnd,display){
  function flag(x,y,size,f){
   rect(x-2,y,4,size,black)
   let flap=[0,-5,-9,-3,3,6,2][(breezy()?2*f:f)%7]*(breezy()?1.35:1)
-  fill('M'+x+' '+y+'l-34 '+(4+flap)+' -42 '+(16-flap*1.35)+' 45 '+(3+flap)+' 31 '+(6-flap)+'Z',red)
+  fill('M'+x+' '+y+'l-34 '+(4+flap)+' -42 '+(16-flap*1.35)+' 45 '+(3+flap)+' 31 '+(6-flap)+'Z',c.createPattern(stock(redInk),'repeat'))
  }
  let left=0,span=600,edge=600
  function horizon(f){
@@ -146,37 +146,20 @@ export function runLanding(canvas,n,onEnd,display){
   }
   c.globalAlpha=1
  }
+ const pier=loadPlate('jetty-print')
  function jetty(f){
-  if(edge>600){
-   for(let x=650;x<edge+36;x+=92){
-    rect(x,595,27,146,black);rect(x,617,6,115,'#928473')
-    stroke('M'+x+' 703l94 -85',black,14)
-    rect(x-12,740,52,3,paper)
-   }
-   rect(580,585,edge-579,65,black)
-   rect(580,576,edge-579,33,'#c4b5a2')
-   for(let x=596;x<edge+36;x+=44)stroke('M'+x+' 605l39 -30',black,1.4)
-   rect(600,616,edge-596,3,'#ada798')
-  }
-  // Rough wood, dark understructure, worn paper top.
-  for(let i=0;i<3;i++){
-   let x=412+i*82
-   rect(x,599,28,144,black)
-   rect(x,604,8,133,'#756859')
-   stroke('M'+(x-12)+' 741h48m-26 8h29',paper,3)
-  }
-  stroke('M420 707l146 -88M511 715l95 -62',black,14)
+  // The footfall stays at (481,598), on the top plank of the printed jetty.
   flag(574,span>900?274:310,span>900?332:296,f)
-  rect(568,510,12,95,black)
-  fill('M389 603L619 580 618 650 389 645Z',black)
-  fill('M389 603L449 574 620 576 610 608 390 616Z',c.createPattern(stock('#cabca7'),'repeat'))
-  stroke('M392 605L609 598M390 624L616 618','#ada798',3)
-  for(let i=0;i<6;i++)stroke('M'+(392+44*i)+' 605l39 -30',black,1.4)
+  const width=Math.max(740,edge-365)
+  c.drawImage(pier,0,0,1024,218,376,562,width,188)
   if(sky.kind==='rain'){
    fill('M417 597L482 585 523 586 475 596Z M511 601L573 588 592 589 555 599Z','#fdf7e396')
    stroke('M469 587l11 -2 M522 594l15 -2 M424 595l12 -1',paper,2)
   }
-  rect(554,558,15,37,black);rect(546,557,31,9,black)
+  for(let i=0;i<4;i++){
+   const x=376+width*(.054+.3*i)
+   stroke('M'+(x-22)+' 743l59 -1m-47 8l26 -1',paper,2.1)
+  }
  }
  // Register the deck at the passenger’s feet. The plate rolls as a single print.
  const vessel=loadPlate('ferry-print')
@@ -242,7 +225,7 @@ export function runLanding(canvas,n,onEnd,display){
  }
  function resume(){clearTimeout(timer);advance()}
  document.addEventListener('visibilitychange',resume)
- Promise.all([crewReady(),vessel.decode()]).then(()=>{
+ Promise.all([crewReady(),vessel.decode(),pier.decode()]).then(()=>{
   ready=true
   if(stopped)return
   if(paused)expose(Math.max(0,frame-1))

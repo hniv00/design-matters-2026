@@ -1,9 +1,9 @@
 import {station,islandStops,tellStory,drinkCan} from './stations.js?v=17'
-import {geography,buildingsIn} from './islands.js?v=14'
+import {geography,buildingsIn} from './islands.js?v=20'
 import {drawObject,printIcons,objects} from './print.js?v=12'
 import {camera} from './camera.js?v=10'
 import {pointInPoly} from './sketch.js'
-import {drawPassenger,crewReady} from './landing.js?v=14'
+import {drawPassenger,crewReady} from './landing.js?v=20'
 
 // All hit targets and coasts share the print's original pixel coordinates.
 export function createWorld(wide){
@@ -451,7 +451,7 @@ function startWorld({main,state,save,go,reduce,findOnMap}){
  listen('resize',alignBubble)
  listen('keydown',e=>{
   if(e.key==='Escape'&&!bubble.hidden){dismiss();return}
-  if(e.ctrlKey||e.altKey||e.metaKey||e.target.closest('.bubble,header')||!document.querySelector('#shortcuts').hidden)return
+  if(e.ctrlKey||e.altKey||e.metaKey||e.target.closest('.bubble,header,.bench-note')||!document.querySelector('#shortcuts').hidden)return
   const k=e.key.toLowerCase()
   if(k==='+'||k==='-'||k==='='){hide();cam.zoom(k==='-'?-1:1);return}
   if(Object.hasOwn(control,k)){

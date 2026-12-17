@@ -1,13 +1,14 @@
-import {quickMenu,passPrint,portrait,issuePass,directory} from './welcome.js?v=17'
+import {benchConversation,bindBench,leaveBench,islandOrigin} from './bench.js?v=20'
+import {quickMenu,passPrint,portrait,issuePass,directory} from './welcome.js?v=18'
 import {businessCard,bindCard} from './card.js?v=17'
 import {exhibition,titles,bindGallery,bindGuide} from './exhibition.js?v=17'
 import {paper} from './paper.js'
 import {tide,weatherLayer,bulletin} from './tide.js?v=14'
 import {passport,bindPass} from './stations.js?v=17'
-import {createWorld} from './explore.js?v=17'
-import {buildingsIn} from './islands.js?v=14'
+import {createWorld} from './explore.js?v=20'
+import {buildingsIn} from './islands.js?v=20'
 import {shoeCheck,shoeroom,names} from './feet.js?v=10'
-import {runLanding,runDeck} from './landing.js?v=14'
+import {runLanding,runDeck} from './landing.js?v=20'
 import {studio,caseStudies as cases,places} from './content.js?v=17'
 
 const wide=matchMedia('(min-width: 820px) and (min-aspect-ratio: 6/5)')
@@ -45,7 +46,7 @@ const label=t=>'<small>'+t+'</small>'
 const title=(t,sub)=>'<h1>'+t+'</h1>'+(sub?'<p class="lead">'+sub+'</p>':'')
 const backToMap=()=>button('map','← Map','back')
 const index=i=>'0'+(i+1)
-const island=k=>k==='bench'?'<svg class="bench-art" viewBox="0 0 480 190" aria-hidden="true"><path fill="#082fc2" d="M0 112H480V190H0Z"/><path fill="#ffefdb" d="M0 139L273 126 415 185 0 190ZM348 122h58l-9 2h-50Z"/><g transform="translate(104 87) skewY(-5)" fill="#15151c"><path d="M4 3H152L150 15H6ZM5 19H151L150 31H6ZM0 37H156V48H0ZM8 44H19L15 79H4ZM140 44H150L154 79H144Z"/><path stroke="#15151c" stroke-width="6" d="M11 3L13 43M143 3L141 43"/></g></svg>':'<canvas data-building="'+k+'" class="photo"></canvas>'
+const island=k=>'<canvas data-building="'+k+'" class="photo"></canvas>'
 function ferry(){
  return '<section class="boarding"><canvas class="viewfinder" aria-hidden="true"></canvas>'+
  '<div class="bill"><p>Welcome to <b>Design Islands</b>. This is <b>Veronika Hniličková’s</b> portfolio. She’s a Senior Product Designer at Ciklum.</p><h1>Who’s <br>arriving <br>today?</h1></div>'+
@@ -89,8 +90,7 @@ studio.line.roles.map(r=>'<details><summary>'+r.role+'<small>'+r.where+' · '+r.
 '<h2>Education</h2>'+studio.wall.items.map(i=>'<h3>'+i.text+'</h3>'+label(i.when)+'<p>'+i.where+'</p>').join('')+button('talks','Talks & workshops ↗','link')+button('post','Get in touch →')
 }
 function bench(){
-return heading('bench','Design approach')+'<p class="lead">There’s no usability test at the end of this.</p><button id="tea" class="back">Pour some tea ↗</button><div id="pause" role="status"></div>'+
-[['What would change the team’s mind?','On AdIntelligence, Veronika and the team took the assumptions behind the product back to the people using it. She wanted to know where a quick answer mattered more than another filter.'],['Who has to make this work?','In Nordic banking, she followed mortgage applications beyond the calculator. One question shaped the status flow. What happens after a customer hits submit?'],['Can everyone see the same thing?','In justice services, a shared map helped teams see where a case changed hands. That gave the team something concrete to disagree about.'],['Who’s missing from the room?','Mingly started with a question about who gets left out of online dating. Accessibility shaped the research and the components.']].map(([h,p],i)=>'<h2>'+h+'</h2><p>'+p+'</p>'+button('case'+i,titles[i]+' ↗','back')).join('')+button('talks','Talks & workshops →')
+ return backToMap()+'<div class="bench-layout">'+benchConversation()+'</div>'
 }
 function post(){
 return heading('post','Contact')+businessCard()
@@ -98,7 +98,7 @@ return heading('post','Contact')+businessCard()
 const views={ferry,landing,map:mapView,pass,museum,studio:studioView,bench,post,
  talks:()=>heading('talks','Talks & workshops')+places.find(p=>p.id==='talks').body.replace(/<p>.*?<\/p>/,'<p>Veronika speaks about AI and accessibility, hosts design evenings and runs workshops.</p>')+button('post','Invite Veronika →'),
  info:()=>backToMap()+title('Festival info')+'<div class="kiosk">'+island('info')+bulletin+'</div>'+
- '<p class="guide-start">Each island shows a different part of Veronika’s work.</p>'+
+ '<p class="guide-start">Design Islands is Veronika Hniličková’s portfolio.</p>'+islandOrigin+
  '<p>Drag the map to look around. Tap land to walk or water to take a boat. Tap a building to go in, or choose a place below.</p>'+
  directory
 }
@@ -117,6 +117,7 @@ function go(id){
 }
 function render(){
  closeMenu();clearPass?.();clearPass=null
+ const fromBench=page==='bench'
  const landed=arriving;arriving=false
  movie?.stop();movie=null
 
@@ -134,7 +135,7 @@ function render(){
  main.className=page;document.title=(isCase?titles[+id.at(-1)]:({landing:'The pier',ferry:'Design Islands Festival · Product design portfolio',pass:'Festival pass',map:'Island map',work:'Case studies'}[page]||venues[page]?.[0]))+' · Veronika Hniličková'
  const content=isCase?exhibition(+id.at(-1)):views[page]()
  main.innerHTML=content.replace(/assets\/(?:collage|projects)\/[\w.-]+/g,p=>window.festivalFiles?.[p]||p)
- if(['studio','post','talks','bench' ,'info'].includes(page)){
+ if(['studio','post','talks','info'].includes(page)){
   const aside=document.createElement('div'),detail=document.createElement('div')
   aside.className='intro';detail.className='detail'
   const split=main.querySelector(page==='info'?'.guide-start':'.venue + h1 + *')
@@ -151,6 +152,7 @@ function render(){
  if(page==='map'){
   movie=world.startWorld({main,state,save,go,reduce,findOnMap})
   findOnMap=null
+  if(fromBench)leaveBench(main)
   if(landed)clearPass=issuePass(names[state.who],state.who,reduce.matches)
   if(!landed&&!reduce.matches&&!state.visited.includes('museum')&&!main.querySelector('.hinted')){
    main.querySelector('.museum-door + .caption span')?.animate([
@@ -169,6 +171,7 @@ function render(){
   }
  }
  if(page!=='map')buildingsIn(main)
+ if(page==='bench')movie=bindBench(main,reduce)
  if(page==='museum')movie=shoeCheck(main,state.who,reduce.matches)
  if(page==='ferry')movie=runDeck($('.viewfinder'),reduce)
  clearWeather=weatherLayer(main)
@@ -202,11 +205,6 @@ document.addEventListener('click',e=>{
   return go(arriving?'map':'landing')
  }
  if(id)return go(id)
- if(b.id==='tea'){
-  b.hidden=true
-  $('#pause').innerHTML='<div class="teatime"><svg width="66" height="70" viewBox="0 0 66 70" aria-hidden="true"><g fill="none" stroke="#151312" stroke-width="3"><path class="steam" d="M23 23q-9 -6 -2 -17M34 22Q43 16 34 3M43 24l4 -12"/><path d="M9 34Q30 26 55 34L49 61 19 63Z"/><path stroke="#103acb" stroke-width="5" d="M13 41l39 -1M15 49H50M18 57l30 -2"/></g></svg><p>Nothing productive happens here.</p></div>'
-  return
- }
 })
 // Pull the perforation to the right, or use a regular tap or keyboard press.
 main.addEventListener('pointerdown', e=>{

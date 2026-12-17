@@ -84,7 +84,7 @@ const stops=[
  ['museum','Museum','See Veronika’s four case studies as museum exhibitions.'],
  ['studio','Studio','Read Veronika’s CV and see what she does at Ciklum.'],
  ['talks','Stage','Browse Veronika’s talks and workshops on AI and accessibility.'],
- ['bench','Philosophical Bench','Explore Veronika’s design approach and the questions she asks at work.'],
+ ['bench','Philosophical Bench','Join Veronika for tea and read how she approaches design.'],
  ['post','Post office','Find Veronika’s email address and LinkedIn profile.'],
  ['pass','Festival pass','See your stamps, find the ones you missed or change your character.']
 ]

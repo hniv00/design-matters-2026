@@ -51,8 +51,7 @@ const routes=[
  'M318 241 C516 190 424 448 617 436 M1517 266 C1330 241 1409 485 1211 471 M357 838 C571 714 735 897 864 738 M901 743 C1075 891 1233 705 1491 858'
 ]
 function harbour(){
- return '<g fill="#282521"><path d="M845 745L918 744 920 752 846 754Z M849 752h4v11h-4z M911 750h5v14h-5z M891 714h5v50h-5z M887 711h13v5h-13Z"/><path stroke="#b09b85" d="M846 747h71 M894 716v47"/></g>'+
- '<g class="tender"><image href="'+document.getElementById('ferry-print').src+'" x="701" y="706" width="130" height="44"/><path stroke="#fff4e3" d="M703 752L830 751 M726 756H811"/></g>'
+ return '<image href="'+document.getElementById('jetty-print').dataset.src+'" x="842" y="741" width="82" height="22" preserveAspectRatio="none"/>'
 }
 export function geography(coasts,offsets,bounds,wide){
  const [x,y,w,h]=bounds
