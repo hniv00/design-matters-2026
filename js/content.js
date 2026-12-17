@@ -27,10 +27,6 @@ export const site = {
   email: 'hnilickova.vh@gmail.com',
   linkedin: 'https://www.linkedin.com/in/veronika-hnilickova/',
   behance: 'https://www.behance.net/veronikahnilickova',
-  // Messages from the post office are delivered by Web3Forms (free).
-  // Get an access key for your email at https://web3forms.com and paste it here.
-  // Until then the post office shows your email address instead.
-  formKey: '', // TODO
   replyTime: 'I usually reply within a couple of days.',
   // The letter waiting at the post office for visitors with a full passport. ✏️ Make it yours.
   letter: `Dear stamp collector,<br><br>you found every single stamp. That's the kind of curiosity I like

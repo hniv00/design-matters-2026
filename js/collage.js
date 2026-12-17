@@ -1,16 +1,14 @@
-import {quickMenu,passPrint,portrait,issuePass,directory} from './welcome.js?v=14'
-import {businessCard,bindCard} from './card.js?v=15'
-import {exhibition,titles,bindGallery} from './exhibition.js?v=15'
+import {quickMenu,passPrint,portrait,issuePass,directory} from './welcome.js?v=17'
+import {businessCard,bindCard} from './card.js?v=17'
+import {exhibition,titles,bindGallery,bindGuide} from './exhibition.js?v=17'
 import {paper} from './paper.js'
 import {tide,weatherLayer,bulletin} from './tide.js?v=14'
-import {bindGuide} from './guides.js?v=10'
-import {bindPostcard,postcard} from './postcard.js?v=15'
-import {passport,bindPass} from './stations.js?v=16'
-import {createWorld} from './explore.js?v=16'
+import {passport,bindPass} from './stations.js?v=17'
+import {createWorld} from './explore.js?v=17'
 import {buildingsIn} from './islands.js?v=14'
 import {shoeCheck,shoeroom,names} from './feet.js?v=10'
 import {runLanding,runDeck} from './landing.js?v=14'
-import {site,studio,caseStudies as cases,places} from './content.js?v=15'
+import {studio,caseStudies as cases,places} from './content.js?v=17'
 
 const wide=matchMedia('(min-width: 820px) and (min-aspect-ratio: 6/5)')
 let world=createWorld(wide.matches)
@@ -95,8 +93,7 @@ return heading('bench','Design approach')+'<p class="lead">There’s no usabilit
 [['What would change the team’s mind?','On AdIntelligence, Veronika and the team took the assumptions behind the product back to the people using it. She wanted to know where a quick answer mattered more than another filter.'],['Who has to make this work?','In Nordic banking, she followed mortgage applications beyond the calculator. One question shaped the status flow. What happens after a customer hits submit?'],['Can everyone see the same thing?','In justice services, a shared map helped teams see where a case changed hands. That gave the team something concrete to disagree about.'],['Who’s missing from the room?','Mingly started with a question about who gets left out of online dating. Accessibility shaped the research and the components.']].map(([h,p],i)=>'<h2>'+h+'</h2><p>'+p+'</p>'+button('case'+i,titles[i]+' ↗','back')).join('')+button('talks','Talks & workshops →')
 }
 function post(){
-return heading('post','Contact')+businessCard()+
-postcard()+'<h2>Know someone?</h2><a class="back" href="mailto:?subject=I%20found%20someone%20you%20should%20know&body='+encodeURIComponent('I found someone you should know.\n\n'+site.name+' · '+site.tagline+'\n'+(location.protocol==='https:'?location.href.split('#')[0]:site.linkedin)+'\n'+site.email)+'">Introduce Veronika by email ↗</a>'
+return heading('post','Contact')+businessCard()
 }
 const views={ferry,landing,map:mapView,pass,museum,studio:studioView,bench,post,
  talks:()=>heading('talks','Talks & workshops')+places.find(p=>p.id==='talks').body.replace(/<p>.*?<\/p>/,'<p>Veronika speaks about AI and accessibility, hosts design evenings and runs workshops.</p>')+button('post','Invite Veronika →'),
@@ -148,7 +145,6 @@ function render(){
   }
  }
  if(page==='studio'||page==='post')bindCard(main)
- if(page==='post')bindPostcard(main.querySelector('form'))
  if(isCase){bindGallery(main);stopGuide=bindGuide(main,cases[+id.at(-1)])}
  document.querySelectorAll('[data-go]').forEach(b=>b.setAttribute('aria-current',b.dataset.go===(isCase?'museum':page)?'page':'false'))
  main.focus({preventScroll:true});window.scrollTo(0,0)

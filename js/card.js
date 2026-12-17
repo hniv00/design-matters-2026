@@ -1,5 +1,5 @@
 // Two printed hands support the edges, leaving all contact links usable.
-import {site} from './content.js?v=15'
+import {site} from './content.js?v=17'
 
 function hand(side){
  return `<svg class="offering ${side}" aria-hidden="true" viewBox="0 0 170 150">

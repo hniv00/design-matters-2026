@@ -31,6 +31,7 @@ export function quickMenu(onChange){
   onChange(open)
   trigger.setAttribute('aria-expanded',String(open))
   links.hidden=!open
+  if(open)links.scrollTop=0
  }
  trigger.onclick=()=>show(links.hidden)
  document.addEventListener('keydown',e=>{
@@ -84,7 +85,7 @@ const stops=[
  ['studio','Studio','Read Veronika’s CV and see what she does at Ciklum.'],
  ['talks','Stage','Browse Veronika’s talks and workshops on AI and accessibility.'],
  ['bench','Philosophical Bench','Explore Veronika’s design approach and the questions she asks at work.'],
- ['post','Post office','Send Veronika a message or save her contact details.'],
+ ['post','Post office','Find Veronika’s email address and LinkedIn profile.'],
  ['pass','Festival pass','See your stamps, find the ones you missed or change your character.']
 ]
 export const directory=stops.map(([id,name,description])=>

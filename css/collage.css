@@ -5,7 +5,7 @@
 body,h1,h2,h3,p,figure,ul{margin:0}
 body{background:#d6d1c7}
 #app{background:var(--paper);width:min(100%,max(350px,49svh));margin:auto;min-height:100svh;box-shadow:0 6px 50px #21140026;container-type:inline-size}
-button,textarea{font:inherit;border:0;padding:0;background:none;color:inherit}
+button{font:inherit;border:0;padding:0;background:none;color:inherit}
 button,summary,a{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;text-underline-offset:4px;color:inherit}
 button,.action,summary{min-height:44px;font-weight:650;letter-spacing:-.05em}
 button:active{opacity:.82}
@@ -118,7 +118,6 @@ summary:after{content:'+';position:absolute;right:4px;font-size:23px}
 details[open] summary:after{content:'−'}
 details[data-clue]{margin-top:22px;color:var(--blue);border-bottom:1px solid}
 details[data-clue] small{display:block;animation:stamp .25s}
-textarea{display:block;border:1px solid;padding:12px;width:100%;background:#fffcf3;resize:vertical;margin-top:8px}
 ul{padding-left:20px}
 .events{padding:0;list-style:none}
 .events li{border-top:1px solid;padding-top:14px}
@@ -845,18 +844,13 @@ main.landing{position:relative}
  #app .ocean .bubble:not([hidden]){max-height:calc(100% - 20px);overflow:auto;touch-action:pan-y}
 }
 .listening{margin:20px 0 26px;padding:14px 0;border-block:1px solid;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center}
-.listening button,.copy-note{font:650 16px/1.1 Work,sans-serif;text-decoration:underline;color:var(--blue);text-align:left}
+.listening button{font:650 16px/1.1 Work,sans-serif;text-decoration:underline;color:var(--blue);text-align:left}
 .listening button:before{display:inline-block;content:'▶';font-size:.75em;margin-right:6px}
 .listening button[aria-pressed=true]:before{content:'■'}
 #app .listening details{border:0;margin:0;padding:0;grid-row:2;grid-column:1/-1}
 #app .listening details summary{display:flex;align-items:center;font:650 16px/1.15 Work,sans-serif;padding:0;letter-spacing:-.03em}
-#app .listening details p,.listening small,.postcard small,.postcard p{font:480 15px/1.4 Work,sans-serif;letter-spacing:-.015em;text-transform:none}
+#app .listening details p,.listening small{font:480 15px/1.4 Work,sans-serif;letter-spacing:-.015em;text-transform:none}
 .listening small{font-size:13px;text-align:right}
-.postcard small{display:block;margin-top:12px}
-.postcard input{display:block;width:100%;font:inherit;font-size:16px;border:1px solid;padding:12px;background:#fffcf3;margin:7px 0 15px}
-.postcard textarea{font-size:16px;margin-bottom:12px}
-.postcard .copy-note{margin-left:18px}
-#app .postcard p{font-size:15px;margin-bottom:4px}
 @media(prefers-reduced-motion:reduce){
 }
 #app .ocean{background:var(--blue) var(--ocean)}
@@ -1186,14 +1180,21 @@ body:has(.viewer[open]){overflow:hidden}
 }
 /* A short story is set the same way on a map slip and inside the pass. */
 .island-story{display:flow-root;color:var(--ink);text-align:left}
-.island-story h3{margin:0;font:500 25px/1.14 Anton,Impact,sans-serif;letter-spacing:0;text-wrap:balance}
-.bubble .island-story h3{padding-right:25px}
+.island-story h3,.bubble>h3{margin:0;font:500 25px/1.14 Anton,Impact,sans-serif;letter-spacing:0;text-wrap:balance}
+.bubble>h3{padding-right:25px}
 #app .ocean .bubble .island-story p,#app .pass .keepsakes .island-story p{
  margin:9px 0 0;font:470 16px/1.27 Work,sans-serif;letter-spacing:-.025em;text-wrap:pretty;max-width:49ch
 }
-#app .ocean .bubble:has(.island-story){
+#app .ocean .bubble:not([hidden]):has(.island-story){
+ display:flex;flex-direction:column;align-items:stretch;gap:0;overflow:visible;
  max-width:min(350px,100% - 24px);width:min(350px,100% - 24px);background:#fff8eb;
  box-shadow:0 0 0 1.5px var(--ink),2px 3px var(--ink)
+}
+#app .bubble .stamp-desk .press-print i{right:25px}
+.bubble .stamp-hand{width:93px}
+#app .ocean .bubble>.island-story{
+ min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;
+ margin:0 -6px -6px;padding:0 6px 6px
 }
 #app .ocean .bubble:has(.island-story):after{border-top-color:#fff8eb;filter:drop-shadow(0 2.5px 0 var(--ink))}
 #app .ocean .bubble [aria-label=Dismiss]{width:44px;height:44px;line-height:1;font-family:Work,sans-serif}
@@ -1248,13 +1249,13 @@ body:has(.viewer[open]){overflow:hidden}
 :root:not([data-weather=rain]) .wet-weather,[data-weather=rain] .fair-weather{display:none}
 @media(max-height:650px),(max-width:355px){
  #app .ocean .bubble:has(.island-story){padding:12px}
- .bubble .island-story h3{font-size:22px;padding-right:27px}
+ .bubble>h3{font-size:22px;padding-right:32px}
  #app .ocean .bubble .island-story p{font-size:15px;line-height:1.21;margin-top:7px}
  #app .bubble .stamp-desk{margin-top:10px}
 }
 @media(max-height:560px){
  #app .ocean:has(.bubble:not([hidden])) .lenses{visibility:hidden}
- #app .ocean .bubble:has(.island-story){max-height:calc(100% - 20px);overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}
+ #app .ocean .bubble:has(.island-story){max-height:calc(100% - 20px)}
  #app .ocean .bubble:has(.island-story):after{display:none}
 }
 /* Registration marks for scraps and hinges on the photographic plates. */

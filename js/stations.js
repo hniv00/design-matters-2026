@@ -1,5 +1,5 @@
 import {objects,drawObject} from './print.js?v=12'
-import {curiosities} from './content.js?v=15'
+import {curiosities} from './content.js?v=17'
 import {stampSVG} from './imprint.js?v=12'
 
 // The same stops drive the chart, keyboard travel, hints and stamp count.
@@ -94,7 +94,9 @@ export function tellStory(root,q,onVend){
  story.className='island-story'
  const title=document.createElement('h3')
  title.textContent=q.lines[0]
- story.append(title)
+ // Keep the map heading beside Dismiss while the story and stamp scroll together.
+ if(root.classList.contains('bubble'))root.append(title)
+ else story.append(title)
  function paragraph(copy,kind=''){
   const p=document.createElement('p')
   p.className=kind
@@ -192,9 +194,10 @@ export function station(root,item,state,save,onPrint){
  if(!q)return
  const pad=document.createElement('div')
  pad.className='stamp-desk'
- root.append(pad)
+ const onMap=root.classList.contains('bubble')
+ const host=onMap?root.querySelector('.island-story'):root
+ host.append(pad)
  function receipt(fresh=false){
-  const onMap=root.classList.contains('bubble')
   pad.innerHTML=impression(q,state.stamps[q.id])+
    (onMap?'<button data-go="pass" data-locate="'+q.id+'">View in your pass ↗</button>':'<span role="status">Stamp added</span>')
   if(fresh)pad.classList.add('just-printed')
